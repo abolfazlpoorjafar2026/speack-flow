@@ -644,4 +644,119 @@ button.back-chip{font-family:inherit;cursor:pointer;background:#fff}
   .practice-card-main{padding:20px 18px}
 }
 
+/* ============================================================
+   DESIGN SYSTEM v1 — توکن‌های نقش‌محور + لندینگ
+   پالت برند: #0f3666 · #ffffff · #f4c542 (+ سایه‌های همان‌ها)
+   مقیاس فونت: ۱۲ · ۱۴ · ۱۶ · ۲۰ · ۲۴ · ۳۲ · ۴۰
+   شبکهٔ فاصله: ۴px
+   ============================================================ */
+
+:root{
+  /* نقش، نه نام رنگ */
+  --c-bg:#faf9f5;
+  --c-surface:#ffffff;
+  --c-surface-2:#f3f5f8;
+  --c-brand:#0f3666;
+  --c-brand-deep:#09284e;
+  --c-accent:#f4c542;
+  --c-on-brand:#ffffff;
+  --c-on-accent:#0f3666;
+  --c-text:#173552;
+  --c-text-2:#566b83;
+  --c-text-3:#5c6f81;
+  --c-border:#e0e5e8;
+  --c-success:#34715b;
+
+  /* مقیاس نوع */
+  --t-xs:12px;
+  --t-sm:14px;
+  --t-base:16px;
+  --t-md:20px;
+  --t-lg:24px;
+  --t-xl:32px;
+  --t-2xl:40px;
+  --lh-body:1.85;
+  --lh-title:1.5;
+
+  /* شبکهٔ فاصله */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px;
+  --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:88px;
+
+  /* گردی */
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+}
+
+/* ---------- لندینگ: سطح پایه و ریتم ---------- */
+body:not(.in-app){background:var(--c-bg)}
+body:not(.in-app) main#main{font-size:var(--t-base);line-height:var(--lh-body);color:var(--c-text)}
+body:not(.in-app) .section{padding-block:var(--s-9)}
+body:not(.in-app) .heading{font-size:clamp(25px,3.2vw,var(--t-2xl));letter-spacing:-.8px;line-height:var(--lh-title)}
+
+/* ---------- متن ریز: کف ۱۲px (فونت ریز ممنوع) ---------- */
+body:not(.in-app) .eyebrow,
+body:not(.in-app) .strip-label,
+body:not(.in-app) .problem .number,
+body:not(.in-app) .method-index,
+body:not(.in-app) .method-card .example,
+body:not(.in-app) .level-top span,
+body:not(.in-app) .level-bottom,
+body:not(.in-app) .task-status,
+body:not(.in-app) .task p,
+body:not(.in-app) .plans-note,
+body:not(.in-app) .founder p,
+body:not(.in-app) .footer-tagline,
+body:not(.in-app) .footer-bottom,
+body:not(.in-app) .scene-tab,
+body:not(.in-app) .practice-caption,
+body:not(.in-app) .speaker,
+body:not(.in-app) .sample-label,
+body:not(.in-app) .correction p,
+body:not(.in-app) .floating-note span,
+body:not(.in-app) .hero-level-chip{font-size:var(--t-xs)}
+
+/* ---------- متن بدنه: ۱۴px به‌جای ۱۰ تا ۱۳ پراکنده ---------- */
+body:not(.in-app) .strip-item,
+body:not(.in-app) .problem p,
+body:not(.in-app) .method-card p,
+body:not(.in-app) .level p,
+body:not(.in-app) .plan p,
+body:not(.in-app) .plan li,
+body:not(.in-app) .faq-list details p,
+body:not(.in-app) .last-cta p,
+body:not(.in-app) .path-note,
+body:not(.in-app) .founder strong,
+body:not(.in-app) .footer-links,
+body:not(.in-app) .task h3,
+body:not(.in-app) .daily-copy p,
+body:not(.in-app) .story blockquote{font-size:var(--t-sm);line-height:var(--lh-body)}
+
+/* ---------- تیترهای سکشن و کارت ---------- */
+body:not(.in-app) .problem h3,
+body:not(.in-app) .method-card h3,
+body:not(.in-app) .plan h3{font-size:var(--t-md)}
+body:not(.in-app) .faq-list summary{font-size:var(--t-base)}
+
+/* ---------- کنتراست: مقادیر محاسبه‌شده، نه چشمی ---------- */
+body:not(.in-app) .hero .small-note,
+body:not(.in-app) .hero-foot{color:#3f5e85}       /* ۶٫۶۶:۱ روی سفید */
+body:not(.in-app) .strip-item b{color:#7a5c0f}     /* ۶٫۲۴:۱ روی سفید */
+body:not(.in-app) .problem .number{color:#5c6f81}  /* ۵٫۱۹:۱ روی سفید */
+
+@media(max-width:760px){
+  body:not(.in-app) .section{padding-block:55px}
+  body:not(.in-app) main#main{font-size:var(--t-base)}
+}
+
+/* ---------- CTA پایانی: زمینهٔ سرمه‌ای تا دکمهٔ زرد خوانا بماند ---------- */
+body:not(.in-app) .last-cta{
+  background:radial-gradient(circle at 5% 110%,#1d4f88 0,transparent 58%),var(--c-brand);
+  border-color:var(--c-brand-deep);
+  box-shadow:0 18px 30px -22px #0f366666;
+  color:#fff
+}
+body:not(.in-app) .last-cta h2{color:#fff}
+body:not(.in-app) .last-cta p{color:#cbdaea}      /* ۷٫۳:۱ روی سرمه‌ای */
+body:not(.in-app) .last-cta .button{background:var(--c-accent);color:var(--c-on-accent)}
+body:not(.in-app) .last-cta .button:hover{background:#ffda65}
+
 

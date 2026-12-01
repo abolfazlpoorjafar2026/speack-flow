@@ -438,7 +438,7 @@ test('header keeps the original menu, sign-in link and start button', () => {
   assert.match(header, /id="main-nav"/);
   const navBlock = header.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
   assert.deepEqual([...navBlock.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => m[2]),
-    ['چطور یاد می‌گیری؟', 'سفر نُه · مسیر ۹ماهه', 'اشتراک‌ها', 'داستان ما']);
+    ['چطور یاد می‌گیری؟', 'مسیر یادگیری', 'اشتراک‌ها', 'داستان ما']);
   assert.match(header, /href="#\/login"/);
   assert.match(header, /class="button header-action" data-start>شروع رایگان/);
   assert.match(header, /id="menu-toggle"/);
