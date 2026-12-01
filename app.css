@@ -759,4 +759,28 @@ body:not(.in-app) .last-cta p{color:#cbdaea}      /* ۷٫۳:۱ روی سرمه�
 body:not(.in-app) .last-cta .button{background:var(--c-accent);color:var(--c-on-accent)}
 body:not(.in-app) .last-cta .button:hover{background:#ffda65}
 
+/* ---------- سلسله‌مراتب CTA: رنگ یکی، وزن از اندازه ---------- */
+/* ردهٔ بزرگ — نقطهٔ ورود اصلی صفحه */
+body:not(.in-app) .hero-actions .button{
+  min-height:58px;font-size:19px;padding:0 30px;
+  box-shadow:0 5px 0 var(--c-brand)
+}
+body:not(.in-app) .hero-actions .button:hover{box-shadow:0 8px 0 var(--c-brand)}
+body:not(.in-app) .last-cta .button{
+  min-height:58px;font-size:19px;padding:0 30px;
+  box-shadow:0 5px 0 #c9a132
+}
+body:not(.in-app) .last-cta .button:hover{box-shadow:0 8px 0 #c9a132}
+/* ردهٔ فشرده — هدر، همیشه حاضر ولی زیردست */
+body:not(.in-app) .header-action{
+  min-height:42px;font-size:14px;padding:0 18px;
+  box-shadow:0 3px 0 var(--c-brand)
+}
+body:not(.in-app) .header-action:hover{box-shadow:0 5px 0 var(--c-brand)}
+
+@media(max-width:760px){
+  body:not(.in-app) .hero-actions .button{min-height:52px;font-size:17px;padding:0 22px}
+  body:not(.in-app) .last-cta .button{min-height:52px;font-size:17px;padding:0 22px}
+}
+
 
