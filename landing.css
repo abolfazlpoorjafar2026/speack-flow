@@ -1,0 +1,815 @@
+/* ============================================================
+   SpeakFlow — Landing v3 "Deep"
+   تم تیرهٔ یکپارچه. محصول (body.in-app) دست‌نخورده.
+   ============================================================ */
+
+body:not(.in-app){
+  --sf-bg:#0b1220;
+  --sf-bg-2:#0e1626;
+  --sf-surface:#111827;
+  --sf-raised:#161f31;
+  --sf-navy:#0f3666;
+  --sf-navy-lt:#1c4a86;
+  --sf-yellow:#f4c542;
+  --sf-yellow-dp:#d9a81f;
+  --sf-text:#f5f7fb;
+  --sf-text-2:#9aa8bf;
+  --sf-line:rgba(255,255,255,.08);
+  --sf-line-2:rgba(255,255,255,.14);
+
+  --sf-r-sm:10px;
+  --sf-r-md:14px;
+  --sf-r-lg:20px;
+  --sf-r-pill:999px;
+
+  background:var(--sf-bg);
+  color:var(--sf-text);
+  font-size:17px;
+  line-height:1.9;
+}
+
+body:not(.in-app) main#main{overflow:clip}
+body:not(.in-app) .wrap{width:min(1180px,calc(100% - 64px))}
+body:not(.in-app) .section{padding-block:clamp(64px,7.5vw,104px)}
+
+/* ---------- پایه ---------- */
+body:not(.in-app) .eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;font-weight:600;color:var(--sf-text-2);
+  letter-spacing:.2px
+}
+body:not(.in-app) .eyebrow:before{
+  content:'';width:22px;height:2px;background:var(--sf-yellow);border-radius:2px
+}
+body:not(.in-app) .heading{
+  font-size:clamp(28px,3.6vw,46px);
+  font-weight:900;letter-spacing:-1.4px;line-height:1.42;
+  color:var(--sf-text)
+}
+body:not(.in-app) .intro{
+  color:var(--sf-text-2);font-size:17px;line-height:2.05;
+  max-width:56ch;margin-top:16px
+}
+body:not(.in-app) .heading .hl{
+  display:inline-block;
+  background:var(--sf-yellow);color:#0b1220;
+  padding:0 .22em;border-radius:6px;
+  transform:rotate(-.6deg)
+}
+
+/* ---------- دکمه‌ها ---------- */
+body:not(.in-app) .button{
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  min-height:54px;padding:0 30px;
+  border-radius:var(--sf-r-md);
+  background:var(--sf-yellow);color:#0b1220;
+  font-weight:800;font-size:17px;
+  border:1px solid transparent;
+  box-shadow:0 6px 20px -8px rgba(244,197,66,.55);
+  transition:transform .18s,box-shadow .18s,background .18s
+}
+body:not(.in-app) .button:hover{
+  transform:translateY(-2px);
+  background:#ffd35c;
+  box-shadow:0 10px 26px -8px rgba(244,197,66,.7)
+}
+body:not(.in-app) .button:active{transform:translateY(1px)}
+body:not(.in-app) .button.outline{
+  background:rgba(255,255,255,.04);
+  color:var(--sf-text);
+  border:1px solid var(--sf-line-2);
+  box-shadow:none
+}
+body:not(.in-app) .button.outline:hover{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.28)
+}
+
+/* ============================================================
+   هدر
+   ============================================================ */
+body:not(.in-app) .header{
+  background:rgba(11,18,32,.78);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--sf-line)
+}
+body:not(.in-app) .header-row{height:76px;gap:24px}
+body:not(.in-app) .brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:var(--sf-navy);box-shadow:none
+}
+body:not(.in-app) .brand-name{font-size:23px;letter-spacing:-1px;color:var(--sf-text)}
+body:not(.in-app) .nav{font-size:15px;font-weight:500;gap:30px}
+body:not(.in-app) .nav a{color:var(--sf-text-2);padding-block:6px;transition:color .18s}
+body:not(.in-app) .nav a:hover{color:var(--sf-text)}
+body:not(.in-app) .header-signin{
+  min-height:44px;padding:0 16px;border-radius:var(--sf-r-sm);
+  font-size:14px;font-weight:600;color:var(--sf-text-2);
+  border:1px solid transparent;transition:color .18s,border-color .18s,background .18s
+}
+body:not(.in-app) .header-signin:hover{
+  color:var(--sf-text);border-color:var(--sf-line-2);background:rgba(255,255,255,.04)
+}
+body:not(.in-app) .header-action{min-height:44px;padding:0 22px;font-size:14.5px}
+
+/* ============================================================
+   هیرو
+   ============================================================ */
+body:not(.in-app) .hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse 60% 80% at 12% 15%,rgba(15,54,102,.55),transparent 62%),
+    radial-gradient(ellipse 50% 60% at 90% 5%,rgba(244,197,66,.10),transparent 60%),
+    var(--sf-bg);
+  padding:clamp(44px,5vw,68px) 0 clamp(40px,4.5vw,64px);
+  border-radius:0
+}
+body:not(.in-app) .hero:before{
+  content:'';position:absolute;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(ellipse 75% 65% at 50% 35%,#000,transparent 80%)
+}
+body:not(.in-app) .hero:after{
+  content:'۹';position:absolute;z-index:-1;
+  inset-inline-start:-3%;top:-16%;
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(280px,32vw,520px);
+  font-weight:700;line-height:1;
+  color:transparent;
+  -webkit-text-stroke:2px rgba(244,197,66,.10);
+  pointer-events:none;user-select:none
+}
+body:not(.in-app) .hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);
+  gap:clamp(28px,3.4vw,52px);align-items:center
+}
+body:not(.in-app) .hero-copy{min-width:0}
+body:not(.in-app) .hero .eyebrow{
+  color:var(--sf-text-2);
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--sf-line-2);
+  border-radius:var(--sf-r-pill);
+  padding:8px 16px 8px 14px;font-size:13px
+}
+body:not(.in-app) .hero .eyebrow:before{
+  width:7px;height:7px;border-radius:50%;background:var(--sf-yellow)
+}
+body:not(.in-app) .hero h1{
+  font-size:clamp(36px,4.4vw,64px);
+  font-weight:900;line-height:1.38;letter-spacing:-2px;
+  margin:24px 0 20px;color:var(--sf-text)
+}
+body:not(.in-app) .hero h1 span{
+  position:relative;display:inline-block;color:var(--sf-yellow);z-index:0
+}
+body:not(.in-app) .hero h1 span:after{
+  content:'';position:absolute;z-index:-1;
+  inset-inline:-4%;bottom:.02em;height:.3em;
+  background:rgba(244,197,66,.16);
+  border-radius:60% 40% 55% 45%;
+  transform:rotate(-1.2deg)
+}
+body:not(.in-app) .hero-copy>p{
+  font-size:clamp(17px,1.35vw,19px);line-height:2.05;
+  color:var(--sf-text-2);max-width:44ch
+}
+body:not(.in-app) .hero-actions{margin-top:32px;gap:14px}
+body:not(.in-app) .hero-actions .button{min-height:60px;padding:0 36px;font-size:19px}
+
+/* کارت تمرین */
+body:not(.in-app) .hero-stage{
+  position:relative;width:100%;max-width:400px;margin-inline:auto;
+  display:grid;gap:0
+}
+body:not(.in-app) .hero-character{
+  position:relative;z-index:2;justify-content:flex-end;
+  margin-bottom:-30px;padding-inline-end:22px;pointer-events:none
+}
+body:not(.in-app) .hero-character-art{
+  width:128px;height:auto;
+  filter:drop-shadow(0 18px 24px rgba(0,0,0,.6));
+  animation:sf-bob 5s ease-in-out infinite
+}
+body:not(.in-app) .hero-stage .practice-card{
+  position:relative;z-index:1;
+  background:var(--sf-surface);
+  border:1px solid var(--sf-line-2);
+  border-radius:var(--sf-r-lg);
+  box-shadow:0 40px 80px -32px rgba(0,0,0,.85);
+  transform:rotate(-1.2deg);overflow:hidden
+}
+body:not(.in-app) .hero-stage .practice-card:hover{transform:rotate(-1.2deg)}
+body:not(.in-app) .practice-top{
+  background:var(--sf-raised);padding:15px 20px;color:var(--sf-text);
+  border-bottom:1px solid var(--sf-line)
+}
+body:not(.in-app) .practice-top .en{color:var(--sf-text-2);font-size:11px;letter-spacing:1.4px}
+body:not(.in-app) .mini-logo{font-size:13px;font-weight:600}
+body:not(.in-app) .mini-logo b{
+  background:var(--sf-yellow);color:#0b1220;border-radius:7px;padding:2px 8px;font-size:13px
+}
+body:not(.in-app) .practice-body{padding:20px}
+body:not(.in-app) .practice-caption{font-size:12.5px;color:var(--sf-text-2)}
+body:not(.in-app) .practice-caption .pill{
+  background:rgba(244,197,66,.14);color:#ffe08a;
+  border:1px solid rgba(244,197,66,.28);border-radius:var(--sf-r-pill);
+  padding:2px 10px;font-size:11px
+}
+body:not(.in-app) .scene-tabs{gap:6px;margin:14px 0 18px}
+body:not(.in-app) .scene-tab{
+  border:1px solid var(--sf-line-2);background:rgba(255,255,255,.03);
+  border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:600;
+  color:var(--sf-text-2);transition:all .18s
+}
+body:not(.in-app) .scene-tab:hover{background:rgba(255,255,255,.08);color:var(--sf-text)}
+body:not(.in-app) .scene-tab[aria-selected="true"]{
+  background:var(--sf-yellow);border-color:var(--sf-yellow);color:#0b1220
+}
+body:not(.in-app) .chat{gap:10px;min-height:0}
+body:not(.in-app) .bubble{
+  padding:12px 16px;font-size:14px;border-radius:16px 16px 4px 16px;
+  background:var(--sf-raised);color:var(--sf-text);border:1px solid var(--sf-line)
+}
+body:not(.in-app) .bubble.you{
+  background:rgba(244,197,66,.14);border-color:rgba(244,197,66,.24);
+  border-radius:16px 16px 16px 4px;color:#ffe9ab
+}
+body:not(.in-app) .speaker{font-size:9.5px;letter-spacing:1.4px;color:var(--sf-text-2)}
+body:not(.in-app) .correction{
+  border-inline-start:0;border-inline-end:3px solid #4d9c78;
+  background:rgba(77,156,120,.10);
+  border-radius:10px;padding:10px 14px;margin-top:14px;font-size:12.5px;color:var(--sf-text-2)
+}
+body:not(.in-app) .correction strong{color:#a9dcc2}
+body:not(.in-app) .correction .en{font-size:14px;font-weight:600;color:#d8f0e2}
+body:not(.in-app) .sample-label{
+  border-top:1px solid var(--sf-line);margin-top:16px;padding-top:12px;
+  font-size:11.5px;color:var(--sf-text-2)
+}
+
+/* ============================================================
+   نوار چهار آیتمی
+   ============================================================ */
+body:not(.in-app) .strip{
+  background:var(--sf-bg-2);
+  border-block:1px solid var(--sf-line);
+  padding-block:0;margin-top:0
+}
+body:not(.in-app) .strip .wrap{
+  display:grid;grid-template-columns:auto repeat(4,1fr);align-items:stretch
+}
+body:not(.in-app) .strip-label{
+  display:flex;align-items:center;
+  font-size:12px;font-weight:700;color:var(--sf-text-2);
+  padding:20px 0;padding-inline-end:26px;
+  border-inline-end:1px solid var(--sf-line)
+}
+body:not(.in-app) .strip-item{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  font-size:14px;font-weight:600;color:var(--sf-text);
+  padding:20px 12px;
+  border-inline-end:1px solid var(--sf-line);
+  transition:background .18s
+}
+body:not(.in-app) .strip-item:last-child{border-inline-end:0}
+body:not(.in-app) .strip-item:hover{background:rgba(255,255,255,.03)}
+body:not(.in-app) .strip-item b{
+  display:grid;place-items:center;width:28px;height:28px;
+  border-radius:8px;background:rgba(244,197,66,.14);
+  color:var(--sf-yellow);font-size:13px
+}
+
+/* ============================================================
+   مسئله
+   ============================================================ */
+body:not(.in-app) .problem-head{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:52px
+}
+body:not(.in-app) .problem-head .intro{margin-top:0}
+body:not(.in-app) .problems{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--sf-line-2)
+}
+body:not(.in-app) .problem{
+  border:0;border-radius:0;box-shadow:none;background:transparent;
+  padding:30px 26px 6px 0;
+  border-inline-end:1px solid var(--sf-line);
+  transition:none
+}
+body:not(.in-app) .problem:last-child{border-inline-end:0}
+body:not(.in-app) .problem:hover{transform:none;box-shadow:none}
+body:not(.in-app) .problem .number{
+  display:block;width:auto;height:auto;border:0;background:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:52px;font-weight:700;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(244,197,66,.35);
+  margin-bottom:16px
+}
+body:not(.in-app) .problem h3{
+  font-size:20px;font-weight:800;letter-spacing:-.5px;
+  color:var(--sf-text);margin:0 0 10px
+}
+body:not(.in-app) .problem p{font-size:15px;line-height:2.05;color:var(--sf-text-2)}
+
+/* ============================================================
+   روش
+   ============================================================ */
+body:not(.in-app) .method{
+  background:var(--sf-bg-2);
+  border-block:1px solid var(--sf-line);
+  border-radius:0;max-width:100%;
+  padding-block:clamp(60px,7vw,100px);
+  position:relative;overflow:hidden
+}
+body:not(.in-app) .method:before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 55% 55% at 100% 0%,#000,transparent 72%);
+  pointer-events:none
+}
+body:not(.in-app) .method .wrap{position:relative}
+body:not(.in-app) .method .heading{max-width:22ch}
+body:not(.in-app) .method-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-top:clamp(36px,5vw,56px);position:relative
+}
+body:not(.in-app) .method-card{
+  border:1px solid var(--sf-line-2);
+  background:var(--sf-surface);
+  border-radius:var(--sf-r-md);
+  padding:24px 20px 22px;position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s,background .2s
+}
+body:not(.in-app) .method-card:hover{
+  transform:translateY(-4px);border-color:rgba(244,197,66,.4);
+  background:var(--sf-raised)
+}
+body:not(.in-app) .method-index{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:1.6px;color:var(--sf-yellow);
+  font-family:'DM Sans',sans-serif;font-weight:700
+}
+body:not(.in-app) .method-index>span:last-child{display:none}
+body:not(.in-app) .method-index:before{
+  content:'';width:34px;height:34px;flex:0 0 34px;border-radius:10px;
+  background:rgba(244,197,66,.14);
+  border:1px solid rgba(244,197,66,.3);
+  order:-1
+}
+body:not(.in-app) .method-card h3{
+  font-size:18px;font-weight:800;color:var(--sf-text);
+  margin:18px 0 8px;letter-spacing:-.4px
+}
+body:not(.in-app) .method-card p{font-size:14px;line-height:2;color:var(--sf-text-2)}
+body:not(.in-app) .method-card .example{
+  display:block;margin-top:16px;padding-top:13px;
+  border-top:1px solid var(--sf-line);
+  font-size:12.5px;color:#ffe08a
+}
+
+/* ============================================================
+   مسیر
+   ============================================================ */
+body:not(.in-app) #path .path-head{max-width:56ch;margin-bottom:14px}
+body:not(.in-app) #path .app-actions{margin:26px 0 44px}
+body:not(.in-app) .path-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:0
+}
+body:not(.in-app) .level{
+  position:relative;overflow:hidden;isolation:isolate;
+  border:1px solid var(--sf-line-2);
+  border-radius:var(--sf-r-lg);
+  padding:28px 24px 22px;
+  background:var(--sf-surface);
+  box-shadow:none;
+  transition:transform .2s,border-color .2s,background .2s
+}
+body:not(.in-app) .level:hover{
+  transform:translateY(-4px);border-color:rgba(255,255,255,.28);
+  background:var(--sf-raised)
+}
+body:not(.in-app) .level:after{
+  content:attr(data-index);
+  position:absolute;left:12px;top:4px;
+  font-family:'DM Sans',sans-serif;font-size:72px;font-weight:700;
+  color:rgba(255,255,255,.035);z-index:-1
+}
+body:not(.in-app) .level.active{
+  border-color:rgba(244,197,66,.55);
+  background:linear-gradient(160deg,rgba(244,197,66,.09),var(--sf-surface) 55%)
+}
+body:not(.in-app) .level.gold,
+body:not(.in-app) .level.diamond{border-color:var(--sf-line-2)}
+body:not(.in-app) .level-top{align-items:baseline}
+body:not(.in-app) .level h3{
+  font-size:30px;font-weight:800;letter-spacing:-1.3px;color:var(--sf-text)
+}
+body:not(.in-app) .level.active h3{color:var(--sf-yellow)}
+body:not(.in-app) .level-top>span{
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--sf-line-2);
+  color:var(--sf-text-2);font-size:12px;font-weight:600;
+  border-radius:var(--sf-r-pill);padding:4px 11px
+}
+body:not(.in-app) .level h4{
+  font-size:16px;font-weight:800;color:var(--sf-text);
+  margin:18px 0 8px;letter-spacing:-.3px
+}
+body:not(.in-app) .level p{font-size:14px;line-height:2;color:var(--sf-text-2)}
+body:not(.in-app) .level-nodes{
+  display:flex;align-items:center;gap:8px;
+  margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--sf-line)
+}
+body:not(.in-app) .level-node{
+  display:grid;place-items:center;
+  width:42px;height:42px;border-radius:12px;
+  font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;
+  border:1px solid var(--sf-line-2);
+  background:rgba(255,255,255,.04);color:var(--sf-text-2)
+}
+body:not(.in-app) .level-node.is-now{
+  background:var(--sf-yellow);color:#0b1220;border-color:var(--sf-yellow);
+  animation:sf-pulse 2.8s ease-in-out infinite
+}
+body:not(.in-app) .level-node.is-locked{
+  border-style:dashed;color:#5d6b80;background:transparent
+}
+body:not(.in-app) .level-node-caption{
+  margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--sf-yellow)
+}
+body:not(.in-app) .level-bottom{
+  border-top:1px solid var(--sf-line);margin-top:16px;padding-top:13px;
+  font-size:12.5px;color:var(--sf-text-2)
+}
+body:not(.in-app) .path-note{
+  display:flex;align-items:flex-start;gap:10px;
+  margin-top:30px;font-size:14px;color:var(--sf-text-2);line-height:2
+}
+
+/* ============================================================
+   امروز من
+   ============================================================ */
+body:not(.in-app) .daily{padding-block:0 clamp(64px,7.5vw,104px)}
+body:not(.in-app) .daily-box{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);
+  gap:clamp(30px,5vw,64px);align-items:center;
+  background:
+    radial-gradient(ellipse 55% 75% at 100% 0%,rgba(244,197,66,.10),transparent 62%),
+    var(--sf-surface);
+  border:1px solid var(--sf-line-2);
+  border-radius:var(--sf-r-lg);
+  padding:clamp(26px,4vw,48px)
+}
+body:not(.in-app) .daily-copy .heading{font-size:clamp(26px,3vw,38px)}
+body:not(.in-app) .daily-copy p{font-size:15.5px;line-height:2;color:var(--sf-text-2);margin-top:12px}
+body:not(.in-app) .daily-list{display:grid;gap:10px}
+body:not(.in-app) .task{
+  display:flex;align-items:center;gap:13px;
+  padding:14px 16px;
+  border:1px solid var(--sf-line);
+  border-radius:var(--sf-r-sm);
+  background:rgba(255,255,255,.03);
+  transition:transform .18s,border-color .18s,background .18s
+}
+body:not(.in-app) .task:hover{transform:translateX(-4px);background:rgba(255,255,255,.06);border-color:var(--sf-line-2)}
+body:not(.in-app) .task:nth-child(2){
+  border-color:rgba(244,197,66,.35);
+  background:rgba(244,197,66,.07);transform:none
+}
+body:not(.in-app) .task-icon{
+  width:38px;height:38px;flex:0 0 38px;border-radius:10px;
+  display:grid;place-items:center;
+  background:rgba(244,197,66,.14);color:var(--sf-yellow);
+  font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700
+}
+body:not(.in-app) .task h3{font-size:14.5px;font-weight:700;color:var(--sf-text)}
+body:not(.in-app) .task p{font-size:12.5px;color:var(--sf-text-2);margin-top:2px}
+body:not(.in-app) .task-status{
+  margin-inline-start:auto;font-size:11px;font-weight:700;
+  color:var(--sf-text-2);white-space:nowrap;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--sf-line);border-radius:var(--sf-r-pill);
+  padding:3px 10px
+}
+
+/* ============================================================
+   پلن‌ها
+   ============================================================ */
+body:not(.in-app) .plans{
+  background:var(--sf-bg-2);
+  border-block:1px solid var(--sf-line);
+  padding-block:clamp(60px,7vw,100px);
+  border-radius:0;box-shadow:none;padding-inline:0;margin-block:0
+}
+body:not(.in-app) .plans-head{max-width:60ch;margin-inline:auto;text-align:center}
+body:not(.in-app) .plans-head .eyebrow{justify-content:center}
+body:not(.in-app) .plans-head .intro{margin-inline:auto;text-align:center}
+body:not(.in-app) .plan-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;margin-top:clamp(36px,5vw,54px);align-items:stretch
+}
+body:not(.in-app) .plan{
+  display:flex;flex-direction:column;
+  border:1px solid var(--sf-line-2);
+  border-radius:var(--sf-r-lg);
+  background:var(--sf-surface);
+  padding:28px 24px 24px;
+  box-shadow:none;
+  transition:transform .2s,border-color .2s
+}
+body:not(.in-app) .plan:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
+body:not(.in-app) .plan .en{
+  font-size:14px;font-weight:700;letter-spacing:2px;
+  color:var(--sf-text-2);text-transform:uppercase
+}
+body:not(.in-app) .plan-price{
+  font-family:'DM Sans',Vazirmatn,sans-serif;
+  font-size:32px;font-weight:800;letter-spacing:-1px;
+  color:var(--sf-text);margin:14px 0 4px;line-height:1.4
+}
+body:not(.in-app) .plan-price small{
+  display:block;font-size:12.5px;font-weight:500;letter-spacing:0;
+  color:var(--sf-text-2);margin-top:2px
+}
+body:not(.in-app) .plan h3{font-size:16px;font-weight:800;color:var(--sf-text);margin:16px 0 6px}
+body:not(.in-app) .plan p{font-size:13.5px;color:var(--sf-text-2);line-height:1.95}
+body:not(.in-app) .plan ul{
+  list-style:none;padding:18px 0 0;margin:18px 0 22px;
+  border-top:1px solid var(--sf-line);
+  font-size:13.5px;display:grid;gap:9px
+}
+body:not(.in-app) .plan li{display:flex;gap:9px;align-items:flex-start;color:var(--sf-text-2)}
+body:not(.in-app) .plan li:before{content:'✓';color:var(--sf-yellow);font-weight:800;flex:0 0 auto}
+body:not(.in-app) .plan .button{width:100%;margin-top:auto;min-height:48px;font-size:15px}
+
+/* پلن میانی */
+body:not(.in-app) .plan:nth-child(2){
+  border-color:var(--sf-yellow);
+  background:linear-gradient(170deg,rgba(244,197,66,.10),var(--sf-surface) 60%);
+  box-shadow:0 0 0 1px rgba(244,197,66,.25)
+}
+body:not(.in-app) .plan:nth-child(2):before{
+  content:'پیشنهاد ما';
+  position:absolute;
+  background:var(--sf-yellow);color:#0b1220;
+  font-size:11.5px;font-weight:800;
+  border-radius:var(--sf-r-pill);padding:4px 12px;
+  margin-top:-42px
+}
+body:not(.in-app) .plan:nth-child(2) .plan-price{color:var(--sf-yellow)}
+body:not(.in-app) .plans-note{
+  text-align:center;font-size:12.5px;color:var(--sf-text-2);
+  margin-top:30px;line-height:2;max-width:76ch;margin-inline:auto
+}
+
+/* ============================================================
+   تمرین رایگان
+   ============================================================ */
+body:not(.in-app) .value-lab{
+  display:block;
+  background:
+    radial-gradient(ellipse 60% 80% at 0% 100%,rgba(244,197,66,.10),transparent 60%),
+    var(--sf-surface);
+  border:1px solid var(--sf-line-2);
+  border-radius:var(--sf-r-lg);
+  max-width:calc(100% - 64px);
+  margin-inline:auto;
+  padding:clamp(34px,4.5vw,60px);
+  position:relative;overflow:hidden
+}
+body:not(.in-app) .value-lab:before{
+  content:'“';position:absolute;inset-inline-start:20px;top:-50px;
+  font-family:Georgia,serif;font-size:220px;line-height:1;
+  color:rgba(244,197,66,.09);pointer-events:none
+}
+body:not(.in-app) .value-lab .eyebrow{color:var(--sf-text-2)}
+body:not(.in-app) .value-lab .heading{max-width:24ch}
+body:not(.in-app) .value-lab>div>p{color:var(--sf-text-2);font-size:15.5px;margin-top:12px;max-width:62ch}
+body:not(.in-app) .phrase-card{
+  background:rgba(244,197,66,.08);
+  border:1px solid rgba(244,197,66,.24);
+  border-radius:var(--sf-r-md);
+  padding:26px 24px;margin:26px 0 22px;
+  text-align:start;box-shadow:none;display:grid;gap:6px
+}
+body:not(.in-app) .phrase-card .en{
+  font-size:clamp(22px,2.8vw,34px);font-weight:600;
+  color:var(--sf-yellow);letter-spacing:-.5px;line-height:1.5
+}
+body:not(.in-app) .phrase-card p{color:var(--sf-text-2);font-size:14px}
+
+/* ============================================================
+   داستان
+   ============================================================ */
+body:not(.in-app) .story{
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+  gap:clamp(32px,5vw,80px);align-items:start;border-top:0
+}
+body:not(.in-app) .story blockquote{
+  margin:0;padding:0;padding-inline-start:34px;
+  background:none;border:0;box-shadow:none;
+  font-size:clamp(18px,2vw,24px);line-height:1.95;font-weight:500;
+  color:var(--sf-text);position:relative
+}
+body:not(.in-app) .story blockquote:before{
+  content:'“';position:absolute;top:-22px;inset-inline-start:0;
+  font-family:Georgia,serif;font-size:80px;line-height:1;color:var(--sf-yellow)
+}
+body:not(.in-app) .founder{
+  display:flex;align-items:center;gap:13px;
+  margin-top:28px;padding-top:22px;border-top:1px solid var(--sf-line)
+}
+body:not(.in-app) .founder-symbol{
+  width:50px;height:50px;border-radius:14px;
+  display:grid;place-items:center;
+  background:var(--sf-yellow);color:#0b1220;
+  font-size:19px;font-weight:800
+}
+body:not(.in-app) .founder strong{display:block;font-size:15px;color:var(--sf-text);font-weight:800}
+body:not(.in-app) .founder p{font-size:12.5px;color:var(--sf-text-2);margin:2px 0 6px}
+body:not(.in-app) .founder .text-link{
+  font-size:13px;color:var(--sf-yellow);
+  border-bottom:1px solid rgba(244,197,66,.4);padding-bottom:1px
+}
+
+/* ============================================================
+   پرسش‌ها
+   ============================================================ */
+body:not(.in-app) .faq-layout{
+  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(32px,5vw,80px);align-items:start;
+  border-top:1px solid var(--sf-line);
+  padding-top:clamp(56px,7vw,96px)
+}
+body:not(.in-app) .faq-layout .heading{font-size:clamp(26px,3vw,38px)}
+body:not(.in-app) .faq-list{display:grid;gap:8px}
+body:not(.in-app) .faq-list details{
+  border:1px solid var(--sf-line);border-radius:var(--sf-r-sm);
+  background:rgba(255,255,255,.025);padding:0;margin:0;
+  box-shadow:none;transition:border-color .18s,background .18s
+}
+body:not(.in-app) .faq-list details[open]{
+  border-color:rgba(244,197,66,.3);background:rgba(244,197,66,.05)
+}
+body:not(.in-app) .faq-list summary{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:18px 20px;font-size:15.5px;font-weight:700;color:var(--sf-text);
+  cursor:pointer;list-style:none
+}
+body:not(.in-app) .faq-list summary:after{
+  content:'+';display:grid;place-items:center;
+  width:26px;height:26px;flex:0 0 26px;border-radius:8px;
+  background:rgba(255,255,255,.06);color:var(--sf-yellow);
+  font-size:18px;font-weight:400;border:1px solid var(--sf-line)
+}
+body:not(.in-app) .faq-list details[open] summary:after{
+  content:'−';background:var(--sf-yellow);color:#0b1220;border-color:var(--sf-yellow)
+}
+body:not(.in-app) .faq-list details p{
+  padding:0 20px 20px;margin:0;font-size:14.5px;line-height:2.05;color:var(--sf-text-2)
+}
+
+/* ============================================================
+   CTA پایانی
+   ============================================================ */
+body:not(.in-app) .last-cta{
+  background:var(--sf-yellow);
+  border:0;border-radius:var(--sf-r-lg);
+  padding:clamp(32px,4.5vw,56px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:30px;align-items:center;
+  margin-bottom:clamp(48px,6vw,76px);
+  position:relative;overflow:hidden
+}
+body:not(.in-app) .last-cta:before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(11,18,32,.12) 1px,transparent 1px);
+  background-size:22px 22px;
+  mask-image:radial-gradient(ellipse 50% 100% at 0% 100%,#000,transparent 72%);
+  pointer-events:none
+}
+body:not(.in-app) .last-cta h2{
+  font-size:clamp(28px,3.6vw,44px);font-weight:900;
+  letter-spacing:-1.4px;line-height:1.4;color:#0b1220;position:relative
+}
+body:not(.in-app) .last-cta p{font-size:15.5px;color:#5a4a12;margin-top:8px;position:relative}
+body:not(.in-app) .last-cta .button{
+  position:relative;background:#0b1220;color:var(--sf-yellow);
+  border:0;box-shadow:0 8px 24px -10px rgba(0,0,0,.6);
+  min-height:58px;padding:0 34px;font-size:17px
+}
+body:not(.in-app) .last-cta .button:hover{background:#132135}
+
+/* ============================================================
+   فوتر
+   ============================================================ */
+body:not(.in-app) .footer{
+  background:var(--sf-bg);border-radius:0;
+  border-top:1px solid var(--sf-line);
+  padding-block:48px 24px
+}
+body:not(.in-app) .footer-main{gap:clamp(28px,4vw,56px)}
+body:not(.in-app) .footer .brand-mark{background:var(--sf-navy);box-shadow:none}
+body:not(.in-app) .footer-tagline{color:var(--sf-text-2);font-size:13px;margin-top:10px;max-width:26ch}
+body:not(.in-app) .footer-label{color:var(--sf-yellow);font-size:12px;letter-spacing:.6px;margin-bottom:6px}
+body:not(.in-app) .footer-links{font-size:14px;gap:10px}
+body:not(.in-app) .footer-links a{color:var(--sf-text-2)}
+body:not(.in-app) .footer-links a:hover{color:var(--sf-text)}
+body:not(.in-app) .footer-contact{color:var(--sf-text-2);font-size:14px}
+body:not(.in-app) .footer-contact:hover{color:var(--sf-yellow)}
+body:not(.in-app) .footer-legal{
+  border-top-color:var(--sf-line);font-size:12px;color:var(--sf-text-2)
+}
+body:not(.in-app) .footer-legal-links a{color:var(--sf-text-2)}
+body:not(.in-app) .footer-legal-links a:hover{color:var(--sf-yellow)}
+body:not(.in-app) .footer-bottom{color:#6b7a92;font-size:12px}
+
+/* ============================================================
+   انیمیشن
+   ============================================================ */
+@keyframes sf-bob{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+@keyframes sf-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(244,197,66,.45)}
+  50%{box-shadow:0 0 0 10px rgba(244,197,66,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) .hero-character-art,
+  body:not(.in-app) .level-node.is-now{animation:none}
+  body:not(.in-app) .button,
+  body:not(.in-app) .level,
+  body:not(.in-app) .plan,
+  body:not(.in-app) .task,
+  body:not(.in-app) .method-card{transition:none}
+}
+
+/* ============================================================
+   واکنش‌گرا
+   ============================================================ */
+@media(max-width:1100px){
+  body:not(.in-app) .hero-grid{grid-template-columns:1fr;gap:44px}
+  body:not(.in-app) .hero-stage{max-width:500px}
+  body:not(.in-app) .hero h1{font-size:clamp(38px,6.2vw,56px)}
+  body:not(.in-app) .method-grid{grid-template-columns:repeat(2,1fr)}
+  body:not(.in-app) .path-grid{grid-template-columns:1fr;gap:14px}
+  body:not(.in-app) .plan-grid{grid-template-columns:1fr;gap:22px}
+  body:not(.in-app) .plan:nth-child(2):before{position:static;display:inline-block;margin:0 0 14px}
+  body:not(.in-app) .daily-box{grid-template-columns:1fr}
+  body:not(.in-app) .story,
+  body:not(.in-app) .faq-layout{grid-template-columns:1fr;gap:30px}
+  body:not(.in-app) .problem-head{grid-template-columns:1fr;gap:14px}
+  body:not(.in-app) .problems{grid-template-columns:1fr;border-top:0}
+  body:not(.in-app) .problem{border-inline-end:0;border-top:1px solid var(--sf-line);padding:22px 0 0}
+  body:not(.in-app) .strip .wrap{grid-template-columns:repeat(2,1fr)}
+  body:not(.in-app) .strip-label{display:none}
+  body:not(.in-app) .last-cta{grid-template-columns:1fr;gap:22px}
+  body:not(.in-app) .value-lab{max-width:calc(100% - 44px)}
+}
+@media(max-width:760px){
+  body:not(.in-app) .wrap{width:calc(100% - 36px)}
+  body:not(.in-app) .hero{padding:36px 0 52px}
+  body:not(.in-app) .hero h1{font-size:clamp(34px,8.4vw,44px);letter-spacing:-1.3px;margin:18px 0 15px}
+  body:not(.in-app) .hero-copy>p{font-size:16px}
+  body:not(.in-app) .hero-actions .button{width:100%;min-height:56px;font-size:17px}
+  body:not(.in-app) .hero-character-art{width:100px}
+  body:not(.in-app) .method-card{padding:20px 16px}
+  body:not(.in-app) .daily-box{padding:24px 18px}
+  body:not(.in-app) .last-cta{padding:26px 20px}
+  body:not(.in-app) .last-cta .button{width:100%}
+  body:not(.in-app) .value-lab{max-width:calc(100% - 24px);padding:28px 18px}
+  body:not(.in-app) .plans{padding-block:52px}
+  body:not(.in-app) .problem .number{font-size:40px}
+  body:not(.in-app) .level h3{font-size:26px}
+  body:not(.in-app) .header-signin{display:none}
+}
+@media(max-width:430px){
+  body:not(.in-app) .hero .eyebrow{font-size:11.5px;padding:6px 12px 6px 10px}
+  body:not(.in-app) .strip .wrap{grid-template-columns:1fr}
+  body:not(.in-app) .strip-item{justify-content:flex-start;padding:13px 2px;border-inline-end:0;border-bottom:1px solid var(--sf-line)}
+  body:not(.in-app) .level-node{width:38px;height:38px;font-size:15px}
+  body:not(.in-app) .level-node-caption{width:100%;margin-inline-start:0;margin-top:2px}
+  body:not(.in-app) .plan-price{font-size:28px}
+  body:not(.in-app) .faq-list summary{font-size:14.5px;padding:15px 14px}
+  body:not(.in-app) .faq-list details p{padding:0 14px 16px;font-size:14px}
+  body:not(.in-app) .method-grid{grid-template-columns:1fr}
+}
+
+/* اصلاح: دکمهٔ خط‌دار داخل پلن روی تم تیره */
+body:not(.in-app) .plan .button.outline{
+  background:rgba(255,255,255,.05);
+  color:var(--sf-text);
+  border:1px solid var(--sf-line-2);
+  box-shadow:none
+}
+body:not(.in-app) .plan .button.outline:hover{background:var(--sf-yellow);color:#0b1220;border-color:var(--sf-yellow)}
+body:not(.in-app) .plan:nth-child(2) .button{
+  background:var(--sf-yellow);color:#0b1220;border-color:transparent
+}
