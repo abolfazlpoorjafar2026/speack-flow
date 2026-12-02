@@ -783,4 +783,46 @@ body:not(.in-app) .header-action:hover{box-shadow:0 5px 0 var(--c-brand)}
   body:not(.in-app) .last-cta .button{min-height:52px;font-size:17px;padding:0 22px}
 }
 
+/* ---------- گیمیفیکیشن مسیر: گره‌های ماه داخل کارت مرحله ---------- */
+body:not(.in-app) .level-nodes{
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-top:18px;padding-top:16px;
+  border-top:1px dashed #0f366629
+}
+body:not(.in-app) .level-node{
+  display:grid;place-items:center;
+  width:46px;height:46px;border-radius:15px;
+  font-family:'DM Sans',sans-serif;font-size:18px;font-weight:700;
+  border:2px solid var(--c-brand);
+  background:var(--c-surface);color:var(--c-brand);
+  box-shadow:0 3px 0 var(--c-brand)
+}
+body:not(.in-app) .level-node.is-now{
+  background:var(--c-accent);color:var(--c-on-accent);
+  box-shadow:0 3px 0 #c9a132;
+  animation:level-node-pulse 2.8s ease-in-out infinite
+}
+body:not(.in-app) .level-node.is-locked{
+  border-style:dashed;border-color:#b9c6d4;
+  color:#7d8fa4;background:transparent;box-shadow:none
+}
+body:not(.in-app) .level-node-caption{
+  margin-inline-start:auto;font-size:var(--t-xs);font-weight:600;color:var(--c-brand)
+}
+/* عدد تزئینی از مسیر گره‌ها دور شود */
+body:not(.in-app) .level:after{bottom:auto;top:-24px;font-size:88px;color:#0f366604;pointer-events:none}
+@keyframes level-node-pulse{
+  0%,100%{box-shadow:0 3px 0 #c9a132,0 0 0 0 #f4c54255}
+  50%{box-shadow:0 3px 0 #c9a132,0 0 0 9px #f4c54200}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) .level-node.is-now{animation:none}
+}
+@media(max-width:760px){
+  body:not(.in-app) .level-node{width:40px;height:40px;font-size:16px;border-radius:13px}
+  body:not(.in-app) .level-nodes{gap:7px;margin-top:15px;padding-top:13px}
+  body:not(.in-app) .level-node-caption{width:100%;margin-inline-start:0;margin-top:2px}
+}
+
 
