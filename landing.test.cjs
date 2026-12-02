@@ -54,9 +54,9 @@ test('landing retains brand, slogan and real internal anchors; obsolete dialog r
   for (const file of ['app.js', 'flow.js', 'app.css']) assert.ok(html.includes(file));
 });
 
-test('all twenty-two product routes render; links, actions and IDs resolve', () => {
+test('all twenty-three product routes render; links, actions and IDs resolve', () => {
   const a = setup(); a.signIn();
-  assert.equal(Object.keys(a.pages).length, 22);
+  assert.equal(Object.keys(a.pages).length, 23);
   for (const route of Object.keys(a.pages)) {
     a.route(route);
     const output = a.output();

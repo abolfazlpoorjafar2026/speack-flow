@@ -964,3 +964,60 @@ body:not(.in-app) .founder-symbol{background:var(--c-brand);color:var(--c-accent
 
 /* آدمک تنها، بدون حباب */
 body:not(.in-app) .hero-character{gap:0}
+
+/* ---------- هدر: یک گروه اقدام منظم ---------- */
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.header-signin{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 16px;border-radius:10px;
+  font-size:14px;font-weight:600;color:var(--c-brand);
+  border:1px solid transparent;
+  transition:background .2s,border-color .2s
+}
+.header-signin:hover{background:#0f36660d;border-color:#0f36661f}
+body:not(.in-app) .header-action{min-height:44px}
+
+/* ---------- فوتر: چهار ستون، تماس و صفحه‌های قانونی ---------- */
+body:not(.in-app) .footer-main{
+  display:grid;grid-template-columns:1.5fr .9fr .9fr 1.3fr;
+  gap:34px;align-items:start;text-align:start
+}
+body:not(.in-app) .footer-brand{display:grid;gap:12px;justify-items:start}
+body:not(.in-app) .footer-col{display:grid;gap:9px;justify-items:start}
+body:not(.in-app) .footer-label{
+  font-size:var(--t-xs);font-weight:700;color:var(--c-accent);
+  letter-spacing:.3px;margin-bottom:3px
+}
+body:not(.in-app) .footer-links{display:grid;gap:8px;font-size:var(--t-sm)}
+body:not(.in-app) .footer-links a{color:#d0dbe8;transition:color .2s}
+body:not(.in-app) .footer-links a:hover{color:var(--c-accent)}
+body:not(.in-app) .footer-contact{font-size:var(--t-sm);color:#d0dbe8;transition:color .2s;word-break:break-word}
+body:not(.in-app) .footer-contact:hover{color:var(--c-accent)}
+body:not(.in-app) .footer-legal{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;
+  border-top:1px solid #ffffff1f;margin-top:30px;padding-top:20px;
+  font-size:var(--t-xs);color:#a6bad1
+}
+body:not(.in-app) .footer-legal-links{display:flex;gap:22px}
+body:not(.in-app) .footer-legal-links a{
+  color:#c8d6e6;text-decoration:underline;text-underline-offset:4px;
+  text-decoration-thickness:1px;transition:color .2s
+}
+body:not(.in-app) .footer-legal-links a:hover{color:var(--c-accent);text-decoration-color:var(--c-accent)}
+body:not(.in-app) .footer-note{color:#a6bad1;max-width:52ch}
+
+@media(max-width:900px){
+  body:not(.in-app) .footer-main{grid-template-columns:1fr 1fr;gap:28px}
+  body:not(.in-app) .footer-brand{grid-column:1 / -1}
+}
+@media(max-width:760px){
+  .header-actions{gap:6px}
+  .header-signin{min-height:44px;padding:0 10px;font-size:13px}
+  body:not(.in-app) .footer-legal{flex-direction:column;align-items:start;gap:12px}
+}
+@media(max-width:430px){
+  body:not(.in-app) .footer-main{grid-template-columns:1fr;gap:24px}
+  .header-signin{display:none}
+}
+body:not(.in-app) .nav{flex:1;justify-content:center}
