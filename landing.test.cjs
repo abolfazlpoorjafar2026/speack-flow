@@ -433,12 +433,14 @@ test('hero keeps last week structure: eyebrow, message, one CTA and the talking 
   assert.equal((html.match(/<section class="strip"/g) || []).length, 1);
 });
 
-test('header keeps the original menu, sign-in link and start button', () => {
+test('header keeps the menu with icons, sign-in link and start button', () => {
   const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
   assert.match(header, /id="main-nav"/);
   const navBlock = header.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  assert.deepEqual([...navBlock.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(m => m[2]),
-    ['چطور یاد می‌گیری؟', 'مسیر یادگیری', 'اشتراک‌ها', 'داستان ما']);
+  const labels = [...navBlock.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+    .map(m => m[2].replace(/<[^>]+>/g, '').trim());
+  assert.deepEqual(labels, ['تجربهٔ یادگیری', 'مسیر یادگیری', 'محصولات', 'درباره ما']);
+  assert.equal([...navBlock.matchAll(/<svg /g)].length, 4, 'every nav item carries an icon');
   assert.match(header, /href="#\/login"/);
   assert.match(header, /class="button header-action" data-start>شروع رایگان/);
   assert.match(header, /id="menu-toggle"/);
