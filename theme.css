@@ -4,11 +4,11 @@
    ============================================================ */
 
 :root{
-  --sf-bg:#0a2545;
-  --sf-bg-deep:#06192f;
-  --sf-surface:#123f6f;
-  --sf-surface-2:#17497e;
-  --sf-surface-3:#1c548f;
+  --sf-bg:#081d38;
+  --sf-bg-deep:#051426;
+  --sf-surface:#0e3259;
+  --sf-surface-2:#123a66;
+  --sf-surface-3:#164374;
   --sf-line:rgba(255,255,255,.12);
   --sf-line-2:rgba(255,255,255,.22);
   --sf-text:#ffffff;
@@ -16,24 +16,24 @@
   --sf-text-3:#a9c3dd;
   --sf-accent:#f4c542;
   --sf-accent-dp:#d9a81f;
-  --sf-shadow:#06192f;
+  --sf-shadow:#04101f;
 
   /* override متغیرهای قدیمی */
-  --cream:#0a2545;
-  --soft:#123f6f;
+  --cream:#081d38;
+  --soft:#0e3259;
   --line:rgba(255,255,255,.12);
   --ink:#ffffff;
   --muted:#d5e3f2;
 
   /* پل توکن‌های دیزاین‌سیستم app.css → تم تیره */
-  --c-bg:#0a2545;
-  --c-surface:#123f6f;
-  --c-surface-2:#17497e;
+  --c-bg:#081d38;
+  --c-surface:#0e3259;
+  --c-surface-2:#123a66;
   --c-brand:rgba(255,255,255,.18);
   --c-brand-deep:rgba(255,255,255,.10);
   --c-on-brand:#ffffff;
   --c-accent:#f4c542;
-  --c-on-accent:#0a2545;
+  --c-on-accent:#081d38;
   --c-text:#ffffff;
   --c-text-2:#d5e3f2;
   --c-text-3:#a9c3dd;
@@ -50,9 +50,9 @@ body.in-app{background:var(--sf-bg)}
    هدر — شیشه‌ای
    ============================================================ */
 .header{
-  background:rgba(7,25,46,.62)!important;
-  backdrop-filter:blur(26px) saturate(150%);
-  -webkit-backdrop-filter:blur(26px) saturate(150%);
+  background:rgba(5,18,35,.52)!important;
+  backdrop-filter:blur(30px) saturate(160%);
+  -webkit-backdrop-filter:blur(30px) saturate(160%);
   border-bottom:1px solid rgba(255,255,255,.16)!important;
   box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px -20px rgba(0,0,0,.6)
 }
@@ -62,7 +62,7 @@ body.in-app{background:var(--sf-bg)}
 .brand{gap:10px;flex-shrink:0}
 .brand-mark{
   width:40px;height:40px;border-radius:12px;
-  background:linear-gradient(150deg,#1a4a7e,#0b2a52);
+  background:linear-gradient(150deg,#164374,#051426);
   border:1px solid rgba(255,255,255,.16);
   box-shadow:0 6px 18px -8px rgba(0,0,0,.7),0 0 0 1px rgba(244,197,66,.14);
   transform:rotate(-4deg);
@@ -237,7 +237,7 @@ body.in-app{background:var(--sf-bg)}
    ============================================================ */
 .hero{
   background:
-    radial-gradient(ellipse 70% 90% at 12% 8%,rgba(31,82,137,.85),transparent 62%),
+    radial-gradient(ellipse 70% 90% at 12% 8%,rgba(22,67,116,.85),transparent 62%),
     radial-gradient(ellipse 55% 70% at 92% 0%,rgba(244,197,66,.10),transparent 60%),
     var(--sf-bg)!important;
   color:var(--sf-text)!important;
@@ -357,13 +357,13 @@ body.in-app{background:var(--sf-bg)}
 .last-cta{
   background:
     radial-gradient(ellipse 70% 120% at 88% 0%,rgba(244,197,66,.14),transparent 60%),
-    linear-gradient(160deg,#14457a,#0a2545 70%)!important;
+    linear-gradient(160deg,#123a66,#081d38 70%)!important;
   border:1px solid rgba(255,255,255,.18);
   color:var(--sf-text)
 }
 .last-cta h2{color:#ffffff}
 .last-cta p{color:var(--sf-text-2)}
-.last-cta .button{background:var(--sf-accent);color:#0a2545}
+.last-cta .button{background:var(--sf-accent);color:#081d38}
 .last-cta .button:hover{background:#ffd35c}
 
 /* ============================================================
@@ -392,12 +392,12 @@ body:not(.in-app) .path-note b{color:var(--sf-accent)}
 
 /* CTA پایانی: سرمهٔ عمیق با متن سفید و دکمهٔ زرد */
 body:not(.in-app) .last-cta{
-  background:radial-gradient(ellipse 70% 120% at 88% 0%,rgba(244,197,66,.14),transparent 60%),linear-gradient(160deg,#14457a,#0a2545 70%)!important;
+  background:radial-gradient(ellipse 70% 120% at 88% 0%,rgba(244,197,66,.14),transparent 60%),linear-gradient(160deg,#123a66,#081d38 70%)!important;
   border:1px solid rgba(255,255,255,.18)
 }
 body:not(.in-app) .last-cta h2{color:#ffffff}
 body:not(.in-app) .last-cta p{color:var(--sf-text-2)}
-body:not(.in-app) .last-cta .button{background:var(--sf-accent);color:#0a2545}
+body:not(.in-app) .last-cta .button{background:var(--sf-accent);color:#081d38}
 body:not(.in-app) .last-cta .button:hover{background:#ffd35c}
 body:not(.in-app) .last-cta .button{box-shadow:0 5px 0 rgba(0,0,0,.28)}
 body:not(.in-app) .last-cta .button:hover{box-shadow:0 8px 0 rgba(0,0,0,.28)}
@@ -514,19 +514,19 @@ body.in-app .app-footer-nav a[aria-current=page]{background:var(--sf-accent);col
 .auth-legal{border-top-color:var(--sf-line-2)}
 .auth-legal .app-check{background:rgba(255,255,255,.05)!important;border-color:var(--sf-line-2)!important;color:var(--sf-text-2)}
 .auth-error{background:rgba(200,90,60,.16);border-right-color:#e0764f;color:#ffc7b4}
-.auth-submit{background:var(--sf-accent);color:#0a2545;box-shadow:0 4px 0 #c9a132}
+.auth-submit{background:var(--sf-accent);color:#081d38;box-shadow:0 4px 0 #c9a132}
 .auth-submit:hover{background:#ffd35c;box-shadow:0 7px 0 #c9a132}
-.button.auth-submit,.auth-submit.button{background:var(--sf-accent)!important;color:#0a2545!important;box-shadow:0 4px 0 #c9a132!important}
-.button.auth-submit:hover,.auth-submit.button:hover{background:#ffd35c!important;color:#0a2545!important}
+.button.auth-submit,.auth-submit.button{background:var(--sf-accent)!important;color:#081d38!important;box-shadow:0 4px 0 #c9a132!important}
+.button.auth-submit:hover,.auth-submit.button:hover{background:#ffd35c!important;color:#081d38!important}
 
 /* دکمهٔ هدر داخل اپ */
 body.in-app .header-action{
   background:var(--sf-accent)!important;
-  color:#0a2545!important;
+  color:#081d38!important;
   border-color:var(--sf-accent)!important;
   box-shadow:0 3px 0 var(--sf-shadow)!important
 }
-.auth-aside{background:linear-gradient(160deg,#17497c,#0f3666 55%,#0b2b52)}
+.auth-aside{background:linear-gradient(160deg,#123a66,#081d38 55%,#051426)}
 .auth-demo{color:var(--sf-text-3)}
 
 /* ============================================================
@@ -637,9 +637,9 @@ body.in-app .header-action{
 .practice-track li.is-done small,.practice-track li.is-now small,
 .pay-steps li strong,.xp-total,.app-metric,.app-card.dark{color:var(--sf-text)!important}
 .hub-topic-list li.is-done,.hub-topic-list li.is-done .hub-topic-state{color:var(--sf-accent)!important}
-.practice-track li.is-done .track-dot,.practice-track li.is-now .track-dot{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#0a2545!important}
-.sidebar-monogram{background:var(--sf-accent)!important;color:#0a2545!important}
-.journey-node.is-done{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#0a2545!important}
+.practice-track li.is-done .track-dot,.practice-track li.is-now .track-dot{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#081d38!important}
+.sidebar-monogram{background:var(--sf-accent)!important;color:#081d38!important}
+.journey-node.is-done{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#081d38!important}
 .buddy-card span{color:var(--sf-text-2)!important}
 .app-topline .pill,.app-phone,.app-choice[aria-pressed=true]{color:var(--sf-text)!important}
 .app-note.error{color:#ffc7b4!important}
