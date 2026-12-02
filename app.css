@@ -890,8 +890,7 @@ body:not(.in-app) .hero-foot{font-size:13px;margin-top:16px}
 }
 
 /* ---------- عرض‌های خیلی کم: ۳۶۰ و کمتر ---------- */
-@media(max-width:430px){
-  body:not(.in-app) .header-row{gap:7px;height:64px}
+@media(max-width:430px){  body:not(.in-app) .header-row{gap:7px;height:64px}
   body:not(.in-app) .brand-name{font-size:19px;letter-spacing:-1px}
   body:not(.in-app) .brand-mark{width:28px;height:28px;border-radius:9px}
   body:not(.in-app) .header-action{min-height:38px;font-size:12px;padding:0 12px;box-shadow:0 2px 0 var(--c-brand)}
@@ -919,3 +918,23 @@ body:not(.in-app) .hero-foot{font-size:13px;margin-top:16px}
 }
 
 
+
+/* ---------- بخش تمرین رایگان: بدون فضای مرده ---------- */
+body:not(.in-app) .value-lab{border-top:0;padding-block:64px}
+body:not(.in-app) .value-lab .heading{margin-top:10px}
+body:not(.in-app) .phrase-card{
+  padding:28px 22px;
+  margin:20px 0;
+  border:2px solid var(--c-brand);
+  box-shadow:0 6px 0 var(--c-accent)
+}
+body:not(.in-app) .value-lab .button{margin-top:4px}
+
+/* ---------- نوار چهار آیتمی: از پرکننده به نقطهٔ تأکید ---------- */
+body:not(.in-app) .strip{
+  background:var(--c-surface);
+  border-block:2px solid var(--c-brand);
+  padding-block:18px
+}
+body:not(.in-app) .strip-item{font-weight:600;color:var(--c-text)}
+body:not(.in-app) .strip-label{color:var(--c-text-2)}
