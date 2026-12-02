@@ -812,6 +812,99 @@ body:not(.in-app) .level-node-caption{
 }
 /* عدد تزئینی از مسیر گره‌ها دور شود */
 body:not(.in-app) .level:after{bottom:auto;top:-24px;font-size:88px;color:#0f366604;pointer-events:none}
+
+/* ---------- زبان بصری یکسان: سایهٔ سخت، هم‌خانوادهٔ دکمه‌ها ---------- */
+body:not(.in-app) .problem,
+body:not(.in-app) .level,
+body:not(.in-app) .plan{
+  border:2px solid var(--c-brand);
+  box-shadow:0 6px 0 var(--c-brand);
+  background:var(--c-surface)
+}
+body:not(.in-app) .problem:hover,
+body:not(.in-app) .level:hover{box-shadow:0 9px 0 var(--c-brand)}
+
+/* ---------- سه مرحله در یک نگاه: وزن از نزدیکی، نه از محو شدن ---------- */
+body:not(.in-app) .level{border-top-width:6px;border-top-color:var(--c-accent)}
+body:not(.in-app) .level.gold{
+  border-color:#0f3666a8;
+  border-top-color:var(--c-brand);
+  box-shadow:0 6px 0 #0f3666a8
+}
+body:not(.in-app) .level.gold:hover{box-shadow:0 9px 0 #0f3666a8}
+body:not(.in-app) .level.diamond{
+  border-color:#0f366673;
+  border-top-color:#0f3666a8;
+  box-shadow:0 6px 0 #0f366673;
+  color:var(--c-text)
+}
+body:not(.in-app) .level.diamond:hover{box-shadow:0 9px 0 #0f366673}
+body:not(.in-app) .level-top>span{background:var(--c-surface);border:1px solid #0f366629;color:var(--c-text-2)}
+
+/* پلن برجسته: سایهٔ زرد روی بدنهٔ سرمه‌ای */
+body:not(.in-app) .plan:nth-child(2){box-shadow:0 6px 0 var(--c-accent)}
+body:not(.in-app) .plan:nth-child(2):hover{box-shadow:0 9px 0 var(--c-accent)}
+/* دکمهٔ خط‌دار روی سفید: حاشیهٔ سرمه‌ای تا گم نشود */
+body:not(.in-app) .plan .button.outline{
+  border:2px solid var(--c-brand);
+  background:var(--c-surface);
+  box-shadow:0 3px 0 var(--c-brand)
+}
+body:not(.in-app) .plan .button.outline:hover{background:var(--c-accent)}
+
+/* ---------- ریتم صفحه: شکستن یکنواختی کرم ---------- */
+body:not(.in-app) .plans{
+  background:var(--c-surface);
+  border:2px solid var(--c-brand);
+  box-shadow:0 6px 0 var(--c-brand);
+  border-radius:24px;
+  padding-inline:38px;
+  padding-block:52px;
+  margin-block:20px
+}
+body:not(.in-app) .plan:nth-child(2) p{color:#dbe6f2}
+body:not(.in-app) .plan:nth-child(2) .plan-price small{color:#c9d8e8}
+body:not(.in-app) .daily-box{
+  background:radial-gradient(ellipse at 0 0,#f4c54222,transparent 62%),var(--c-surface);
+  border:2px solid var(--c-brand);
+  box-shadow:0 6px 0 var(--c-brand)
+}
+body:not(.in-app) .task{border-color:#0f366626}
+body:not(.in-app) .task:nth-child(2){border-color:var(--c-brand);box-shadow:0 3px 0 #0f366629}
+
+@media(max-width:760px){
+  body:not(.in-app) .plans{padding-inline:18px;border-radius:18px;margin-block:12px}
+}
+
+/* ---------- هیرو: تیتر بزرگ‌تر، حاشیه‌ها کمتر ---------- */
+body:not(.in-app) .hero{padding:52px 0 58px}
+body:not(.in-app) .hero h1{font-size:clamp(40px,4.6vw,62px);margin:18px 0 16px;letter-spacing:-2px}
+body:not(.in-app) .hero-copy>p{font-size:18px;line-height:2;max-width:490px}
+body:not(.in-app) .hero-actions{margin-top:24px}
+body:not(.in-app) .hero .small-note,
+body:not(.in-app) .hero-foot{font-size:13px;margin-top:16px}
+@media(max-width:760px){
+  body:not(.in-app) .hero{padding:34px 0 40px}
+  body:not(.in-app) .hero h1{font-size:clamp(34px,8.6vw,44px);letter-spacing:-1.2px}
+  body:not(.in-app) .hero-copy>p{font-size:16px}
+}
+
+/* ---------- عرض‌های خیلی کم: ۳۶۰ و کمتر ---------- */
+@media(max-width:430px){
+  body:not(.in-app) .header-row{gap:7px;height:64px}
+  body:not(.in-app) .brand-name{font-size:19px;letter-spacing:-1px}
+  body:not(.in-app) .brand-mark{width:28px;height:28px;border-radius:9px}
+  body:not(.in-app) .header-action{min-height:38px;font-size:12px;padding:0 12px;box-shadow:0 2px 0 var(--c-brand)}
+  body:not(.in-app) .header .text-link{font-size:11px;padding-block:2px}
+  body:not(.in-app) .hero-level-chip{font-size:11px;padding:4px 9px;gap:6px}
+  body:not(.in-app) .hero-character-say{font-size:12px;padding:9px 11px;box-shadow:4px 4px 0 var(--c-accent)}
+  body:not(.in-app) .hero-character-art{width:104px}
+  body:not(.in-app) .method-grid{grid-template-columns:1fr}
+  body:not(.in-app) .plans{padding-inline:14px}
+  body:not(.in-app) .level-nodes{gap:6px}
+  body:not(.in-app) .level-node{width:38px;height:38px;font-size:15px}
+  body:not(.in-app) .level-node-caption{font-size:11px}
+}
 @keyframes level-node-pulse{
   0%,100%{box-shadow:0 3px 0 #c9a132,0 0 0 0 #f4c54255}
   50%{box-shadow:0 3px 0 #c9a132,0 0 0 9px #f4c54200}
