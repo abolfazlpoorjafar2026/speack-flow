@@ -4,39 +4,40 @@
    ============================================================ */
 
 :root{
-  --sf-bg:#0f3666;
-  --sf-bg-deep:#0b2a52;
-  --sf-surface:#15406f;
-  --sf-surface-2:#1a4a7e;
-  --sf-surface-3:#1f5289;
-  --sf-line:rgba(255,255,255,.10);
-  --sf-line-2:rgba(255,255,255,.18);
-  --sf-text:#f1f6fd;
-  --sf-text-2:#a9c1dd;
-  --sf-text-3:#8aa6c6;
+  --sf-bg:#0a2545;
+  --sf-bg-deep:#06192f;
+  --sf-surface:#123f6f;
+  --sf-surface-2:#17497e;
+  --sf-surface-3:#1c548f;
+  --sf-line:rgba(255,255,255,.12);
+  --sf-line-2:rgba(255,255,255,.22);
+  --sf-text:#ffffff;
+  --sf-text-2:#d5e3f2;
+  --sf-text-3:#a9c3dd;
   --sf-accent:#f4c542;
   --sf-accent-dp:#d9a81f;
+  --sf-shadow:#06192f;
 
   /* override متغیرهای قدیمی */
-  --cream:#0f3666;
-  --soft:#15406f;
-  --line:rgba(255,255,255,.10);
-  --ink:#f1f6fd;
-  --muted:#a9c1dd;
+  --cream:#0a2545;
+  --soft:#123f6f;
+  --line:rgba(255,255,255,.12);
+  --ink:#ffffff;
+  --muted:#d5e3f2;
 
   /* پل توکن‌های دیزاین‌سیستم app.css → تم تیره */
-  --c-bg:#0f3666;
-  --c-surface:#15406f;
-  --c-surface-2:#1a4a7e;
-  --c-brand:#2d5f97;
-  --c-brand-deep:#0b2a52;
+  --c-bg:#0a2545;
+  --c-surface:#123f6f;
+  --c-surface-2:#17497e;
+  --c-brand:rgba(255,255,255,.18);
+  --c-brand-deep:rgba(255,255,255,.10);
   --c-on-brand:#ffffff;
   --c-accent:#f4c542;
-  --c-on-accent:#0f3666;
-  --c-text:#f1f6fd;
-  --c-text-2:#b6cbe3;
-  --c-text-3:#93aecb;
-  --c-border:rgba(255,255,255,.14);
+  --c-on-accent:#0a2545;
+  --c-text:#ffffff;
+  --c-text-2:#d5e3f2;
+  --c-text-3:#a9c3dd;
+  --c-border:rgba(255,255,255,.16);
   --c-success:#6fbf99;
 }
 
@@ -49,11 +50,11 @@ body.in-app{background:var(--sf-bg)}
    هدر — شیشه‌ای
    ============================================================ */
 .header{
-  background:rgba(10,37,72,.90)!important;
-  backdrop-filter:blur(18px) saturate(125%);
-  -webkit-backdrop-filter:blur(18px) saturate(125%);
-  border-bottom:1px solid rgba(255,255,255,.14)!important;
-  box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 30px -20px rgba(0,0,0,.6)
+  background:rgba(7,25,46,.62)!important;
+  backdrop-filter:blur(26px) saturate(150%);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);
+  border-bottom:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px -20px rgba(0,0,0,.6)
 }
 .header-row{height:80px;gap:16px}
 
@@ -353,11 +354,17 @@ body.in-app{background:var(--sf-bg)}
 .faq-list details[open] summary:after{background:var(--sf-accent);color:#0f3666;border-color:var(--sf-accent)}
 .faq-list details p{color:var(--sf-text-2)}
 
-.last-cta{background:var(--sf-accent)!important;border:0;color:#0f3666}
-.last-cta h2{color:#0f3666}
-.last-cta p{color:#5a4a12}
-.last-cta .button{background:#0f3666;color:var(--sf-accent)}
-.last-cta .button:hover{background:#0b2a52}
+.last-cta{
+  background:
+    radial-gradient(ellipse 70% 120% at 88% 0%,rgba(244,197,66,.14),transparent 60%),
+    linear-gradient(160deg,#14457a,#0a2545 70%)!important;
+  border:1px solid rgba(255,255,255,.18);
+  color:var(--sf-text)
+}
+.last-cta h2{color:#ffffff}
+.last-cta p{color:var(--sf-text-2)}
+.last-cta .button{background:var(--sf-accent);color:#0a2545}
+.last-cta .button:hover{background:#ffd35c}
 
 /* ============================================================
    فوتر
@@ -383,13 +390,17 @@ body:not(.in-app) .problem h3{color:var(--sf-text)}
 body:not(.in-app) .problem p{color:var(--sf-text-2)}
 body:not(.in-app) .path-note b{color:var(--sf-accent)}
 
-/* CTA پایانی: زرد با متن سرمه‌ای */
-body:not(.in-app) .last-cta h2{color:#0f3666}
-body:not(.in-app) .last-cta p{color:#5a4a12}
-body:not(.in-app) .last-cta .button{background:#0f3666;color:var(--sf-accent)}
-body:not(.in-app) .last-cta .button:hover{background:#0b2a52}
-body:not(.in-app) .last-cta .button{box-shadow:0 5px 0 rgba(0,0,0,.25)}
-body:not(.in-app) .last-cta .button:hover{box-shadow:0 8px 0 rgba(0,0,0,.25)}
+/* CTA پایانی: سرمهٔ عمیق با متن سفید و دکمهٔ زرد */
+body:not(.in-app) .last-cta{
+  background:radial-gradient(ellipse 70% 120% at 88% 0%,rgba(244,197,66,.14),transparent 60%),linear-gradient(160deg,#14457a,#0a2545 70%)!important;
+  border:1px solid rgba(255,255,255,.18)
+}
+body:not(.in-app) .last-cta h2{color:#ffffff}
+body:not(.in-app) .last-cta p{color:var(--sf-text-2)}
+body:not(.in-app) .last-cta .button{background:var(--sf-accent);color:#0a2545}
+body:not(.in-app) .last-cta .button:hover{background:#ffd35c}
+body:not(.in-app) .last-cta .button{box-shadow:0 5px 0 rgba(0,0,0,.28)}
+body:not(.in-app) .last-cta .button:hover{box-shadow:0 8px 0 rgba(0,0,0,.28)}
 
 /* مسیر: مرزهای مرحله روی زمینهٔ سرمه‌ای */
 body:not(.in-app) .level.gold{border-color:rgba(255,255,255,.16);border-top-color:rgba(244,197,66,.5);box-shadow:0 6px 0 rgba(0,0,0,.22)}
@@ -503,8 +514,18 @@ body.in-app .app-footer-nav a[aria-current=page]{background:var(--sf-accent);col
 .auth-legal{border-top-color:var(--sf-line-2)}
 .auth-legal .app-check{background:rgba(255,255,255,.05)!important;border-color:var(--sf-line-2)!important;color:var(--sf-text-2)}
 .auth-error{background:rgba(200,90,60,.16);border-right-color:#e0764f;color:#ffc7b4}
-.auth-submit{background:var(--sf-accent);color:#0f3666;box-shadow:0 4px 0 #c9a132}
+.auth-submit{background:var(--sf-accent);color:#0a2545;box-shadow:0 4px 0 #c9a132}
 .auth-submit:hover{background:#ffd35c;box-shadow:0 7px 0 #c9a132}
+.button.auth-submit,.auth-submit.button{background:var(--sf-accent)!important;color:#0a2545!important;box-shadow:0 4px 0 #c9a132!important}
+.button.auth-submit:hover,.auth-submit.button:hover{background:#ffd35c!important;color:#0a2545!important}
+
+/* دکمهٔ هدر داخل اپ */
+body.in-app .header-action{
+  background:var(--sf-accent)!important;
+  color:#0a2545!important;
+  border-color:var(--sf-accent)!important;
+  box-shadow:0 3px 0 var(--sf-shadow)!important
+}
 .auth-aside{background:linear-gradient(160deg,#17497c,#0f3666 55%,#0b2b52)}
 .auth-demo{color:var(--sf-text-3)}
 
@@ -604,6 +625,42 @@ body.in-app .app-footer-nav a[aria-current=page]{background:var(--sf-accent);col
 .onboard-shell{background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 60%)!important;color:var(--sf-text)}
 .app-demo-controls{background:var(--sf-surface)!important}
 .app-demo-controls summary{color:var(--sf-text)}
+
+/* ============================================================
+   هیچ متن سرمه‌ای روی زمینهٔ سرمه‌ای
+   ============================================================ */
+.app-subtle-link,.app-form-footer a,.back-chip,.back-chip:hover,
+.dash-back h2,.onboard-title,.onboard-back:hover,.onboard-next,
+.onboard-choice:hover,.onboard-choice.is-on,.onboard-choice.is-on .choice-mark,
+.stage-option:hover,.stage-option.is-on,.stage-option strong,
+.hub-chip,.hub-track-wrap h3,.hub-topics h3,.hub-topic-start,
+.practice-track li.is-done small,.practice-track li.is-now small,
+.pay-steps li strong,.xp-total,.app-metric,.app-card.dark{color:var(--sf-text)!important}
+.hub-topic-list li.is-done,.hub-topic-list li.is-done .hub-topic-state{color:var(--sf-accent)!important}
+.practice-track li.is-done .track-dot,.practice-track li.is-now .track-dot{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#0a2545!important}
+.sidebar-monogram{background:var(--sf-accent)!important;color:#0a2545!important}
+.journey-node.is-done{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#0a2545!important}
+.buddy-card span{color:var(--sf-text-2)!important}
+.app-topline .pill,.app-phone,.app-choice[aria-pressed=true]{color:var(--sf-text)!important}
+.app-note.error{color:#ffc7b4!important}
+.app-stage:nth-child(3){color:var(--sf-text)!important}
+.page-head{color:var(--sf-text)!important}
+
+/* دکمه‌های سرمه‌ای روی سرمه‌ای → شیشه‌ای روشن یا زرد */
+.button.navy{background:rgba(255,255,255,.12)!important;color:#ffffff!important;box-shadow:0 4px 0 rgba(0,0,0,.3)!important}
+.button.navy:hover{background:rgba(255,255,255,.18)!important;color:#ffffff!important}
+.app-card.dark .button.outline{color:#ffffff!important;border-color:rgba(255,255,255,.34)!important}
+.app-actions .button.navy,.app-list .button.navy{background:rgba(255,255,255,.12)!important;color:#ffffff!important}
+
+/* سایهٔ سخت دکمه‌های زرد: سرمهٔ عمیق، نه لبهٔ سفید */
+body:not(.in-app) .hero-actions .button{box-shadow:0 5px 0 var(--sf-shadow)!important}
+body:not(.in-app) .hero-actions .button:hover{box-shadow:0 8px 0 var(--sf-shadow)!important}
+body:not(.in-app) .header-action{box-shadow:0 3px 0 var(--sf-shadow)!important}
+body:not(.in-app) .header-action:hover{box-shadow:0 5px 0 var(--sf-shadow)!important}
+body:not(.in-app) .level-node{box-shadow:none!important}
+
+.progress-ring b{color:#ffffff!important}
+.progress-caption{color:var(--sf-text-2)!important}
 
 /* ============================================================
    واکنش‌گرا
