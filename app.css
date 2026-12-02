@@ -938,3 +938,29 @@ body:not(.in-app) .strip{
 }
 body:not(.in-app) .strip-item{font-weight:600;color:var(--c-text)}
 body:not(.in-app) .strip-label{color:var(--c-text-2)}
+
+/* ---------- داستان و پرسش‌ها: هم‌خانوادهٔ بقیهٔ سطح‌ها ---------- */
+body:not(.in-app) .story blockquote{
+  border:2px solid var(--c-brand);
+  box-shadow:0 6px 0 var(--c-brand);
+  padding:34px 30px 28px
+}
+body:not(.in-app) .story blockquote:before{top:-44px;left:24px;font-size:74px}
+body:not(.in-app) .faq-list details{
+  border:2px solid #0f366629;
+  box-shadow:0 3px 0 #0f36661f;
+  padding:18px 22px
+}
+body:not(.in-app) .faq-list details[open]{
+  border-color:var(--c-brand);
+  box-shadow:0 4px 0 var(--c-brand);
+  background:var(--c-surface)
+}
+body:not(.in-app) .faq-list summary:after{
+  background:var(--c-brand);color:var(--c-accent);
+  border-radius:9px
+}
+body:not(.in-app) .founder-symbol{background:var(--c-brand);color:var(--c-accent);border-radius:12px}
+
+/* آدمک تنها، بدون حباب */
+body:not(.in-app) .hero-character{gap:0}
