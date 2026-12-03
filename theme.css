@@ -584,6 +584,10 @@ body.in-app .header-action{
 .product-footer{color:var(--sf-text-2)!important;border-top-color:rgba(244,197,66,.45)!important}
 .product-footer a{color:var(--sf-accent)}
 
+/* کارت‌های آماری: عدد و برچسب هر دو از راست */
+.dash-stat{align-items:start;text-align:right}
+.dash-stat .stat-value,.dash-stat .stat-label{text-align:right}
+
 /* گیمیفیکیشن */
 .xp-total{color:var(--sf-text)!important}
 .earned-badge{border-color:rgba(255,255,255,.2)!important;color:var(--sf-text-2)}
@@ -659,7 +663,11 @@ body:not(.in-app) .header-action{box-shadow:0 3px 0 var(--sf-shadow)!important}
 body:not(.in-app) .header-action:hover{box-shadow:0 5px 0 var(--sf-shadow)!important}
 body:not(.in-app) .level-node{box-shadow:none!important}
 
-.progress-ring b{color:#ffffff!important}
+/* قرص داخلی حلقه هم‌رنگ سطح */
+.progress-ring:before{background:var(--sf-surface)!important}
+.progress-ring{background:conic-gradient(var(--sf-accent) calc(var(--value) * 1%),rgba(255,255,255,.24) 0)!important}
+
+body.in-app .progress-ring b,#product-app .progress-ring b,.progress-ring b{color:#ffffff!important;-webkit-text-fill-color:#ffffff}
 .progress-caption{color:var(--sf-text-2)!important}
 
 /* ============================================================
@@ -781,7 +789,7 @@ body:not(.in-app) .practice-top{font-size:13px}
 body:not(.in-app) .practice-top .en{font-size:12.5px}
 
 /* نشان مسیر کوچک بالای تیتر */
-body:not(.in-app) .hero-grid{align-items:start}
+body:not(.in-app) .hero-grid{align-items:center}
 .hero-trail{
   display:inline-flex;align-items:center;gap:11px;
   padding:8px 15px;border-radius:999px;
@@ -800,6 +808,72 @@ body:not(.in-app) .hero-grid{align-items:start}
   box-shadow:0 0 0 3px rgba(244,197,66,.20)
 }
 .trail-dots em{display:block;width:15px;height:1.5px;background:rgba(244,197,66,.38)}
+
+/* ============================================================
+   زبان مشترک کاغذ و سه‌بعد در بدنهٔ لندینگ
+   ============================================================ */
+body:not(.in-app) .problem,
+body:not(.in-app) .level,
+body:not(.in-app) .plan,
+body:not(.in-app) .daily-box,
+body:not(.in-app) .phrase-card,
+body:not(.in-app) .story blockquote,
+body:not(.in-app) .faq-list details,
+body:not(.in-app) .plans{
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.13),
+    0 2px 0 rgba(255,255,255,.05),
+    0 4px 0 rgba(255,255,255,.034),
+    0 26px 50px -34px rgba(0,0,0,.85)!important;
+  transition:transform .35s cubic-bezier(.22,.9,.28,1),box-shadow .35s,border-color .25s
+}
+body:not(.in-app) .problem:hover,
+body:not(.in-app) .level:hover,
+body:not(.in-app) .plan:hover{
+  transform:translateY(-5px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.22),
+    0 3px 0 rgba(255,255,255,.06),
+    0 6px 0 rgba(255,255,255,.04),
+    0 36px 60px -34px rgba(0,0,0,.9)!important
+}
+body:not(.in-app) .plan:nth-child(2){
+  box-shadow:
+    0 0 0 1px rgba(244,197,66,.55),
+    0 2px 0 rgba(244,197,66,.22),
+    0 4px 0 rgba(244,197,66,.13),
+    0 26px 50px -34px rgba(0,0,0,.85)!important
+}
+body:not(.in-app) .plan:nth-child(2):hover{
+  box-shadow:
+    0 0 0 1px rgba(244,197,66,.7),
+    0 3px 0 rgba(244,197,66,.3),
+    0 6px 0 rgba(244,197,66,.18),
+    0 36px 60px -34px rgba(0,0,0,.9)!important
+}
+
+/* نوار چهار آیتمی: عمق کم، نه کارت */
+body:not(.in-app) .strip{
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.1),
+    0 2px 0 rgba(255,255,255,.035)!important
+}
+body:not(.in-app) .strip-item b{
+  box-shadow:0 2px 0 rgba(0,0,0,.35)
+}
+
+/* مرحله‌ها: تا خوردن ملایم به سمت بیننده */
+body:not(.in-app) .path-grid{perspective:1600px}
+body:not(.in-app) .level{transform-style:preserve-3d}
+body:not(.in-app) .level:hover{transform:perspective(1600px) rotateX(2.2deg) translateY(-6px)}
+
+/* پرسش‌ها: باز شدن با عمق */
+body:not(.in-app) .faq-list details[open]{
+  box-shadow:
+    0 0 0 1px rgba(244,197,66,.35),
+    0 2px 0 rgba(244,197,66,.16),
+    0 24px 46px -32px rgba(0,0,0,.8)!important
+}
 
 /* ============================================================
    واکنش‌گرا
