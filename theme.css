@@ -780,6 +780,27 @@ body:not(.in-app) .sample-label{font-size:11.5px}
 body:not(.in-app) .practice-top{font-size:13px}
 body:not(.in-app) .practice-top .en{font-size:12.5px}
 
+/* نشان مسیر کوچک بالای تیتر */
+body:not(.in-app) .hero-grid{align-items:start}
+.hero-trail{
+  display:inline-flex;align-items:center;gap:11px;
+  padding:8px 15px;border-radius:999px;
+  background:rgba(244,197,66,.10);
+  border:1px solid rgba(244,197,66,.30);
+  font-size:13px;font-weight:700;line-height:1.6;color:#ffe08a;
+  margin-bottom:20px
+}
+.trail-dots{display:inline-flex;align-items:center;direction:ltr}
+.trail-dots i{
+  width:9px;height:9px;border-radius:50%;
+  border:1.5px solid rgba(244,197,66,.55);background:transparent;display:block
+}
+.trail-dots i:first-child{
+  background:var(--sf-accent);border-color:var(--sf-accent);
+  box-shadow:0 0 0 3px rgba(244,197,66,.20)
+}
+.trail-dots em{display:block;width:15px;height:1.5px;background:rgba(244,197,66,.38)}
+
 /* ============================================================
    واکنش‌گرا
    ============================================================ */

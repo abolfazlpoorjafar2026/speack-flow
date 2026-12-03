@@ -649,7 +649,7 @@
   const sheetBtns=[...document.querySelectorAll('[data-sheet-btn]')];
   let sheetTimer=null, sheetIndex=0;
   const applySheet=id=>{if(!sheetStack||sheetStack.dataset.sheet===id)return;sheetStack.dataset.sheet=id;sheetIndex=Math.max(0,sheetBtns.findIndex(b=>b.dataset.sheetBtn===id));sheetBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sheetBtn===id)));};
-  const startSheetTimer=()=>{if(!sheetStack||sheetBtns.length<2)return;clearInterval(sheetTimer);sheetTimer=setInterval(()=>{if(document.hidden)return;applySheet(sheetBtns[(sheetIndex+1)%sheetBtns.length].dataset.sheetBtn);},6000);};
+  const startSheetTimer=()=>{if(!sheetStack||sheetBtns.length<2)return;clearInterval(sheetTimer);sheetTimer=setInterval(()=>{if(document.hidden)return;applySheet(sheetBtns[(sheetIndex+1)%sheetBtns.length].dataset.sheetBtn);},4000);};
   sheetBtns.forEach(btn=>btn.addEventListener('click',()=>{applySheet(btn.dataset.sheetBtn);startSheetTimer();}));
   if(sheetStack){sheetStack.addEventListener('mouseenter',()=>clearInterval(sheetTimer));sheetStack.addEventListener('mouseleave',startSheetTimer);}
   startSheetTimer();
