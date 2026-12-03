@@ -645,6 +645,15 @@
   const tabs=[...document.querySelectorAll('[data-scene]')];
   function selectTab(tab){const t=C.topics[tab.dataset.scene];tabs.forEach(el=>{el.setAttribute('aria-selected',String(el===tab));el.tabIndex=el===tab?0:-1;});$('#scene-panel').setAttribute('aria-labelledby',tab.id);$('#partner-line').textContent=t.question;$('#user-line').textContent=t.wrong;$('#better-line').textContent=t.phrase;$('#tip-line').textContent=t.tip;}
   tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',e=>{const next=e.key==='ArrowLeft'?(i+1)%3:e.key==='ArrowRight'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(next!==null){e.preventDefault();selectTab(tabs[next]);tabs[next].focus();}});});
+  const sheetStack=$('.sheet-stack');
+  const sheetBtns=[...document.querySelectorAll('[data-sheet-btn]')];
+  sheetBtns.forEach(btn=>btn.addEventListener('click',()=>{
+    if(!sheetStack) return;
+    const target=btn.dataset.sheetBtn;
+    if(sheetStack.dataset.sheet===target) return;
+    sheetStack.dataset.sheet=target;
+    sheetBtns.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  }));
   window.addEventListener('hashchange',()=>{closeMenu();render();});
   render();
 })();

@@ -348,7 +348,7 @@ body.in-app{background:var(--sf-bg)}
 .founder-symbol{background:var(--sf-accent);color:#0f3666}
 
 .faq-list details{background:rgba(255,255,255,.04)!important;border-color:var(--sf-line)!important}
-.faq-list details[open]{border-color:rgba(244,197,66,.35)!important;background:rgba(244,197,66,.06)!important}
+.faq-list details[open]{border-color:rgba(244,197,66,.35)!important;background:rgba(244,197,66,.04)!important}
 .faq-list summary{color:var(--sf-text)}
 .faq-list summary:after{background:rgba(255,255,255,.07);color:var(--sf-accent);border-color:var(--sf-line)}
 .faq-list details[open] summary:after{background:var(--sf-accent);color:#0f3666;border-color:var(--sf-accent)}
@@ -463,7 +463,7 @@ body:not(.in-app) .task:nth-child(2){border-color:rgba(244,197,66,.4);box-shadow
 
 /* پرسش‌های متداول */
 body:not(.in-app) .faq-list details{border-color:var(--sf-line);box-shadow:none}
-body:not(.in-app) .faq-list details[open]{border-color:rgba(244,197,66,.4);box-shadow:0 4px 0 rgba(244,197,66,.25);background:rgba(244,197,66,.06)}
+body:not(.in-app) .faq-list details[open]{border-color:rgba(244,197,66,.4);box-shadow:0 4px 0 rgba(244,197,66,.25);background:rgba(244,197,66,.04)}
 body:not(.in-app) .faq-list summary:after{background:rgba(255,255,255,.07);color:var(--sf-accent);border-radius:9px}
 body:not(.in-app) .faq-list details[open] summary:after{background:var(--sf-accent);color:#0f3666}
 
@@ -661,6 +661,125 @@ body:not(.in-app) .level-node{box-shadow:none!important}
 
 .progress-ring b{color:#ffffff!important}
 .progress-caption{color:var(--sf-text-2)!important}
+
+/* ============================================================
+   هیرو v2 — کلمات کم‌رنگ، ورقه‌های سه‌بعدی، بدون آدمک
+   ============================================================ */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-words{
+  position:absolute;inset:-6% -2%;z-index:0;pointer-events:none;
+  font-family:'DM Sans',sans-serif;direction:ltr;font-weight:800;
+  letter-spacing:-2px;color:rgba(255,255,255,.022);
+  -webkit-user-select:none;user-select:none
+}
+.hero-words span{position:absolute;white-space:nowrap}
+.hero-words span:nth-child(1){top:4%;left:2%;font-size:38px;transform:rotate(-7deg)}
+.hero-words span:nth-child(2){top:20%;left:30%;font-size:15px;transform:rotate(4deg);color:rgba(244,197,66,.03)}
+.hero-words span:nth-child(3){top:46%;left:1%;font-size:24px;transform:rotate(-3deg)}
+.hero-words span:nth-child(4){top:70%;left:9%;font-size:11px;transform:rotate(6deg)}
+.hero-words span:nth-child(5){top:88%;left:26%;font-size:13px;transform:rotate(-4deg)}
+.hero-words span:nth-child(6){top:8%;left:58%;font-size:12px;transform:rotate(5deg);color:rgba(244,197,66,.026)}
+.hero-words span:nth-child(7){top:32%;left:74%;font-size:13px;transform:rotate(-6deg)}
+.hero-words span:nth-child(8){top:62%;left:63%;font-size:11px;transform:rotate(3deg)}
+.hero-words span:nth-child(9){top:84%;left:72%;font-size:17px;transform:rotate(-5deg)}
+.hero-words span:nth-child(10){top:2%;left:86%;font-size:15px;transform:rotate(7deg)}
+.hero-words span:nth-child(11){top:38%;left:44%;font-size:11px;transform:rotate(-2deg)}
+.hero-words span:nth-child(12){top:74%;left:38%;font-size:12px;transform:rotate(8deg)}
+.hero-words span:nth-child(13){top:14%;left:16%;font-size:11px;transform:rotate(3deg)}
+.hero-words span:nth-child(14){top:54%;left:88%;font-size:12px;transform:rotate(-8deg)}
+.hero-words span:nth-child(15){top:92%;left:4%;font-size:15px;transform:rotate(2deg)}
+.hero-words span:nth-child(16){top:26%;left:52%;font-size:10px;transform:rotate(-3deg);color:rgba(244,197,66,.03)}
+.hero .wrap{position:relative;z-index:2}
+
+/* پس‌زمینهٔ کلمات کم‌رنگ برای بقیهٔ صفحه */
+.page-words{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  font-family:'DM Sans',sans-serif;direction:ltr;font-weight:800;
+  letter-spacing:-2px;color:rgba(255,255,255,.018);
+  -webkit-user-select:none;user-select:none
+}
+.page-words span{position:absolute;white-space:nowrap}
+.page-words span:nth-child(1){top:12%;left:4%;font-size:12px;transform:rotate(-6deg)}
+.page-words span:nth-child(2){top:38%;left:78%;font-size:15px;transform:rotate(5deg)}
+.page-words span:nth-child(3){top:62%;left:12%;font-size:13px;transform:rotate(4deg)}
+.page-words span:nth-child(4){top:82%;left:66%;font-size:11px;transform:rotate(-4deg)}
+.page-words span:nth-child(5){top:26%;left:40%;font-size:13px;transform:rotate(-3deg);color:rgba(244,197,66,.022)}
+.page-words span:nth-child(6){top:70%;left:44%;font-size:15px;transform:rotate(6deg)}
+.page-words span:nth-child(7){top:50%;left:28%;font-size:11px;transform:rotate(-7deg)}
+.page-words span:nth-child(8){top:6%;left:62%;font-size:12px;transform:rotate(3deg);color:rgba(244,197,66,.022)}
+body:not(.in-app) header,body:not(.in-app) main,body:not(.in-app) footer{position:relative;z-index:1}
+body.in-app .page-words{display:none}
+
+/* پشتهٔ ورقه‌های سه‌بعدی */
+.hero-stage{perspective:1900px;perspective-origin:50% 42%;display:flex;flex-direction:column;gap:16px;align-items:center}
+.sheet-stack{
+  position:relative;display:grid;width:100%;
+  transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.22,.9,.28,1)
+}
+.sheet{
+  grid-area:1/1;min-width:0;
+  transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.22,.9,.28,1),opacity .6s ease,filter .6s ease;
+  transform-origin:50% 50%
+}
+.sheet-a{transform:translate3d(0,0,0) rotateY(0) rotate(-1.6deg);z-index:2}
+.sheet-b{transform:translate3d(22px,26px,-40px) rotateY(-9deg) rotate(-4deg) scale(.955);opacity:.9;z-index:1}
+.sheet-b .practice-card{filter:brightness(.78)}
+.sheet-stack[data-sheet="b"] .sheet-a{transform:translate3d(-22px,26px,-40px) rotateY(9deg) rotate(4deg) scale(.955);opacity:.9;z-index:1}
+.sheet-stack[data-sheet="b"] .sheet-a .practice-card{filter:brightness(.78)}
+.sheet-stack[data-sheet="b"] .sheet-b{transform:translate3d(0,0,0) rotateY(0) rotate(-1.6deg);opacity:1;z-index:2}
+.sheet-stack[data-sheet="b"] .sheet-b .practice-card{filter:none}
+.sheet .practice-card{transform:none!important;margin:0}
+
+/* ورقهٔ پشتی: لبهٔ کاغذ روی کاغذ */
+.sheet-b .practice-card{
+  background:var(--sf-surface-2)!important;
+  border-color:rgba(255,255,255,.28)!important;
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.9)!important
+}
+.sheet-a .practice-card{
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.14) inset,
+    0 34px 70px -30px rgba(0,0,0,.85),
+    0 60px 90px -60px rgba(0,0,0,.9)!important
+}
+
+/* کلید سوییچ */
+.sheet-switch{display:flex;gap:8px;justify-content:center}
+.sheet-btn{
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);
+  color:var(--sf-text-2);border-radius:999px;padding:8px 18px;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .2s
+}
+.sheet-btn:hover{background:rgba(255,255,255,.12);color:var(--sf-text)}
+.sheet-btn[aria-pressed="true"]{background:var(--sf-accent);border-color:var(--sf-accent);color:#081d38;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.sheet-btn:focus-visible{outline:3px solid rgba(244,197,66,.6);outline-offset:3px}
+
+/* کارت مرور */
+.review-prompt{
+  border:1px dashed rgba(255,255,255,.24);border-radius:16px;
+  padding:24px 20px;text-align:center;margin:6px 0 0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(244,197,66,.10),transparent 70%)
+}
+.review-prompt-label{
+  display:block;font-size:11px;letter-spacing:2.4px;color:var(--sf-text-3);margin-bottom:10px
+}
+.review-prompt-text{font-size:22px;font-weight:800;color:var(--sf-text);line-height:1.7;margin:0}
+.review-reveal-hint{display:block;font-size:12px;color:var(--sf-text-3);margin-top:12px}
+
+/* تایپ بزرگ‌تر و نرم‌تر در هیرو */
+body:not(.in-app) .hero h1{font-size:clamp(42px,4.9vw,66px);letter-spacing:-2.4px}
+body:not(.in-app) .hero-copy>p{font-size:19px;line-height:2.05;max-width:520px;color:var(--sf-text-2)}
+body:not(.in-app) .practice-card .bubble{font-size:15px}
+body:not(.in-app) .practice-caption{font-size:12.5px}
+body:not(.in-app) .scene-tab{font-size:12.5px;padding:7px 14px}
+body:not(.in-app) .correction{font-size:12.5px}
+body:not(.in-app) .correction .en{font-size:15px}
+body:not(.in-app) .sample-label{font-size:11.5px}
+body:not(.in-app) .practice-top{font-size:13px}
+body:not(.in-app) .practice-top .en{font-size:12.5px}
 
 /* ============================================================
    واکنش‌گرا

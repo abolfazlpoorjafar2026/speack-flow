@@ -417,14 +417,14 @@ test('next-stage assessment requires a fresh answer after either advancement pat
   }
 });
 
-test('hero keeps last week structure: eyebrow, message, one CTA and the talking partner card', () => {
+test('hero keeps one message, one CTA and a stacked talking-partner card', () => {
   const heroStart = html.indexOf('<section class="hero"');
   const heroEnd = html.indexOf('<section class="strip"');
   assert.ok(heroStart > -1 && heroEnd > heroStart);
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
   assert.match(hero, /<span>واقعا هست<\/span>/);
-  assert.match(hero, /class="eyebrow">/);
+  assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان مکالمه/);
   assert.match(hero, /class="practice-card"/);
   assert.match(hero, /data-scene="cafe"/);
@@ -510,8 +510,14 @@ test('practice hub marks the running session step and offers a single clear call
   assert.match(out, /What would you like to drink\?/);
 });
 
-test('the landing keeps its companion art while every product screen stays mascot-free', () => {
-  assert.match(html, /class="hero-character"/);
+test('the landing hero is mascot-free and stacks two switchable sample sheets', () => {
+  assert.doesNotMatch(html, /buddy\.svg|hero-character/);
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
+  assert.match(hero, /class="sheet-stack"/);
+  assert.equal([...hero.matchAll(/class="sheet sheet-/g)].length, 2);
+  assert.equal([...hero.matchAll(/data-sheet-btn=/g)].length, 2);
+  assert.match(hero, /class="hero-words"/);
+  assert.match(html, /class="page-words"/);
   assert.doesNotMatch(appSource, /buddy\.svg|buddy-scene|page-emblem/);
   const a = setup(); a.signIn();
   for (const route of Object.keys(a.pages)) { a.route(route); assert.doesNotMatch(a.output(), /buddy|mascot/); }

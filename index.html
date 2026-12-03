@@ -30,9 +30,10 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
   <link rel="stylesheet" href="app.css?v=24">
-  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=13">
 </head>
 <body>
+  <div class="page-words" aria-hidden="true"><span>listen</span><span>repeat</span><span>speak</span><span>connect</span><span>travel</span><span>practice</span><span>review</span><span>hello</span></div>
   <a href="#main" class="skip-link" style="position:absolute;inset-inline-start:16px;top:-70px;z-index:100;background:white;padding:10px" onfocus="this.style.top='10px'" onblur="this.style.top='-70px'">رفتن به محتوای اصلی</a>
   <header class="header">
     <div class="wrap header-row">
@@ -47,28 +48,48 @@
   </header>
   <main id="main">
     <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-words" aria-hidden="true"><span>speak</span><span>listen</span><span>repeat</span><span>hello</span><span>coffee</span><span>travel</span><span>film</span><span>practice</span><span>review</span><span>connect</span><span>talk</span><span>learn</span><span>daily</span><span>progress</span><span>words</span><span>flow</span></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">انگلیسی برای زندگی، نه فقط برای امتحان</div>
           <h1 id="hero-title">زبان رو جوری که<br> <span>واقعا هست</span> یادبگیر.</h1>
-          <p>برای حرف‌زدن، فیلم‌دیدن و وصل‌شدن به دنیایی بزرگ‌تر. توی SpeakFlow یاد می‌گیری، با پارتنر هوش مصنوعی تمرین می‌کنی و قدم‌به‌قدم جلو می‌ری.</p>
+          <p>برای حرف زدن و ارتباط با دنیایی بزرگ‌تر، SpeakFlow کمکت می‌کنه که با مسیر مشخص زبان رو یاد بگیری و قدم‌به‌قدم جلو بری.</p>
           <div class="hero-actions"><button class="button" data-start>شروع رایگان مکالمه <span class="arrow" aria-hidden="true">←</span></button></div>
         </div>
         <div class="hero-stage" role="group" aria-label="پیش‌نمایش تعاملی مکالمه و بازخورد نمونه">
-          <div class="hero-character">
-            <img class="hero-character-art" src="buddy.svg" width="190" height="214" alt="آدمک همراه SpeakFlow در حال خوش‌آمدگویی">
-          </div>
-          <div class="practice-card">
-            <div class="practice-top"><div class="mini-logo"><b aria-hidden="true">≋</b> پارتنر مکالمهٔ تو</div><span class="en">SILVER / 01</span></div>
-            <div class="practice-body">
-              <div class="practice-caption"><span>امروز دوست داری کجا باشی؟</span><span class="pill"><span class="dot"></span> تمرین نمونه</span></div>
-              <div class="scene-tabs" role="tablist" aria-label="موقعیت مکالمه"><button class="scene-tab" id="tab-cafe" role="tab" aria-selected="true" aria-controls="scene-panel" data-scene="cafe">توی کافه</button><button class="scene-tab" id="tab-film" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="film">فیلم و سریال</button><button class="scene-tab" id="tab-travel" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="travel">توی سفر</button></div>
-              <div id="scene-panel" role="tabpanel" aria-labelledby="tab-cafe" tabindex="0">
-                <div class="chat"><div class="bubble"><span class="speaker">YOUR PARTNER</span><span id="partner-line">Hey! What would you like to drink?</span></div><div class="bubble you"><span class="speaker">YOU</span><span id="user-line">I want a coffee, please.</span></div></div>
-                <div class="correction"><strong>یه راه طبیعی‌تر برای گفتنش</strong><p class="en" id="better-line">I'd like a coffee, please.</p><p id="tip-line">برای سفارش‌دادن، «I'd like» مؤدبانه‌تره.</p></div>
+          <div class="sheet-stack" data-sheet="a">
+            <article class="sheet sheet-a">
+              <div class="practice-card">
+                <div class="practice-top"><div class="mini-logo"><b aria-hidden="true">≋</b> پارتنر مکالمهٔ تو</div><span class="en">SILVER / 01</span></div>
+                <div class="practice-body">
+                  <div class="practice-caption"><span>امروز دوست داری کجا باشی؟</span><span class="pill"><span class="dot"></span> تمرین نمونه</span></div>
+                  <div class="scene-tabs" role="tablist" aria-label="موقعیت مکالمه"><button class="scene-tab" id="tab-cafe" role="tab" aria-selected="true" aria-controls="scene-panel" data-scene="cafe">توی کافه</button><button class="scene-tab" id="tab-film" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="film">فیلم و سریال</button><button class="scene-tab" id="tab-travel" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="travel">توی سفر</button></div>
+                  <div id="scene-panel" role="tabpanel" aria-labelledby="tab-cafe" tabindex="0">
+                    <div class="chat"><div class="bubble"><span class="speaker">YOUR PARTNER</span><span id="partner-line">Hey! What would you like to drink?</span></div><div class="bubble you"><span class="speaker">YOU</span><span id="user-line">I want a coffee, please.</span></div></div>
+                    <div class="correction"><strong>یه راه طبیعی‌تر برای گفتنش</strong><p class="en" id="better-line">I'd like a coffee, please.</p><p id="tip-line">برای سفارش‌دادن، «I'd like» مؤدبانه‌تره.</p></div>
+                  </div>
+                  <div class="sample-label"><span>نمونهٔ آموزشی از پیش آماده‌شده</span></div>
+                </div>
               </div>
-              <div class="sample-label"><span>نمونهٔ آموزشی از پیش آماده‌شده</span></div>
-            </div>
+            </article>
+            <article class="sheet sheet-b">
+              <div class="practice-card review-sheet">
+                <div class="practice-top"><div class="mini-logo"><b aria-hidden="true">↶</b> مرور امروز</div><span class="en">REVIEW / 03</span></div>
+                <div class="practice-body">
+                  <div class="practice-caption"><span>همون جمله، این بار از حافظه</span><span class="pill"><span class="dot"></span> نمونه</span></div>
+                  <div class="review-prompt">
+                    <span class="review-prompt-label en">SAY IT IN ENGLISH</span>
+                    <p class="review-prompt-text">یه قهوه می‌خواستم، لطفاً.</p>
+                    <span class="review-reveal-hint">اول خودت بگو، بعد جواب رو ببین</span>
+                  </div>
+                  <div class="correction"><strong>جواب نمونه</strong><p class="en">I'd like a coffee, please.</p><p>همون عبارتی که سه روز پیش یاد گرفتی، این بار بدون نگاه‌کردن.</p></div>
+                  <div class="sample-label"><span>نمونهٔ آموزشی از پیش آماده‌شده</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="sheet-switch" role="group" aria-label="جابه‌جایی بین نمونه‌ها">
+            <button type="button" class="sheet-btn" data-sheet-btn="a" aria-pressed="true">تمرین مکالمه</button>
+            <button type="button" class="sheet-btn" data-sheet-btn="b" aria-pressed="false">مرور امروز</button>
           </div>
         </div>
       </div>
@@ -88,6 +109,6 @@
   </main>
   <footer class="footer"><div class="wrap"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#" aria-label="SpeakFlow، بازگشت به بالا"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="en brand-name">SpeakFlow</span></a><p class="footer-tagline">زبان رو جوری که واقعا هست یادبگیر.</p></div><div class="footer-col"><span class="footer-label">یادگیری</span><nav class="footer-links" aria-label="لینک‌های یادگیری"><a href="#method">روش یادگیری</a><a href="#path">مسیر یادگیری</a><a href="#faq">سؤال‌های پرتکرار</a></nav></div><div class="footer-col"><span class="footer-label">حساب</span><nav class="footer-links" aria-label="لینک‌های حساب"><a href="#/login">ورود</a><a href="#/profile">پروفایل هنرجو</a><a href="#/founder">بنیان‌گذار</a></nav></div><div class="footer-col"><span class="footer-label">تماس با ما</span><a class="footer-contact en" href="mailto:abolfazlpoorjafar2026@gmail.com" dir="ltr">abolfazlpoorjafar2026@gmail.com</a><a class="footer-contact en" href="tel:+989012535688" dir="ltr">۰۹۰۱۲۵۳۵۶۸۸</a><a class="footer-contact" href="#/support">پشتیبانی</a></div></div><div class="footer-legal"><nav class="footer-legal-links" aria-label="صفحه‌های قانونی"><a href="#/privacy">حریم خصوصی</a><a href="#/terms">شرایط استفاده</a></nav><span class="footer-note">این سایت نسخهٔ نمایشی است؛ پرداخت و پیامک واقعی انجام نمی‌شود.</span></div><div class="footer-bottom"><span>SpeakFlow · یادگیری برای استفاده در زندگی</span><span>نسخهٔ نمایشی تجربهٔ محصول</span></div></div></footer>
   <script src="flow.js?v=16"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=41"></script>
 </body>
 </html>
