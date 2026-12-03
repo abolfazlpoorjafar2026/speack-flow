@@ -669,45 +669,35 @@ body:not(.in-app) .level-node{box-shadow:none!important}
 .hero-words{
   position:absolute;inset:-6% -2%;z-index:0;pointer-events:none;
   font-family:'DM Sans',sans-serif;direction:ltr;font-weight:800;
-  letter-spacing:-2px;color:rgba(255,255,255,.022);
+  letter-spacing:-1.5px;color:rgba(255,255,255,.028);
   -webkit-user-select:none;user-select:none
 }
-.hero-words span{position:absolute;white-space:nowrap}
-.hero-words span:nth-child(1){top:4%;left:2%;font-size:38px;transform:rotate(-7deg)}
-.hero-words span:nth-child(2){top:20%;left:30%;font-size:15px;transform:rotate(4deg);color:rgba(244,197,66,.03)}
-.hero-words span:nth-child(3){top:46%;left:1%;font-size:24px;transform:rotate(-3deg)}
-.hero-words span:nth-child(4){top:70%;left:9%;font-size:11px;transform:rotate(6deg)}
-.hero-words span:nth-child(5){top:88%;left:26%;font-size:13px;transform:rotate(-4deg)}
-.hero-words span:nth-child(6){top:8%;left:58%;font-size:12px;transform:rotate(5deg);color:rgba(244,197,66,.026)}
-.hero-words span:nth-child(7){top:32%;left:74%;font-size:13px;transform:rotate(-6deg)}
-.hero-words span:nth-child(8){top:62%;left:63%;font-size:11px;transform:rotate(3deg)}
-.hero-words span:nth-child(9){top:84%;left:72%;font-size:17px;transform:rotate(-5deg)}
-.hero-words span:nth-child(10){top:2%;left:86%;font-size:15px;transform:rotate(7deg)}
-.hero-words span:nth-child(11){top:38%;left:44%;font-size:11px;transform:rotate(-2deg)}
-.hero-words span:nth-child(12){top:74%;left:38%;font-size:12px;transform:rotate(8deg)}
-.hero-words span:nth-child(13){top:14%;left:16%;font-size:11px;transform:rotate(3deg)}
-.hero-words span:nth-child(14){top:54%;left:88%;font-size:12px;transform:rotate(-8deg)}
-.hero-words span:nth-child(15){top:92%;left:4%;font-size:15px;transform:rotate(2deg)}
-.hero-words span:nth-child(16){top:26%;left:52%;font-size:10px;transform:rotate(-3deg);color:rgba(244,197,66,.03)}
-.hero .wrap{position:relative;z-index:2}
-
-/* پس‌زمینهٔ کلمات کم‌رنگ برای بقیهٔ صفحه */
 .page-words{
   position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   font-family:'DM Sans',sans-serif;direction:ltr;font-weight:800;
-  letter-spacing:-2px;color:rgba(255,255,255,.018);
+  letter-spacing:-1.5px;color:rgba(255,255,255,.022);
   -webkit-user-select:none;user-select:none
 }
-.page-words span{position:absolute;white-space:nowrap}
-.page-words span:nth-child(1){top:12%;left:4%;font-size:12px;transform:rotate(-6deg)}
-.page-words span:nth-child(2){top:38%;left:78%;font-size:15px;transform:rotate(5deg)}
-.page-words span:nth-child(3){top:62%;left:12%;font-size:13px;transform:rotate(4deg)}
-.page-words span:nth-child(4){top:82%;left:66%;font-size:11px;transform:rotate(-4deg)}
-.page-words span:nth-child(5){top:26%;left:40%;font-size:13px;transform:rotate(-3deg);color:rgba(244,197,66,.022)}
-.page-words span:nth-child(6){top:70%;left:44%;font-size:15px;transform:rotate(6deg)}
-.page-words span:nth-child(7){top:50%;left:28%;font-size:11px;transform:rotate(-7deg)}
-.page-words span:nth-child(8){top:6%;left:62%;font-size:12px;transform:rotate(3deg);color:rgba(244,197,66,.022)}
-body:not(.in-app) header,body:not(.in-app) main,body:not(.in-app) footer{position:relative;z-index:1}
+.hero-words span,.page-words span{
+  position:absolute;left:var(--x);top:var(--y);white-space:nowrap;
+  font-size:var(--s);opacity:0;
+  transform:rotate(var(--r));
+  will-change:transform;
+  animation:word-in 1.2s ease var(--dl) forwards,word-drift var(--d) ease-in-out calc(var(--dl) + 1.2s) infinite alternate
+}
+.hero-words span:nth-child(3n),.page-words span:nth-child(4n){color:rgba(244,197,66,.03)}
+@keyframes word-in{to{opacity:1}}
+@keyframes word-drift{
+  0%{transform:rotate(var(--r)) translate3d(0,0,0)}
+  50%{transform:rotate(calc(var(--r) + 1.4deg)) translate3d(7px,-16px,0)}
+  100%{transform:rotate(calc(var(--r) - 1.2deg)) translate3d(-9px,12px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sheet{transition:none!important}
+  .hero-words span,.page-words span{animation:none;opacity:1;transform:rotate(var(--r))}
+}
+body:not(.in-app) header{position:sticky;top:0;z-index:30}
+body:not(.in-app) main,body:not(.in-app) footer{position:relative;z-index:1}
 body.in-app .page-words{display:none}
 
 /* پشتهٔ ورقه‌های سه‌بعدی */
@@ -730,7 +720,16 @@ body.in-app .page-words{display:none}
 .sheet-stack[data-sheet="b"] .sheet-a .practice-card{filter:brightness(.78)}
 .sheet-stack[data-sheet="b"] .sheet-b{transform:translate3d(0,0,0) rotateY(0) rotate(-1.6deg);opacity:1;z-index:2}
 .sheet-stack[data-sheet="b"] .sheet-b .practice-card{filter:none}
-.sheet .practice-card{transform:none!important;margin:0}
+.sheet .practice-card{transform:none!important;margin:0;position:relative;overflow:hidden}
+/* بافت کاغذ: ریزبافت + لبه‌های کاغذهای روی هم */
+.sheet-a .practice-card,.sheet-b .practice-card{
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.16),
+    0 3px 0 rgba(255,255,255,.055),
+    0 6px 0 rgba(255,255,255,.038),
+    0 9px 0 rgba(255,255,255,.024),
+    0 42px 70px -32px rgba(0,0,0,.9)!important
+}
 
 /* ورقهٔ پشتی: لبهٔ کاغذ روی کاغذ */
 .sheet-b .practice-card{
