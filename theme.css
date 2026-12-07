@@ -886,6 +886,10 @@ body:not(.in-app) .strip{
   margin-top:8px;
   overflow:hidden
 }
+body:not(.in-app) .strip .wrap{
+  display:block!important;
+  text-align:center
+}
 body:not(.in-app) .strip-head{
   display:block!important;
   text-align:center;
@@ -909,14 +913,15 @@ body:not(.in-app) .strip-title:after{
 /* ریل چرخشی */
 body:not(.in-app) .strip-marquee{
   position:relative;
+  width:100%;
   padding-block:40px;
   border-radius:22px;
   background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.02) 50%,rgba(255,255,255,.06));
   border:1px solid rgba(255,255,255,.16);
   box-shadow:0 0 0 1px rgba(255,255,255,.04) inset,0 30px 60px -46px rgba(0,0,0,.9);
   overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent)
 }
 body:not(.in-app) .strip-track{
   display:flex;align-items:center;width:max-content;direction:ltr;
