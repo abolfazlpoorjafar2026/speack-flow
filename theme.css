@@ -876,12 +876,103 @@ body:not(.in-app) .faq-list details[open]{
 }
 
 /* ============================================================
+   سکشن «امکانات ما» — نوار چرخشی
+   ============================================================ */
+body:not(.in-app) .strip{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding-block:72px 0!important;
+  margin-top:8px;
+  overflow:hidden
+}
+body:not(.in-app) .strip-head{
+  display:block!important;
+  text-align:center;
+  margin-bottom:34px
+}
+body:not(.in-app) .strip-title{
+  font-size:clamp(30px,3.4vw,44px)!important;
+  font-weight:900!important;
+  letter-spacing:-1.2px;
+  line-height:1.5;
+  color:var(--sf-text)!important;
+  margin:0
+}
+body:not(.in-app) .strip-title:after{
+  content:'';display:block;
+  width:64px;height:4px;border-radius:4px;
+  background:var(--sf-accent);
+  margin:16px auto 0
+}
+
+/* ریل چرخشی */
+body:not(.in-app) .strip-marquee{
+  position:relative;
+  padding-block:24px;
+  background:rgba(255,255,255,.035);
+  border-block:1px solid rgba(255,255,255,.14);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)
+}
+body:not(.in-app) .strip-track{
+  display:flex;align-items:center;width:max-content;direction:ltr;
+  animation:strip-roll 34s linear infinite;
+  will-change:transform
+}
+body:not(.in-app) .strip-marquee:hover .strip-track{animation-play-state:paused}
+body:not(.in-app) .strip-set{display:flex;align-items:center}
+body:not(.in-app) .strip-item{
+  display:inline-flex;align-items:center;gap:14px;
+  padding-inline:30px;
+  font-size:clamp(19px,1.5vw,23px)!important;
+  font-weight:800!important;
+  line-height:1.7;
+  white-space:nowrap;
+  color:var(--sf-text)!important
+}
+body:not(.in-app) .strip-item+.strip-item{border-inline-start:1px solid rgba(255,255,255,.13)}
+.strip-ico{
+  width:26px;height:26px;flex:0 0 26px;
+  fill:none;stroke:var(--sf-accent);stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round
+}
+@keyframes strip-roll{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) .strip-track{animation:none}
+  body:not(.in-app) .strip-marquee{overflow-x:auto}
+}
+
+/* ============================================================
    واکنش‌گرا
    ============================================================ */
 @media(max-width:1100px){
   .nav{gap:2px}
   .nav a{font-size:15px;padding:8px 10px}
 }
+@media(max-width:1020px){
+  body:not(.in-app) .nav{
+    display:none;position:absolute;top:100%;right:0;left:0;
+    flex-direction:column;gap:4px;
+    padding:16px 18px 20px;
+    background:rgba(8,29,56,.97);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    border-bottom:1px solid var(--sf-line-2);
+    box-shadow:0 24px 40px -30px rgba(0,0,0,.9);
+    z-index:5
+  }
+  body:not(.in-app) .nav.open{display:flex}
+  body:not(.in-app) .nav a{padding:13px 14px;font-size:16px}
+  body:not(.in-app) .menu-button{display:block}
+  body:not(.in-app) .header-row{justify-content:space-between}
+  body:not(.in-app) .header-actions{margin-inline-start:auto}
+}
+
 @media(max-width:760px){
   .header-row{height:66px}
   .nav a{font-size:15px}
