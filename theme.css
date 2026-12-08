@@ -241,6 +241,7 @@ body.in-app{background:var(--sf-bg)}
   border-radius:0 0 36px 36px
 }
 .hero:before{display:none!important}
+.hero:after{display:none!important}
 .hero h1{color:var(--sf-text)}
 .hero h1 span{color:var(--sf-accent)}
 .hero h1 span:after{background:rgba(244,197,66,.20);height:.26em}
