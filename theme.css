@@ -1024,29 +1024,3 @@ body:not(.in-app) #problem .intro{font-size:17px!important;line-height:1.95}
 @media(prefers-reduced-motion:reduce){
   .brand-mark,.brand:hover .brand-mark{transition:none;transform:rotate(-4deg)}
 }
-
-/* ============================================================
-   سطح‌های لندینگ یک پله روشن‌تر از سطح اپ
-   ============================================================ */
-body:not(.in-app){
-  --sf-surface:#164674;
-  --sf-surface-2:#1a508a;
-  --c-surface:#164674;
-  --c-surface-2:#1a508a;
-}
-body:not(.in-app) .method-card,
-body:not(.in-app) .story blockquote,
-body:not(.in-app) .daily-box,
-body:not(.in-app) .value-lab,
-body:not(.in-app) .faq-list details,
-body:not(.in-app) .strip-marquee,
-body:not(.in-app) .plans{
-  background:var(--sf-surface)!important
-}
-body:not(.in-app) .level{
-  background:linear-gradient(160deg,rgba(244,197,66,.10),var(--sf-surface) 62%)!important
-}
-body:not(.in-app) .level.gold,
-body:not(.in-app) .level.diamond{
-  background:var(--sf-surface)!important
-}
