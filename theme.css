@@ -236,13 +236,11 @@ body.in-app{background:var(--sf-bg)}
    لندینگ
    ============================================================ */
 .hero{
-  background:
-    radial-gradient(ellipse 70% 90% at 12% 8%,rgba(22,67,116,.85),transparent 62%),
-    radial-gradient(ellipse 55% 70% at 92% 0%,rgba(244,197,66,.10),transparent 60%),
-    var(--sf-bg)!important;
+  background:var(--sf-bg)!important;
   color:var(--sf-text)!important;
   border-radius:0 0 36px 36px
 }
+.hero:before{display:none!important}
 .hero h1{color:var(--sf-text)}
 .hero h1 span{color:var(--sf-accent)}
 .hero h1 span:after{background:rgba(244,197,66,.20);height:.26em}
