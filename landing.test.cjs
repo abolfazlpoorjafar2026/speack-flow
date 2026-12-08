@@ -458,7 +458,7 @@ test('learning path and plans keep Silver, Gold and Diamond with the real prices
 });
 
 test('landing styling is scoped, responsive and motion-safe', () => {
-  assert.match(html, /<style>[\s\S]*--navy:#0f3666[\s\S]*<\/style>/);
+  assert.match(html, /<style>[\s\S]*--navy:#004185[\s\S]*<\/style>/);
   assert.match(html, /@media\(max-width:760px\)/);
   assert.match(html, /@media\(prefers-reduced-motion:reduce\)/);
   const css = fs.readFileSync(`${__dirname}/app.css`, 'utf8');
