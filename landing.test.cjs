@@ -46,7 +46,8 @@ function complete(s, stage, topic, now = 1000) { assert.equal(C.start(s, stage, 
 
 test('landing retains brand, slogan and real internal anchors; obsolete dialog removed', () => {
   assert.match(html, /<html lang="fa" dir="rtl">/);
-  assert.match(html, /<span>واقعا هست<\/span> یادبگیر\./);
+  assert.match(html, /زبان رو جوری که/);
+  assert.match(html, /واقعا هست یاد بگیر/);
   assert.doesNotMatch(html, /<dialog|دوره‌ها|اساتید/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(ids.length, new Set(ids).size);
@@ -272,14 +273,14 @@ test('deletion requires confirmation, cancel keeps data, confirm clears local pr
   assert.equal(a.stored.size, 0); assert.equal(a.location.hash, '/onboarding');
 });
 
-test('talking partner still gives per-topic feedback and the mobile menu opens and closes', () => {
-  const a = setup(); const partner = a.partner();
-  partner.tabs[1].fire('click'); assert.equal(partner.better.textContent, C.topics.film.phrase);
-  partner.tabs[1].fire('keydown', { key: 'ArrowLeft' }); assert.equal(partner.tabs[2].attrs['aria-selected'], 'true');
+test('hero sentence swaps with the scene buttons and the mobile menu opens and closes', () => {
+  const a = setup();
+  const say = a.elements.get('#hero-say');
+  a.tabs[1].fire('click'); assert.equal(say.textContent, C.topics.film.phrase);
+  assert.equal(a.tabs[1].attrs['aria-pressed'], 'true');
   const toggle = a.elements.get('#menu-toggle'); toggle.fire('click'); assert.equal(toggle.attrs['aria-expanded'], 'true');
   a.document.fire('keydown', { key: 'Escape' }); assert.equal(toggle.attrs['aria-expanded'], 'false');
 });
-
 test('choosing an upgrade does not change active plan before payment', () => {
   const a = setup(); a.signIn(); a.route('subscription');
   a.click('choose-plan', { plan: 'Pro' });
@@ -423,10 +424,12 @@ test('hero keeps one message, one CTA and a stacked talking-partner card', () =>
   assert.ok(heroStart > -1 && heroEnd > heroStart);
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
-  assert.match(hero, /<span>واقعا هست<\/span>/);
+  assert.match(hero, /class="hero-sentence"/);
+  assert.match(hero, /class="hero-slot"/);
+  assert.match(hero, /id="hero-say"/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان مکالمه/);
-  assert.match(hero, /class="practice-card"/);
+  assert.equal([...hero.matchAll(/data-scene="/g)].length, 3);
   assert.match(hero, /data-scene="cafe"/);
   assert.doesNotMatch(hero, /hero-mock|mock-app/);
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
@@ -464,7 +467,7 @@ test('landing styling is scoped, responsive and motion-safe', () => {
   const css = fs.readFileSync(`${__dirname}/app.css`, 'utf8');
   for (const selector of ['.practice-card']) assert.ok(css.includes(selector), selector);
   for (const selector of ['.hero-character', '.hero-stage', '.practice-card']) assert.ok(css.includes(selector), selector);
-  for (const klass of ['footer-main', 'plan-grid', 'hero-stage']) assert.ok(html.includes(klass), klass);
+  for (const klass of ['footer-main', 'plan-grid', 'hero-frame']) assert.ok(html.includes(klass), klass);
 });
 
 test('subscription page lets the learner pick a stage and plan without inventing plan differences', () => {
@@ -510,19 +513,17 @@ test('practice hub marks the running session step and offers a single clear call
   assert.match(out, /What would you like to drink\?/);
 });
 
-test('the landing hero is mascot-free and stacks two switchable sample sheets', () => {
-  assert.doesNotMatch(html, /buddy\.svg|hero-character/);
+test('the landing hero is mascot-free and shows the real product sentence', () => {
+  assert.doesNotMatch(html, /buddy.svg|hero-character/);
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
-  assert.match(hero, /class="sheet-stack"/);
-  assert.equal([...hero.matchAll(/class="sheet sheet-/g)].length, 2);
-  assert.equal([...hero.matchAll(/data-sheet-btn=/g)].length, 2);
-  assert.match(hero, /class="hero-words"/);
-  assert.match(html, /class="page-words"/);
-  assert.doesNotMatch(appSource, /buddy\.svg|buddy-scene|page-emblem/);
+  assert.match(hero, /class="hero-slot"/);
+  assert.equal([...hero.matchAll(/data-scene="/g)].length, 3);
+  assert.doesNotMatch(hero, /hero-words|page-words|sheet-stack/);
+  assert.doesNotMatch(html, /page-words/);
+  assert.doesNotMatch(appSource, /buddy.svg|buddy-scene|page-emblem/);
   const a = setup(); a.signIn();
   for (const route of Object.keys(a.pages)) { a.route(route); assert.doesNotMatch(a.output(), /buddy|mascot/); }
 });
-
 test('no personal data collection, network submission, fake microphone or external automation', () => {
   assert.doesNotMatch(appSource, /fetch\(|XMLHttpRequest|getUserMedia|MediaRecorder|type="password"/);
   assert.doesNotMatch(appSource, /document\.cookie|sendBeacon|new WebSocket/);
