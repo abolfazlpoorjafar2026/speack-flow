@@ -1,0 +1,434 @@
+/* ============================================================
+   SpeakFlow — Landing v2
+   ساده، تخت، پنج اندازهٔ تایپ، بدون تزئین اضافه.
+   این فایل آخر از همه بار می‌شود و بر لایه‌های قبلی می‌چربد.
+   ============================================================ */
+
+body:not(.in-app){
+  /* پنج اندازه، تمام */
+  --fs-display:clamp(38px,5vw,64px);
+  --fs-head:clamp(26px,2.6vw,34px);
+  --fs-lead:20px;
+  --fs-body:17px;
+  --fs-small:14px;
+
+  /* فاصله */
+  --gap:clamp(84px,9vw,152px);
+  --gutter:min(1160px,calc(100% - 64px));
+
+  /* سطح */
+  --bg:#081d38;
+  --surface:#0e3259;
+  --surface-2:#123a66;
+  --ink:#ffffff;
+  --ink-2:#d5e3f2;
+  --ink-3:#a9c3dd;
+  --accent:#f4c542;
+
+  --radius:12px;
+  --radius-btn:10px;
+}
+
+/* ---------- پایه ---------- */
+body:not(.in-app){background:var(--bg);color:var(--ink)}
+body:not(.in-app) main#main{font-size:var(--fs-body);line-height:1.9;color:var(--ink)}
+body:not(.in-app) .wrap{width:var(--gutter);margin-inline:auto;max-width:1160px}
+body:not(.in-app) .section{padding-block:0;margin-block:var(--gap)}
+
+/* سایه و متن‌سایه در هیچ سطح ثابتی نیست */
+body:not(.in-app) .button,
+body:not(.in-app) .hero-actions .button,
+body:not(.in-app) .hero-actions .button:hover,
+body:not(.in-app) .header-action,
+body:not(.in-app) .header-action:hover,
+body:not(.in-app) .plans .plan .button,
+body:not(.in-app) .scene-tab,
+body:not(.in-app) .bubble,
+body:not(.in-app) .practice-card,
+body:not(.in-app) .how-step,
+body:not(.in-app) .plan,
+body:not(.in-app) .plan:nth-child(2),
+body:not(.in-app) .plan:nth-child(2):hover,
+body:not(.in-app) .level,
+body:not(.in-app) .founder,
+body:not(.in-app) .brand-name,
+body:not(.in-app) .footer-note{box-shadow:none!important;text-shadow:none!important}
+
+body:not(.in-app) h1,
+body:not(.in-app) h2,
+body:not(.in-app) h3{margin:0;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+body:not(.in-app) p{margin:0;color:var(--ink-2)}
+
+body:not(.in-app) .section-title{
+  font-size:var(--fs-head);font-weight:800;max-width:22ch
+}
+body:not(.in-app) .section-lead{
+  font-size:var(--fs-lead);line-height:1.8;color:var(--ink-2);
+  max-width:44ch;margin-top:20px
+}
+body:not(.in-app) .section-cta{margin-top:48px}
+
+/* متن‌های بلند کوتاه‌تر از یک خط راحت خوانده می‌شوند */
+body:not(.in-app) .hero-sub,
+body:not(.in-app) .section-lead,
+body:not(.in-app) .problem-row p,
+body:not(.in-app) .faq-row p,
+body:not(.in-app) .trust-list li,
+body:not(.in-app) .founder blockquote,
+body:not(.in-app) .final-banner p{max-width:58ch}
+
+/* پیوند پرش به محتوا */
+body:not(.in-app) .skip-link{
+  background:var(--accent)!important;color:#081d38!important;
+  font-size:14px;font-weight:700;border-radius:8px;padding:10px 16px
+}
+
+/* ورود آرام بخش‌ها هنگام دیده‌شدن */
+body:not(.in-app) .sf-rise{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.3,1)}
+body:not(.in-app) .sf-rise:not(.on){opacity:1}
+html.sf-reveal body:not(.in-app) .sf-rise:not(.on){opacity:0;transform:translateY(14px)}
+
+/* ---------- دکمه: تخت، یک رنگ، یک شکل ---------- */
+body:not(.in-app) .button{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:52px;padding:0 26px;
+  border:0;border-radius:var(--radius-btn);
+  background:var(--accent);color:#081d38;
+  font-family:inherit;font-size:var(--fs-body);font-weight:700;line-height:1;
+  box-shadow:none!important;transform:none!important;
+  transition:background .18s ease
+}
+body:not(.in-app) .button:hover{background:#ffd35c;transform:none!important;box-shadow:none!important}
+body:not(.in-app) .button:active{transform:none!important}
+body:not(.in-app) .button .arrow{font-size:1em;line-height:1}
+body:not(.in-app) .button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ---------- هدر ---------- */
+body:not(.in-app) .header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(8,29,56,.86)!important;
+  backdrop-filter:blur(18px) saturate(130%);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  border-bottom:0!important;
+  box-shadow:none!important;
+  transition:transform .26s cubic-bezier(.4,0,.2,1)
+}
+body:not(.in-app) .header.is-hidden{transform:translateY(-100%)}
+body:not(.in-app) .header-row{height:76px;gap:24px}
+body:not(.in-app) .brand{gap:10px;flex-shrink:0}
+body:not(.in-app) .brand-name{font-size:20px;font-weight:800;letter-spacing:-1px;color:var(--ink)}
+body:not(.in-app) .brand-mark{
+  width:36px;height:36px;border-radius:10px;transform:rotate(-4deg);
+  background:var(--surface);border:0;box-shadow:none!important
+}
+body:not(.in-app) .brand-mark i{background:var(--accent);box-shadow:none}
+body:not(.in-app) .nav{gap:26px;font-size:17px}
+body:not(.in-app) .nav a{
+  display:inline-block;padding:0;border:0;border-radius:0;
+  background:none!important;
+  font-size:17px;font-weight:700;color:var(--ink-2);
+  transition:color .18s ease
+}
+body:not(.in-app) .nav a:hover{color:var(--ink);background:none!important}
+body:not(.in-app) .nav a:after{display:none}
+body:not(.in-app) .header-actions{gap:16px}
+body:not(.in-app) .header-signin{
+  min-height:44px;padding:0;border:0;background:none!important;
+  font-size:17px;font-weight:700;color:var(--ink-2)
+}
+body:not(.in-app) .header-signin:hover{color:var(--ink);background:none!important}
+body:not(.in-app) .header-action{min-height:44px;padding:0 20px;font-size:17px;font-weight:700}
+body:not(.in-app) .hero-actions .button{font-size:17px}
+body:not(.in-app) .menu-button{color:var(--ink);font-size:24px}
+
+/* ---------- هیرو ---------- */
+body:not(.in-app) .hero{
+  padding:clamp(44px,5vw,72px) 0 clamp(40px,5vw,64px);
+  background:none!important;
+  border-radius:0!important;border:0!important;
+  min-height:0!important;
+  display:block!important
+}
+body:not(.in-app) .hero:before,
+body:not(.in-app) .hero:after{display:none!important}
+body:not(.in-app) .hero-grid{
+  display:grid;grid-template-columns:1.02fr .98fr;
+  gap:clamp(40px,5vw,72px);align-items:center
+}
+body:not(.in-app) .hero h1{
+  font-size:var(--fs-display);font-weight:800;
+  line-height:1.24;letter-spacing:-.03em
+}
+body:not(.in-app) .hero h1 span{position:static;color:var(--ink)}
+body:not(.in-app) .hero h1 span:after,
+body:not(.in-app) .hero h1 span:before{display:none!important}
+body:not(.in-app) .hero-copy>.hero-sub{
+  font-size:var(--fs-lead);line-height:1.9;color:var(--ink-2);
+  max-width:42ch;margin-top:24px
+}
+body:not(.in-app) .hero-actions{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:36px
+}
+body:not(.in-app) .hero-note{font-size:var(--fs-small);color:var(--ink-3);margin:0}
+
+/* کارت نمونه */
+body:not(.in-app) .practice-card{
+  background:var(--surface)!important;
+  border:0!important;border-radius:var(--radius);
+  box-shadow:none!important;transform:none!important;
+  padding:26px;overflow:visible
+}
+body:not(.in-app) .practice-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:16px;flex-wrap:wrap;margin-bottom:22px
+}
+body:not(.in-app) .practice-title{
+  font-size:var(--fs-lead);font-weight:700;color:var(--ink)
+}
+body:not(.in-app) .scene-tabs{display:flex;gap:6px}
+body:not(.in-app) .practice-card .scene-tab{
+  border:0;border-radius:8px;padding:9px 14px;
+  background:rgba(255,255,255,.06)!important;
+  color:var(--ink-2);font-family:inherit;font-size:14px;font-weight:600;
+  cursor:pointer;transition:background .18s,color .18s
+}
+body:not(.in-app) .scene-tab:hover{background:rgba(255,255,255,.12)!important;color:var(--ink)}
+body:not(.in-app) .scene-tab[aria-selected="true"]{
+  background:var(--accent)!important;color:#081d38!important
+}
+body:not(.in-app) .chat{display:flex;flex-direction:column;gap:12px}
+body:not(.in-app) .practice-card .bubble{
+  padding:16px 18px;border-radius:var(--radius);border:0!important;
+  background:var(--surface-2)!important;color:var(--ink)!important;
+  font-size:17px;line-height:1.7;max-width:92%
+}
+body:not(.in-app) .bubble.you{
+  background:rgba(244,197,66,.14)!important;color:#ffe9ab!important;
+  align-self:flex-end
+}
+body:not(.in-app) .speaker{
+  display:block;font-size:var(--fs-small);color:var(--ink-3);
+  margin-bottom:6px;letter-spacing:0
+}
+body:not(.in-app) .correction{
+  margin-top:16px;padding:16px 18px;border-radius:var(--radius);
+  border:0!important;background:rgba(111,191,153,.12)!important
+}
+body:not(.in-app) .correction strong{
+  display:block;font-size:var(--fs-small);color:#a9dcc2;margin-bottom:8px;font-weight:700
+}
+body:not(.in-app) .correction .en{font-size:17px;color:var(--ink);margin:0}
+body:not(.in-app) .correction p{font-size:14px;color:var(--ink-2);margin-top:6px}
+
+/* ---------- ۲. دغدغه و راه‌حل ---------- */
+body:not(.in-app) .problem-list{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+body:not(.in-app) .problem-row{padding-block:0}
+body:not(.in-app) .problem-row h3{font-size:var(--fs-lead);font-weight:700}
+body:not(.in-app) .problem-row p{font-size:var(--fs-body);color:var(--ink-2);margin-top:8px;max-width:none}
+
+/* ---------- ۳. چطور کار می‌کند ---------- */
+body:not(.in-app) .how-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:44px
+}
+body:not(.in-app) .how-step{
+  background:var(--surface);border-radius:var(--radius);
+  padding:28px;display:flex;flex-direction:column;gap:12px
+}
+body:not(.in-app) .how-step h3{font-size:var(--fs-lead);font-weight:700}
+body:not(.in-app) .how-step p{font-size:var(--fs-body);color:var(--ink-2)}
+body:not(.in-app) .how-demo{
+  margin-top:auto;padding-top:20px;display:flex;
+  align-items:center;gap:10px;flex-wrap:wrap
+}
+body:not(.in-app) .how-line{
+  display:inline-block;padding:10px 14px;border-radius:8px;
+  background:var(--surface-2);color:var(--ink);font-size:17px;line-height:1.6
+}
+body:not(.in-app) .how-tag{
+  font-size:var(--fs-small);color:#a9dcc2;font-weight:700
+}
+
+/* ---------- ۴. مسیر ---------- */
+body:not(.in-app) .path-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:44px
+}
+body:not(.in-app) .level{
+  background:var(--surface)!important;border:0!important;
+  border-radius:var(--radius);padding:26px;
+  box-shadow:none!important;transform:none!important
+}
+body:not(.in-app) .level.active{background:var(--surface)!important}
+body:not(.in-app) .level-top{display:block}
+body:not(.in-app) .level-top span{display:block;margin-top:6px}
+body:not(.in-app) .level h3{font-size:var(--fs-head);font-weight:800;text-align:right}
+body:not(.in-app) .level.active h3{color:var(--accent)}
+body:not(.in-app) .level-top span{font-size:var(--fs-small);color:var(--ink-3);background:none!important;padding:0!important;border:0!important}
+body:not(.in-app) .level p{font-size:var(--fs-body);color:var(--ink-2);margin-top:14px}
+body:not(.in-app) .level:after{display:none!important}
+
+/* ---------- ۵. پلن‌ها ---------- */
+body:not(.in-app) .plan-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:44px
+}
+body:not(.in-app) .plan{
+  background:var(--surface)!important;border:0!important;
+  border-radius:var(--radius);padding:28px;
+  display:flex;flex-direction:column;
+  box-shadow:none!important;transform:none!important
+}
+body:not(.in-app) .plan:nth-child(2){background:var(--surface-2)!important}
+body:not(.in-app) .plan:before,
+body:not(.in-app) .plan:nth-child(2):before{display:none!important;content:none!important}
+body:not(.in-app) .plan h3{font-size:var(--fs-lead);font-weight:800;color:var(--ink);text-align:right}
+body:not(.in-app) .plan-price{
+  font-size:var(--fs-head);font-weight:800;letter-spacing:-.5px;
+  color:var(--ink)!important;margin:14px 0 4px;line-height:1.4
+}
+body:not(.in-app) .plan:nth-child(2) .plan-price{color:var(--accent)!important}
+body:not(.in-app) .plan-price small{
+  display:block;font-size:var(--fs-small);font-weight:400;
+  color:var(--ink-3)!important;margin-top:6px;letter-spacing:0
+}
+body:not(.in-app) .plan p{font-size:var(--fs-body);color:var(--ink-2);margin-top:12px}
+body:not(.in-app) .plan .button{margin-top:24px;width:100%}
+body:not(.in-app) .plans-note{
+  font-size:var(--fs-small);color:var(--ink-3);margin-top:24px
+}
+
+/* ---------- ۶. اعتماد ---------- */
+body:not(.in-app) .trust-list{
+  list-style:none;padding:0;margin:40px 0 0;
+  display:grid;gap:18px;max-width:60ch
+}
+body:not(.in-app) .trust-list li{
+  font-size:var(--fs-lead);color:var(--ink);line-height:1.75;
+  padding-inline-start:24px;position:relative
+}
+body:not(.in-app) .trust-list li:before{
+  content:'';position:absolute;inset-inline-start:0;top:.62em;
+  width:10px;height:10px;border-radius:3px;background:var(--accent)
+}
+body:not(.in-app) .founder{
+  display:block;max-width:820px;margin-top:48px;padding:32px;
+  border-radius:var(--radius);background:var(--surface)
+}
+body:not(.in-app) .founder blockquote{
+  margin:0;font-size:var(--fs-lead);line-height:1.9;color:var(--ink);max-width:none
+}
+body:not(.in-app) .founder .founder-name{
+  margin-top:18px;font-size:var(--fs-body);color:var(--ink-3)
+}
+
+/* ---------- ۷. پرسش‌ها ---------- */
+body:not(.in-app) .faq-list{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+body:not(.in-app) .faq-row{padding-block:20px}
+body:not(.in-app) .faq-row h3{font-size:var(--fs-lead);font-weight:700}
+body:not(.in-app) .faq-row p{font-size:var(--fs-body);color:var(--ink-2);margin-top:8px;max-width:none}
+
+/* ---------- ۸. بنر پایانی ---------- */
+body:not(.in-app) .final-banner{
+  margin-top:var(--gap);
+  background:var(--accent);
+  padding-block:clamp(56px,7vw,88px)
+}
+body:not(.in-app) .final-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:48px;flex-wrap:wrap
+}
+body:not(.in-app) .final-banner h2{
+  font-size:var(--fs-head);font-weight:800;color:#081d38;max-width:20ch
+}
+body:not(.in-app) .final-banner p{
+  font-size:var(--fs-lead);color:#3b3313;margin-top:16px;max-width:46ch;line-height:1.8
+}
+body:not(.in-app) .final-button{
+  background:#081d38;color:var(--accent);flex:0 0 auto
+}
+body:not(.in-app) .final-button:hover{background:#030a14;color:var(--accent)}
+body:not(.in-app) .final-button:focus-visible{outline-color:#081d38}
+
+/* ---------- فوتر ---------- */
+body:not(.in-app) .footer{
+  background:var(--surface)!important;
+  padding-block:64px 40px;border:0!important;border-radius:0!important
+}
+body:not(.in-app) .footer-main{
+  display:grid;grid-template-columns:1.1fr .75fr .75fr .75fr 1.65fr;
+  gap:32px;align-items:start
+}
+body:not(.in-app) .footer-brand{display:grid;gap:14px;justify-items:start}
+body:not(.in-app) .footer-tagline{font-size:var(--fs-body);color:var(--ink-2)}
+body:not(.in-app) .footer-col{display:grid;gap:10px;justify-items:start}
+body:not(.in-app) .footer-label{
+  font-size:var(--fs-body);font-weight:700;color:var(--ink);margin-bottom:4px
+}
+body:not(.in-app) .footer-links{display:grid;gap:10px}
+body:not(.in-app) .footer-links a{
+  font-size:17px;color:var(--ink-2);transition:color .18s
+}
+body:not(.in-app) .footer-links a:hover{color:var(--accent)}
+body:not(.in-app) .footer-contact{
+  font-size:14px;color:var(--ink-2);white-space:nowrap;
+  direction:ltr;text-align:right;transition:color .18s
+}
+body:not(.in-app) .footer-contact:hover{color:var(--accent)}
+body:not(.in-app) .footer-note{
+  margin-top:48px;font-size:14px;color:var(--ink-3)
+}
+body:not(.in-app) .footer .brand-mark{background:var(--surface-2);box-shadow:none!important}
+
+/* ---------- موبایل ---------- */
+@media(max-width:1020px){
+  body:not(.in-app) .nav{
+    display:none;position:absolute;top:100%;inset-inline:0;
+    flex-direction:column;gap:0;padding:12px 24px 20px;
+    background:rgba(8,29,56,.98);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+  }
+  body:not(.in-app) .nav.open{display:flex}
+  body:not(.in-app) .nav a{padding:14px 0;font-size:18px}
+  body:not(.in-app) .menu-button{display:block}
+  body:not(.in-app) .hero-grid{grid-template-columns:1fr;gap:44px}
+  body:not(.in-app) .hero-stage{width:100%}
+  body:not(.in-app) .practice-card{width:100%}
+  body:not(.in-app) .how-grid,
+  body:not(.in-app) .problem-list,
+  body:not(.in-app) .faq-list,
+  body:not(.in-app) .path-grid,
+  body:not(.in-app) .plan-grid{grid-template-columns:1fr;gap:16px}
+  body:not(.in-app) .footer-main{grid-template-columns:1fr 1fr;gap:32px}
+  body:not(.in-app) .footer-brand{grid-column:1/-1}
+}
+@media(max-width:760px){
+  body:not(.in-app){--gutter:calc(100% - 40px);--gap:72px}
+  body:not(.in-app) .header-row{height:64px;gap:12px}
+  body:not(.in-app) .header-signin{display:none}
+  body:not(.in-app) .brand-name{font-size:19px}
+  body:not(.in-app) .hero{padding-top:36px}
+  body:not(.in-app) .hero-actions{gap:14px}
+  body:not(.in-app) .hero-actions .button{width:100%}
+  body:not(.in-app) .hero-note{width:100%}
+  body:not(.in-app) .practice-card{padding:20px}
+  body:not(.in-app) .problem-list,
+  body:not(.in-app) .faq-list{grid-template-columns:1fr;gap:0}
+  body:not(.in-app) .problem-row{padding-block:22px}
+  body:not(.in-app) .faq-row{padding-block:18px}
+  body:not(.in-app) .section-cta .button{width:100%}
+  body:not(.in-app) .final-inner{flex-direction:column;align-items:flex-start;gap:32px}
+  body:not(.in-app) .final-button{width:100%}
+  body:not(.in-app) .footer-main{grid-template-columns:1fr;gap:28px}
+}
+@media(max-width:430px){
+  body:not(.in-app){--gutter:calc(100% - 32px)}
+  body:not(.in-app) .practice-head{flex-direction:column;align-items:flex-start}
+}
+
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) .header{transition:none}
+  body:not(.in-app) .header.is-hidden{transform:none}
+  body:not(.in-app) .sf-rise{transition:none}
+  html.sf-reveal body:not(.in-app) .sf-rise:not(.on){opacity:1;transform:none}
+}

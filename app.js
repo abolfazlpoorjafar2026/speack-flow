@@ -642,6 +642,29 @@
   menuToggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
   menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu();}});
+  const header=$('.header');
+  if(header){
+    let lastY=window.scrollY||0;
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY;
+      if(menu.classList.contains('open')){header.classList.remove('is-hidden');lastY=y;return;}
+      if(y<90){header.classList.remove('is-hidden');}
+      else if(y>lastY+6){header.classList.add('is-hidden');}
+      else if(y<lastY-6){header.classList.remove('is-hidden');}
+      lastY=y;
+    },{passive:true});
+  }
+  if(typeof IntersectionObserver==='function'&&document.documentElement&&document.documentElement.classList){
+    const rising=[...document.querySelectorAll('main#main > .section, main#main > .final-banner, main#main > .section > *, .hero-copy > *, .hero-stage')];
+    if(rising.length){
+      document.documentElement.classList.add('sf-reveal');
+      const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        entry.target.classList.add('on');io.unobserve(entry.target);
+      }),{rootMargin:'0px 0px -10% 0px',threshold:.08});
+      rising.forEach(el=>{el.classList.add('sf-rise');io.observe(el);});
+    }
+  }
   const tabs=[...document.querySelectorAll('[data-scene]')];
   function selectTab(tab){const t=C.topics[tab.dataset.scene];tabs.forEach(el=>{el.setAttribute('aria-selected',String(el===tab));el.tabIndex=el===tab?0:-1;});$('#scene-panel').setAttribute('aria-labelledby',tab.id);$('#partner-line').textContent=t.question;$('#user-line').textContent=t.wrong;$('#better-line').textContent=t.phrase;$('#tip-line').textContent=t.tip;}
   tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectTab(tab));tab.addEventListener('keydown',e=>{const next=e.key==='ArrowLeft'?(i+1)%3:e.key==='ArrowRight'?(i+2)%3:e.key==='Home'?0:e.key==='End'?2:null;if(next!==null){e.preventDefault();selectTab(tabs[next]);tabs[next].focus();}});});
