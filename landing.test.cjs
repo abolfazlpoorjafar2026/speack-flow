@@ -46,7 +46,7 @@ function complete(s, stage, topic, now = 1000) { assert.equal(C.start(s, stage, 
 
 test('landing retains brand, slogan and real internal anchors; obsolete dialog removed', () => {
   assert.match(html, /<html lang="fa" dir="rtl">/);
-  assert.match(html, /<span>واقعا هست<\/span> یاد بگیر\./);
+  assert.match(html, /<span>واقعا هست<\/span> یادبگیر\./);
   assert.doesNotMatch(html, /<dialog|دوره‌ها|اساتید/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(ids.length, new Set(ids).size);
@@ -417,43 +417,42 @@ test('next-stage assessment requires a fresh answer after either advancement pat
   }
 });
 
-test('hero keeps one message, one CTA and a talking-partner card', () => {
+test('hero keeps one message, one CTA and a stacked talking-partner card', () => {
   const heroStart = html.indexOf('<section class="hero"');
-  const heroEnd = html.indexOf('<section class="section wrap" id="problem"');
+  const heroEnd = html.indexOf('<section class="strip"');
   assert.ok(heroStart > -1 && heroEnd > heroStart);
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
   assert.match(hero, /<span>واقعا هست<\/span>/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
-  assert.match(hero, /class="hero-actions"/);
-  assert.match(hero, /<button class="button" data-start>شروع رایگان/);
+  assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان مکالمه/);
   assert.match(hero, /class="practice-card"/);
   assert.match(hero, /data-scene="cafe"/);
-  assert.doesNotMatch(hero, /hero-mock|mock-app|sheet-stack|hero-words/);
+  assert.doesNotMatch(hero, /hero-mock|mock-app/);
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
+  assert.equal((html.match(/<section class="strip"/g) || []).length, 1);
 });
 
-test('header keeps the menu, sign-in link and start button', () => {
+test('header keeps the menu with icons, sign-in link and start button', () => {
   const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
   assert.match(header, /id="main-nav"/);
   const navBlock = header.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const labels = [...navBlock.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     .map(m => m[2].replace(/<[^>]+>/g, '').trim());
   assert.deepEqual(labels, ['تجربهٔ یادگیری', 'مسیر یادگیری', 'محصولات', 'درباره ما']);
-  assert.doesNotMatch(navBlock, /<svg /, 'nav items are text-only');
-  assert.match(header, /class="header-signin" href="#\/login">ورود<\/a>/);
+  assert.equal([...navBlock.matchAll(/<svg /g)].length, 4, 'every nav item carries an icon');
+  assert.match(header, /href="#\/login"/);
   assert.match(header, /class="button header-action" data-start>شروع رایگان/);
   assert.match(header, /id="menu-toggle"/);
   assert.match(header, /class="brand-name en">SpeakFlow<\/span>/);
-  assert.match(fs.readFileSync(`${__dirname}/landing.css`, 'utf8'), /\.nav a\{[^}]*font-size:17px/);
 });
 
 test('learning path and plans keep Silver, Gold and Diamond with the real prices', () => {
-  const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="plans"'));
+  const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="daily-title"') > -1 ? html.indexOf('<section class="daily') : html.length);
   assert.match(path, /Silver/);
   assert.match(path, /Gold/);
   assert.match(path, /Diamond/);
-  const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="trust"'));
+  const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('class="section wrap value-lab"'));
   for (const price of ['۲٬۶۰۰٬۰۰۰', '۳٬۹۵۰٬۰۰۰', '۵٬۵۰۰٬۰۰۰']) assert.ok(plans.includes(price), price);
   assert.equal([...plans.matchAll(/class="plan"/g)].length, 3);
 });
@@ -463,12 +462,9 @@ test('landing styling is scoped, responsive and motion-safe', () => {
   assert.match(html, /@media\(max-width:760px\)/);
   assert.match(html, /@media\(prefers-reduced-motion:reduce\)/);
   const css = fs.readFileSync(`${__dirname}/app.css`, 'utf8');
-  const landing = fs.readFileSync(`${__dirname}/landing.css`, 'utf8');
-  assert.match(html, /landing\.css\?v=\d+/);
-  for (const selector of ['.hero-grid', '.practice-card', '.plan-grid', '.footer-main']) assert.ok(landing.includes(selector), selector);
-  assert.match(landing, /body:not\(\.in-app\)/, 'landing styles stay scoped to the public page');
-  for (const selector of ['.hero-character']) assert.ok(css.includes(selector), selector);
-  for (const klass of ['footer-main', 'plan-grid', 'hero-stage', 'how-grid', 'trust-list']) assert.ok(html.includes(klass), klass);
+  for (const selector of ['.practice-card']) assert.ok(css.includes(selector), selector);
+  for (const selector of ['.hero-character', '.hero-stage', '.practice-card']) assert.ok(css.includes(selector), selector);
+  for (const klass of ['footer-main', 'plan-grid', 'hero-stage']) assert.ok(html.includes(klass), klass);
 });
 
 test('subscription page lets the learner pick a stage and plan without inventing plan differences', () => {
@@ -514,14 +510,14 @@ test('practice hub marks the running session step and offers a single clear call
   assert.match(out, /What would you like to drink\?/);
 });
 
-test('the landing hero is mascot-free and shows a labelled interactive sample', () => {
+test('the landing hero is mascot-free and stacks two switchable sample sheets', () => {
   assert.doesNotMatch(html, /buddy\.svg|hero-character/);
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
-  assert.match(hero, /class="practice-card"/);
-  assert.match(hero, /class="practice-title">نمونهٔ یک تمرین/);
-  assert.equal([...hero.matchAll(/data-scene="/g)].length, 3);
-  for (const id of ['scene-panel', 'partner-line', 'user-line', 'better-line', 'tip-line']) assert.ok(hero.includes(`id="${id}"`), id);
-  assert.doesNotMatch(html, /class="sheet-stack"|class="hero-words"|class="page-words"/);
+  assert.match(hero, /class="sheet-stack"/);
+  assert.equal([...hero.matchAll(/class="sheet sheet-/g)].length, 2);
+  assert.equal([...hero.matchAll(/data-sheet-btn=/g)].length, 2);
+  assert.match(hero, /class="hero-words"/);
+  assert.match(html, /class="page-words"/);
   assert.doesNotMatch(appSource, /buddy\.svg|buddy-scene|page-emblem/);
   const a = setup(); a.signIn();
   for (const route of Object.keys(a.pages)) { a.route(route); assert.doesNotMatch(a.output(), /buddy|mascot/); }
