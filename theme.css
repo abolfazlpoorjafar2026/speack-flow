@@ -128,22 +128,30 @@ body.in-app{background:var(--sf-bg)}
 }
 .menu-button{color:var(--sf-text);font-size:24px}
 
-/* دکمه‌های هدر: هم‌عرض و هم‌قد */
+/* دکمه‌های هدر: ورود جمع‌وجور، شروع رایگان کمی بزرگ‌تر و پررنگ‌تر */
 body:not(.in-app) .header-row{justify-content:space-between}
 body:not(.in-app) .nav{flex-shrink:1;margin-inline-start:0}
-body:not(.in-app) .header-signin,
-body:not(.in-app) .header-action{
-  min-width:128px;min-height:42px;font-size:16px;
-  justify-content:center;padding:0 16px
+@media(min-width:1021px){
+  body:not(.in-app) .nav{transform:translateX(-14px)}
 }
-body:not(.in-app) .header-action{
-  background:var(--sf-accent);color:#0f3666;
-  border:1px solid transparent;border-radius:999px;font-weight:800;white-space:nowrap
+body:not(.in-app) .header-signin{
+  min-width:0;min-height:42px;padding:0 14px;font-size:16px;font-weight:700;
+  transition:background .18s,border-color .18s,transform .18s,color .18s
 }
-body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666}
+body:not(.in-app) .header-signin:hover{transform:translateY(-1px)}
+body:not(.in-app) .header-signin .nav-ico{transition:transform .18s}
+body:not(.in-app) .header-signin:hover .nav-ico{transform:translateX(-3px)}
+body:not(.in-app) .header-action{
+  min-width:0;min-height:46px;padding:0 16px;
+  font-size:17px;font-weight:900;
+  background:var(--sf-accent);color:#fff;
+  border:1px solid transparent;border-radius:999px;white-space:nowrap;
+  transition:background .18s,transform .18s
+}
+body:not(.in-app) .header-action:hover{background:#ffd35c;color:#fff;transform:translateY(-1px)}
 @media(max-width:430px){
   body:not(.in-app) .header-signin,
-  body:not(.in-app) .header-action{min-width:0;font-size:14px;padding:0 14px;min-height:36px}
+  body:not(.in-app) .header-action{font-size:14px;padding:0 13px;min-height:36px}
 }
 
 /* هدر با اسکرول پایین می‌رود و با کشیدن به بالا برمی‌گردد */
