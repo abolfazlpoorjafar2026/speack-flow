@@ -440,7 +440,7 @@ test('header keeps the menu with icons, sign-in link and start button', () => {
   const labels = [...navBlock.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     .map(m => m[2].replace(/<[^>]+>/g, '').trim());
   assert.deepEqual(labels, ['تجربهٔ یادگیری', 'مسیر یادگیری', 'محصولات', 'درباره ما']);
-  assert.equal([...navBlock.matchAll(/<svg /g)].length, 4, 'every nav item carries an icon');
+  assert.doesNotMatch(navBlock, /<svg /, 'nav items are text-only');
   assert.match(header, /href="#\/login"/);
   assert.match(header, /class="button header-action" data-start>شروع رایگان/);
   assert.match(header, /id="menu-toggle"/);

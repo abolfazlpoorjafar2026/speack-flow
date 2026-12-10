@@ -82,11 +82,11 @@ body.in-app{background:var(--sf-bg)}
 .footer .brand-mark{background:rgba(255,255,255,.10);box-shadow:none}
 
 /* ناوبری */
-.nav{gap:4px;font-size:15px;flex-shrink:1}
+.nav{gap:4px;font-size:17px;flex-shrink:1}
 .nav a{
   display:inline-flex;align-items:center;gap:8px;
   padding:9px 13px;border-radius:10px;
-  font-size:15px;font-weight:700;white-space:nowrap;
+  font-size:17px;font-weight:700;white-space:nowrap;
   color:#cfe0f2;
   border:1px solid transparent;
   transition:color .18s,background .18s,border-color .18s
@@ -110,7 +110,7 @@ body.in-app{background:var(--sf-bg)}
   display:inline-flex;align-items:center;gap:7px;
   min-height:44px;padding:0 16px;white-space:nowrap;flex-shrink:0;
   border-radius:999px;
-  font-size:15px;font-weight:700;
+  font-size:17px;font-weight:700;
   color:var(--sf-text);
   background:rgba(255,255,255,.10);
   border:1px solid rgba(255,255,255,.24);
@@ -123,10 +123,18 @@ body.in-app{background:var(--sf-bg)}
   border-color:rgba(255,255,255,.26)
 }
 .header-action{
-  min-height:44px;padding:0 20px;font-size:15px;font-weight:800;white-space:nowrap;flex-shrink:0;
+  min-height:44px;padding:0 20px;font-size:16px;font-weight:800;white-space:nowrap;flex-shrink:0;
   border-radius:999px
 }
 .menu-button{color:var(--sf-text);font-size:24px}
+
+/* هدر با اسکرول پایین می‌رود و با کشیدن به بالا برمی‌گردد */
+.header{transition:transform .26s cubic-bezier(.4,0,.2,1)}
+.header.is-hidden{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){
+  .header{transition:none}
+  .header.is-hidden{transform:none}
+}
 
 /* ============================================================
    سطوح محصول

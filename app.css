@@ -773,7 +773,7 @@ body:not(.in-app) .last-cta .button{
 body:not(.in-app) .last-cta .button:hover{box-shadow:0 8px 0 #c9a132}
 /* ردهٔ فشرده — هدر، همیشه حاضر ولی زیردست */
 body:not(.in-app) .header-action{
-  min-height:42px;font-size:14px;padding:0 18px;
+  min-height:42px;font-size:16px;padding:0 18px;
   box-shadow:0 3px 0 var(--c-brand)
 }
 body:not(.in-app) .header-action:hover{box-shadow:0 5px 0 var(--c-brand)}
