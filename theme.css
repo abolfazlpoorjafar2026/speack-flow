@@ -128,22 +128,22 @@ body.in-app{background:var(--sf-bg)}
 }
 .menu-button{color:var(--sf-text);font-size:24px}
 
-/* دکمهٔ هدر: سفید و هم‌خانواده با بقیهٔ نوار، بدون بلوک زرد */
-body:not(.in-app) .header-row{justify-content:flex-start}
-body:not(.in-app) .nav{flex:0 0 auto;justify-content:flex-start;margin-inline-start:22px}
-body:not(.in-app) .header-actions{margin-inline-start:auto}
+/* دکمه‌های هدر: هم‌عرض و هم‌قد */
+body:not(.in-app) .header-row{justify-content:space-between}
+body:not(.in-app) .nav{flex-shrink:1;margin-inline-start:0}
+body:not(.in-app) .header-signin,
 body:not(.in-app) .header-action{
-  min-height:38px;padding:0 18px;font-size:16px;font-weight:800;
-  background:rgba(255,255,255,.14);color:#fff;
-  border:1px solid rgba(255,255,255,.55);border-radius:999px;
-  box-shadow:none!important;transform:none!important;white-space:nowrap
+  min-width:128px;min-height:42px;font-size:16px;
+  justify-content:center;padding:0 16px
 }
-body:not(.in-app) .header-action:hover{
-  background:rgba(255,255,255,.16);color:#fff;
-  box-shadow:none!important;transform:none!important
+body:not(.in-app) .header-action{
+  background:var(--sf-accent);color:#0f3666;
+  border:1px solid transparent;border-radius:999px;font-weight:800;white-space:nowrap
 }
+body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666}
 @media(max-width:430px){
-  body:not(.in-app) .header-action{font-size:14px;padding:0 14px;min-height:36px}
+  body:not(.in-app) .header-signin,
+  body:not(.in-app) .header-action{min-width:0;font-size:14px;padding:0 14px;min-height:36px}
 }
 
 /* هدر با اسکرول پایین می‌رود و با کشیدن به بالا برمی‌گردد */
