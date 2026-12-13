@@ -136,7 +136,7 @@ a,button,summary,input,select,textarea{touch-action:manipulation}
 .app-grid{gap:19px}
 .app-grid.three>.app-card:not(.app-stage):not(.dark){background:linear-gradient(145deg,#fff,#f8faff)}
 .app-label{font-size:11px;color:#5b708d}
-.app-metric{font-family:'DM Sans',Vazirmatn,sans-serif;font-size:35px;letter-spacing:-1px;line-height:1.6;margin-block:6px}
+.app-metric{font-family:'DM Sans',Shabnam,sans-serif;font-size:35px;letter-spacing:-1px;line-height:1.6;margin-block:6px}
 .app-grid.three>.app-card:has(.app-metric){border-top:3px solid #3161b4;position:relative;overflow:hidden}
 .app-grid.three>.app-card:has(.app-metric):nth-child(2){border-top-color:#48a28d}
 .app-grid.three>.app-card:has(.app-metric):nth-child(3){border-top-color:#e6b93c}

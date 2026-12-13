@@ -1,8 +1,29 @@
 /* فونت‌های میزبانی‌شده در همین پروژه — بدون وابستگی به سرویس بیرونی */
 @font-face{
-  font-family:'Vazirmatn';
-  src:url('fonts/Vazirmatn.woff2') format('woff2');
-  font-weight:100 900;
+  font-family:'Shabnam';
+  src:url('fonts/Shabnam-Light.woff2') format('woff2');
+  font-weight:100 300;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Shabnam';
+  src:url('fonts/Shabnam.woff2') format('woff2');
+  font-weight:400 500;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Shabnam';
+  src:url('fonts/Shabnam-Medium.woff2') format('woff2');
+  font-weight:600 600;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Shabnam';
+  src:url('fonts/Shabnam-Bold.woff2') format('woff2');
+  font-weight:700 900;
   font-style:normal;
   font-display:swap
 }
