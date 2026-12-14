@@ -1169,23 +1169,27 @@ body{
 .method:before{display:none!important;content:none!important}
 
 /* ============================================================
-   نفس کشیدنِ پس‌زمینه: یک لایهٔ محو که خیلی آرام جابه‌جا می‌شود.
-   رنگ، شدت و ترکیب پس‌زمینه دست‌نخورده است؛ این فقط یک لایهٔ
-   نیم‌شفاف روی آن است.
+   نفس کشیدنِ پس‌زمینه: دو هالهٔ محو که خیلی آرام روی هم جابه‌جا
+   می‌شوند. پس‌زمینهٔ اصلی دست‌نخورده است؛ این لایه پشت محتوا
+   (main و footer روی z-index:1) می‌نشیند و فقط در فضای خالی
+   بین بخش‌ها دیده می‌شود.
    ============================================================ */
 body::after{
   content:'';
   position:fixed;
-  inset:-12%;
+  inset:-14%;
   z-index:0;
   pointer-events:none;
-  background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.022),transparent 70%);
-  animation:bg-breathe 34s ease-in-out infinite;
+  background:
+    radial-gradient(54% 48% at 32% 26%,rgba(150,190,255,.085),transparent 68%),
+    radial-gradient(48% 44% at 76% 74%,rgba(244,197,66,.06),transparent 70%);
+  animation:bg-breathe 26s ease-in-out infinite;
   will-change:transform
 }
 @keyframes bg-breathe{
   0%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(-2.2%,1.4%,0) scale(1.035)}
+  33%{transform:translate3d(-3.4%,2.4%,0) scale(1.06)}
+  66%{transform:translate3d(2.6%,-1.8%,0) scale(1.045)}
   100%{transform:translate3d(0,0,0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){
