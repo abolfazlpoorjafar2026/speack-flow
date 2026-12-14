@@ -135,13 +135,14 @@ body:not(.in-app) .nav{flex-shrink:1;margin-inline-start:0}
   body:not(.in-app) .nav{transform:translateX(-14px)}
 }
 body:not(.in-app) .header-action{
-  min-width:0;min-height:52px;padding:0 26px;
-  font-size:19px;font-weight:900;
-  background:var(--sf-accent);color:#0f3666;
+  min-width:0;min-height:48px;padding:0 22px;
+  font-size:18px;font-weight:900;
+  background:var(--sf-accent);color:#fff;
   border:1px solid transparent;border-radius:999px;white-space:nowrap;
+  -webkit-text-stroke:.35px #fff;
   transition:background .18s,transform .18s
 }
-body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transform:translateY(-1px)}
+body:not(.in-app) .header-action:hover{background:#ffd35c;color:#fff;transform:translateY(-1px)}
 @media(min-width:1021px){
   /* جای دکمهٔ حذف‌شده: کمی درون‌تر از لبه */
   body:not(.in-app) .header-actions{margin-inline-end:38px}
@@ -1054,3 +1055,29 @@ body:not(.in-app) #problem .intro{font-size:17px!important;line-height:1.95}
 @media(prefers-reduced-motion:reduce){
   .brand-mark,.brand:hover .brand-mark{transition:none;transform:rotate(-4deg)}
 }
+
+/* ============================================================
+   وزن ۸۰۰ و ۹۰۰ در شبنم وجود ندارد؛ سنگین‌ترین وزنش Bold (۷۰۰) است.
+   پس هرجا طراحی وزن ۸۰۰/۹۰۰ می‌خواهد، کمی ضخیم‌تر می‌کنیم تا
+   مثل وزیرمتن بنشیند.
+   ============================================================ */
+.heading,
+.hero h1,
+.page-head h1,
+.page-head h2,
+.app-card h2,
+.plan-price,
+.plans .plan .plan-price,
+.plan-card .plan-price,
+.app-metric,
+.stat-value,
+.xp-total,
+.progress-ring b,
+.sub-total,
+.onboard-title,
+.onboard-next,
+.review-prompt-text,
+.brand-name,
+.brand-name.en{-webkit-text-stroke:.3px currentColor}
+.plan li strong,
+.app-metric small{-webkit-text-stroke:.18px currentColor}
