@@ -267,7 +267,7 @@ body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transfor
    لندینگ
    ============================================================ */
 .hero{
-  background:var(--sf-bg)!important;
+  background:transparent!important;
   color:var(--sf-text)!important;
   border-radius:0 0 36px 36px
 }
@@ -1081,7 +1081,7 @@ body{word-spacing:.06em}
    زرد هرگز با سفید جفت نمی‌شود؛ هر پرکننده رنگ نوشتهٔ خودش را دارد.
    فقط لندینگ؛ دکمه‌های داخل اپ دست‌نخورده می‌مانند.
    ============================================================ */
-body:not(.in-app){--sf-cta:var(--sf-accent);--sf-on-cta:var(--sf-on-accent)}
+body:not(.in-app){--sf-cta:var(--sf-accent);--sf-on-cta:#fff}
 body:not(.in-app) .button:not(.outline),
 body:not(.in-app) .header-action{
   background:var(--sf-cta)!important;
