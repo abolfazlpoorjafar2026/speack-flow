@@ -267,43 +267,12 @@ body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transfor
    لندینگ
    ============================================================ */
 .hero{
-  background:transparent!important;
+  background:var(--sf-bg)!important;
   color:var(--sf-text)!important;
   border-radius:0 0 36px 36px
 }
 .hero:before{display:none!important}
 .hero:after{display:none!important}
-
-/* پنل هیرو: هم‌عرض ستون محتوا (نه تمام صفحه)، با گرادیان ملایم زرد در
-   بالا-راست و پایینی که نرم در پس‌زمینه محو می‌شود. پشت محتوا می‌نشیند. */
-body:not(.in-app) .hero:after{
-  content:'';
-  display:block!important;
-  position:absolute;
-  top:0;
-  bottom:0;
-  inset-inline:0;
-  width:min(1180px,calc(100% - 56px));
-  margin-inline:auto;
-  z-index:-2;
-  pointer-events:none;
-  border-radius:28px;
-  background:
-    radial-gradient(120% 80% at 82% 6%,rgba(244,197,66,.17),transparent 62%),
-    radial-gradient(90% 70% at 14% 12%,rgba(150,190,255,.06),transparent 72%),
-    radial-gradient(100% 90% at 50% 34%,rgba(255,255,255,.045),transparent 74%);
-  -webkit-mask-image:
-    linear-gradient(180deg,transparent 0,#000 7%,#000 58%,transparent 100%),
-    linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:
-    linear-gradient(180deg,transparent 0,#000 7%,#000 58%,transparent 100%),
-    linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
-  mask-composite:intersect
-}
-@media(max-width:760px){
-  body:not(.in-app) .hero:after{width:calc(100% - 24px);border-radius:20px}
-}
 .hero h1{color:var(--sf-text)}
 .hero h1 span{color:var(--sf-accent)}
 .hero h1 span:after{background:rgba(244,197,66,.20);height:.26em}
@@ -1137,6 +1106,7 @@ body:not(.in-app) .plans .plan:nth-child(2) .en{color:var(--sf-accent)!important
    ============================================================ */
 body{
   background:
+    radial-gradient(1000px 620px at 88% -8%,rgba(244,197,66,.055),transparent 70%),
     radial-gradient(900px 700px at 4% 104%,rgba(150,190,255,.05),transparent 72%),
     var(--sf-bg)!important;
   background-attachment:fixed
