@@ -517,8 +517,8 @@ test('the landing hero is mascot-free and stacks two switchable sample sheets', 
   assert.match(hero, /class="sheet-stack"/);
   assert.equal([...hero.matchAll(/class="sheet sheet-/g)].length, 2);
   assert.equal([...hero.matchAll(/data-sheet-btn=/g)].length, 2);
-  assert.match(hero, /class="hero-words"/);
-  assert.match(html, /class="page-words"/);
+  assert.doesNotMatch(hero, /class="hero-words"/, 'the hero keeps a flat background');
+  assert.doesNotMatch(html, /class="page-words"/, 'no drifting word layer over the page');
   assert.doesNotMatch(appSource, /buddy\.svg|buddy-scene|page-emblem/);
   const a = setup(); a.signIn();
   for (const route of Object.keys(a.pages)) { a.route(route); assert.doesNotMatch(a.output(), /buddy|mascot/); }
