@@ -1081,7 +1081,7 @@ body{word-spacing:.06em}
    زرد هرگز با سفید جفت نمی‌شود؛ هر پرکننده رنگ نوشتهٔ خودش را دارد.
    فقط لندینگ؛ دکمه‌های داخل اپ دست‌نخورده می‌مانند.
    ============================================================ */
-body:not(.in-app){--sf-cta:#e3b02a;--sf-on-cta:#fff}
+body:not(.in-app){--sf-cta:var(--sf-accent);--sf-on-cta:var(--sf-on-accent)}
 body:not(.in-app) .button:not(.outline),
 body:not(.in-app) .header-action{
   background:var(--sf-cta)!important;
@@ -1181,17 +1181,41 @@ body::after{
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(54% 48% at 32% 26%,rgba(150,190,255,.085),transparent 68%),
-    radial-gradient(48% 44% at 76% 74%,rgba(244,197,66,.06),transparent 70%);
+    radial-gradient(54% 48% at 32% 26%,rgba(150,190,255,.095),transparent 68%),
+    radial-gradient(48% 44% at 76% 74%,rgba(244,197,66,.07),transparent 70%);
   animation:bg-breathe 26s ease-in-out infinite;
   will-change:transform
 }
 @keyframes bg-breathe{
   0%{transform:translate3d(0,0,0) scale(1)}
-  33%{transform:translate3d(-3.4%,2.4%,0) scale(1.06)}
-  66%{transform:translate3d(2.6%,-1.8%,0) scale(1.045)}
+  33%{transform:translate3d(-3.8%,2.7%,0) scale(1.065)}
+  66%{transform:translate3d(2.9%,-2%,0) scale(1.05)}
   100%{transform:translate3d(0,0,0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){
   body::after{animation:none}
+}
+
+/* هالهٔ خودِ هیرو: همان حرکت آرام، اما فقط در صفحهٔ اول و کمی محسوس‌تر،
+   تا وقتی کاربر وارد لندینگ می‌شود فضا زنده باشد. پشت محتوای هیرو
+   می‌نشیند (z-index:-1 داخل لایهٔ جداگانهٔ خود هیرو). */
+body:not(.in-app) .hero:before{
+  content:'';
+  display:block!important;
+  position:absolute;
+  inset:-8% -4%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(44% 50% at 66% 32%,rgba(150,190,255,.10),transparent 70%),
+    radial-gradient(36% 40% at 24% 70%,rgba(244,197,66,.075),transparent 72%);
+  animation:hero-breathe 19s ease-in-out infinite;
+  will-change:transform,opacity
+}
+@keyframes hero-breathe{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.8}
+  50%{transform:translate3d(-2.6%,1.8%,0) scale(1.07);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) .hero:before{animation:none;opacity:.9}
 }
