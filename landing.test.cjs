@@ -433,7 +433,7 @@ test('hero keeps one message, one CTA and a stacked talking-partner card', () =>
   assert.equal((html.match(/<section class="strip"/g) || []).length, 1);
 });
 
-test('header keeps the menu with icons, sign-in link and start button', () => {
+test('header keeps the menu and one start button, with sign-in reachable elsewhere', () => {
   const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
   assert.match(header, /id="main-nav"/);
   const navBlock = header.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
@@ -441,10 +441,11 @@ test('header keeps the menu with icons, sign-in link and start button', () => {
     .map(m => m[2].replace(/<[^>]+>/g, '').trim());
   assert.deepEqual(labels, ['تجربهٔ یادگیری', 'مسیر یادگیری', 'محصولات', 'درباره ما']);
   assert.doesNotMatch(navBlock, /<svg /, 'nav items are text-only');
-  assert.match(header, /href="#\/login"/);
+  assert.doesNotMatch(header, /class="header-signin"/, 'the bar carries a single call to action');
   assert.match(header, /class="button header-action" data-start>شروع رایگان/);
   assert.match(header, /id="menu-toggle"/);
   assert.match(header, /class="brand-name en">SpeakFlow<\/span>/);
+  assert.match(html.slice(html.indexOf('<footer')), /href="#\/login"/, 'sign-in stays reachable from the footer');
 });
 
 test('learning path and plans keep Silver, Gold and Diamond with the real prices', () => {
