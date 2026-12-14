@@ -267,7 +267,7 @@ body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transfor
    لندینگ
    ============================================================ */
 .hero{
-  background:transparent!important;
+  background:var(--sf-bg)!important;
   color:var(--sf-text)!important;
   border-radius:0 0 36px 36px
 }
@@ -1081,7 +1081,7 @@ body{word-spacing:.06em}
    زرد هرگز با سفید جفت نمی‌شود؛ هر پرکننده رنگ نوشتهٔ خودش را دارد.
    فقط لندینگ؛ دکمه‌های داخل اپ دست‌نخورده می‌مانند.
    ============================================================ */
-body:not(.in-app){--sf-cta:#ecba36;--sf-on-cta:#fff}
+body:not(.in-app){--sf-cta:#e8b530;--sf-on-cta:#fff}
 body:not(.in-app) .button:not(.outline),
 body:not(.in-app) .header-action{
   background:var(--sf-cta)!important;
@@ -1181,8 +1181,7 @@ body::after{
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(54% 48% at 32% 26%,rgba(150,190,255,.095),transparent 68%),
-    radial-gradient(48% 44% at 76% 74%,rgba(244,197,66,.07),transparent 70%);
+    radial-gradient(54% 48% at 32% 26%,rgba(150,190,255,.095),transparent 68%);
   animation:bg-breathe 26s ease-in-out infinite;
   will-change:transform
 }
@@ -1207,8 +1206,7 @@ body:not(.in-app) .hero:before{
   z-index:-1;
   pointer-events:none;
   background:
-    radial-gradient(44% 50% at 66% 32%,rgba(150,190,255,.10),transparent 70%),
-    radial-gradient(36% 40% at 24% 70%,rgba(244,197,66,.075),transparent 72%);
+    radial-gradient(44% 50% at 66% 32%,rgba(150,190,255,.10),transparent 70%);
   animation:hero-breathe 19s ease-in-out infinite;
   will-change:transform,opacity
 }
