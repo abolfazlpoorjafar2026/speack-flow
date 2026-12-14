@@ -1,29 +1,64 @@
 /* فونت‌های میزبانی‌شده در همین پروژه — بدون وابستگی به سرویس بیرونی */
 @font-face{
-  font-family:'Shabnam';
-  src:url('fonts/Shabnam-Light.woff2') format('woff2');
-  font-weight:100 300;
+  font-family:'Peyda';
+  src:url('fonts/Peyda-Thin.woff2') format('woff2');
+  font-weight:100 100;
   font-style:normal;
   font-display:swap
 }
 @font-face{
-  font-family:'Shabnam';
-  src:url('fonts/Shabnam.woff2') format('woff2');
-  font-weight:400 500;
+  font-family:'Peyda';
+  src:url('fonts/Peyda-ExtraLight.woff2') format('woff2');
+  font-weight:200 200;
   font-style:normal;
   font-display:swap
 }
 @font-face{
-  font-family:'Shabnam';
-  src:url('fonts/Shabnam-Medium.woff2') format('woff2');
+  font-family:'Peyda';
+  src:url('fonts/Peyda-Light.woff2') format('woff2');
+  font-weight:300 300;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Peyda';
+  src:url('fonts/Peyda-Regular.woff2') format('woff2');
+  font-weight:400 400;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Peyda';
+  src:url('fonts/Peyda-Medium.woff2') format('woff2');
+  font-weight:500 500;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Peyda';
+  src:url('fonts/Peyda-SemiBold.woff2') format('woff2');
   font-weight:600 600;
   font-style:normal;
   font-display:swap
 }
 @font-face{
-  font-family:'Shabnam';
-  src:url('fonts/Shabnam-Bold.woff2') format('woff2');
-  font-weight:700 900;
+  font-family:'Peyda';
+  src:url('fonts/Peyda-Bold.woff2') format('woff2');
+  font-weight:700 700;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Peyda';
+  src:url('fonts/Peyda-ExtraBold.woff2') format('woff2');
+  font-weight:800 800;
+  font-style:normal;
+  font-display:swap
+}
+@font-face{
+  font-family:'Peyda';
+  src:url('fonts/Peyda-Black.woff2') format('woff2');
+  font-weight:900 900;
   font-style:normal;
   font-display:swap
 }

@@ -139,7 +139,6 @@ body:not(.in-app) .header-action{
   font-size:18px;font-weight:900;
   background:var(--sf-accent);color:#0f3666;
   border:1px solid transparent;border-radius:999px;white-space:nowrap;
-  -webkit-text-stroke:.3px #0f3666;
   transition:background .18s,transform .18s
 }
 body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transform:translateY(-1px)}
@@ -1057,27 +1056,21 @@ body:not(.in-app) #problem .intro{font-size:17px!important;line-height:1.95}
 }
 
 /* ============================================================
-   وزن ۸۰۰ و ۹۰۰ در شبنم وجود ندارد؛ سنگین‌ترین وزنش Bold (۷۰۰) است.
-   پس هرجا طراحی وزن ۸۰۰/۹۰۰ می‌خواهد، کمی ضخیم‌تر می‌کنیم تا
-   مثل وزیرمتن بنشیند.
+   پیدا فاصلهٔ کلمهٔ تنگ‌تری از فونت‌های قبلی دارد؛ کمی بازش می‌کنیم
+   تا کلمات به هم نچسبند، مخصوصاً در تیترهایی که letter-spacing منفی دارند.
    ============================================================ */
-.heading,
+body{word-spacing:.06em}
 .hero h1,
+.heading,
 .page-head h1,
-.page-head h2,
 .app-card h2,
 .plan-price,
 .plans .plan .plan-price,
 .plan-card .plan-price,
 .app-metric,
-.stat-value,
 .xp-total,
-.progress-ring b,
-.sub-total,
+.stat-value,
 .onboard-title,
-.onboard-next,
-.review-prompt-text,
 .brand-name,
-.brand-name.en{-webkit-text-stroke:.3px currentColor}
-.plan li strong,
-.app-metric small{-webkit-text-stroke:.18px currentColor}
+.header-action,
+.button{word-spacing:.1em}
