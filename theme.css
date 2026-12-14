@@ -1081,7 +1081,7 @@ body{word-spacing:.06em}
    زرد هرگز با سفید جفت نمی‌شود؛ هر پرکننده رنگ نوشتهٔ خودش را دارد.
    فقط لندینگ؛ دکمه‌های داخل اپ دست‌نخورده می‌مانند.
    ============================================================ */
-body:not(.in-app){--sf-cta:#e3b02a;--sf-on-cta:var(--sf-on-accent)}
+body:not(.in-app){--sf-cta:#e3b02a;--sf-on-cta:#fff}
 body:not(.in-app) .button:not(.outline),
 body:not(.in-app) .header-action{
   background:var(--sf-cta)!important;
