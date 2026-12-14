@@ -15,6 +15,7 @@
   --sf-text-2:#d5e3f2;
   --sf-text-3:#a9c3dd;
   --sf-accent:#f4c542;
+  --sf-on-accent:#0f3666;
   --sf-accent-dp:#d9a81f;
   --sf-shadow:#04101f;
 
@@ -1076,20 +1077,21 @@ body{word-spacing:.06em}
 .button{word-spacing:.1em}
 
 /* ============================================================
-   دکمه‌های اقدام لندینگ: زرد یک پله تیره‌تر، متن سفید.
+   دکمه‌های اقدام لندینگ: زرد یک پله تیره‌تر، متن سرمه‌ای.
+   زرد هرگز با سفید جفت نمی‌شود؛ هر پرکننده رنگ نوشتهٔ خودش را دارد.
    فقط لندینگ؛ دکمه‌های داخل اپ دست‌نخورده می‌مانند.
    ============================================================ */
-body:not(.in-app){--sf-cta:#e3b02a}
+body:not(.in-app){--sf-cta:#e3b02a;--sf-on-cta:var(--sf-on-accent)}
 body:not(.in-app) .button:not(.outline),
 body:not(.in-app) .header-action{
   background:var(--sf-cta)!important;
-  color:#fff!important;
+  color:var(--sf-on-cta)!important;
   border-color:transparent!important
 }
 body:not(.in-app) .button:not(.outline):hover,
 body:not(.in-app) .header-action:hover{
   background:#f0bd35!important;
-  color:#fff!important
+  color:var(--sf-on-cta)!important
 }
 body:not(.in-app) .button:not(.outline):focus-visible,
 body:not(.in-app) .header-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
