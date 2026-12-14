@@ -1167,3 +1167,27 @@ body{
 
 /* آبجکت تزئینی «Speak. Repeat.» پشت بخش روش حذف شد */
 .method:before{display:none!important;content:none!important}
+
+/* ============================================================
+   نفس کشیدنِ پس‌زمینه: یک لایهٔ محو که خیلی آرام جابه‌جا می‌شود.
+   رنگ، شدت و ترکیب پس‌زمینه دست‌نخورده است؛ این فقط یک لایهٔ
+   نیم‌شفاف روی آن است.
+   ============================================================ */
+body::after{
+  content:'';
+  position:fixed;
+  inset:-12%;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.022),transparent 70%);
+  animation:bg-breathe 34s ease-in-out infinite;
+  will-change:transform
+}
+@keyframes bg-breathe{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-2.2%,1.4%,0) scale(1.035)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  body::after{animation:none}
+}
