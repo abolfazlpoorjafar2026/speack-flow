@@ -1074,3 +1074,26 @@ body{word-spacing:.06em}
 .brand-name,
 .header-action,
 .button{word-spacing:.1em}
+
+/* ============================================================
+   دکمه‌های اقدام لندینگ: زرد یک پله تیره‌تر، متن سفید.
+   فقط لندینگ؛ دکمه‌های داخل اپ دست‌نخورده می‌مانند.
+   ============================================================ */
+body:not(.in-app){--sf-cta:#e3b02a}
+body:not(.in-app) .button:not(.outline),
+body:not(.in-app) .header-action{
+  background:var(--sf-cta)!important;
+  color:#fff!important;
+  border-color:transparent!important
+}
+body:not(.in-app) .button:not(.outline):hover,
+body:not(.in-app) .header-action:hover{
+  background:#f0bd35!important;
+  color:#fff!important
+}
+body:not(.in-app) .button:not(.outline):focus-visible,
+body:not(.in-app) .header-action:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* عنوان انگلیسی پلن‌ها روی کارت تیره خوانا شود */
+body:not(.in-app) .plans .plan .en{color:var(--sf-text)!important}
+body:not(.in-app) .plans .plan:nth-child(2) .en{color:var(--sf-accent)!important}
