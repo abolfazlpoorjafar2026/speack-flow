@@ -1134,10 +1134,7 @@ body:not(.in-app) .plans .plan:nth-child(2) .en{color:var(--sf-accent)!important
    یک تیرگی ثابت و بی‌حرکت پشت صفحه می‌نشیند تا بلور دیده شود.
    ============================================================ */
 body{
-  background:
-    radial-gradient(1000px 620px at 88% -8%,rgba(244,197,66,.055),transparent 70%),
-    radial-gradient(900px 700px at 4% 104%,rgba(150,190,255,.05),transparent 72%),
-    var(--sf-bg)!important;
+  background:var(--sf-bg)!important;
   background-attachment:fixed
 }
 
