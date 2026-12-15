@@ -1224,15 +1224,15 @@ body::after{
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(90% 80% at 30% 34%,rgba(150,190,255,.065),transparent 78%),
-    radial-gradient(80% 72% at 78% 74%,rgba(120,170,255,.05),transparent 80%);
-  animation:bg-drift 24s ease-in-out infinite;
-  will-change:transform
+    radial-gradient(90% 80% at 30% 34%,rgba(150,190,255,.085),transparent 78%),
+    radial-gradient(80% 72% at 78% 74%,rgba(120,170,255,.065),transparent 80%);
+  animation:bg-drift 21s ease-in-out infinite;
+  will-change:transform,opacity
 }
 @keyframes bg-drift{
-  0%,100%{transform:translate3d(0,0,0) scale(1)}
-  33%{transform:translate3d(-4.4%,2.6%,0) scale(1.055)}
-  66%{transform:translate3d(3%,-2.2%,0) scale(1.04)}
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.7}
+  33%{transform:translate3d(-5.2%,3.1%,0) scale(1.07);opacity:1}
+  66%{transform:translate3d(3.6%,-2.6%,0) scale(1.05);opacity:.85}
 }
 body:not(.in-app) .hero:before{
   content:'';
@@ -1242,14 +1242,14 @@ body:not(.in-app) .hero:before{
   z-index:-1;
   pointer-events:none;
   background:
-    radial-gradient(78% 70% at 62% 38%,rgba(150,190,255,.085),transparent 78%),
-    radial-gradient(60% 60% at 24% 76%,rgba(120,170,255,.05),transparent 80%);
-  animation:hero-drift 19s ease-in-out infinite;
+    radial-gradient(78% 70% at 62% 38%,rgba(150,190,255,.10),transparent 78%),
+    radial-gradient(60% 60% at 24% 76%,rgba(120,170,255,.06),transparent 80%);
+  animation:hero-drift 17s ease-in-out infinite;
   will-change:transform,opacity
 }
 @keyframes hero-drift{
-  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.72}
-  50%{transform:translate3d(-3.6%,2.4%,0) scale(1.07);opacity:1}
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.68}
+  50%{transform:translate3d(-4.4%,3%,0) scale(1.085);opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
   body::after,body:not(.in-app) .hero:before{animation:none}
