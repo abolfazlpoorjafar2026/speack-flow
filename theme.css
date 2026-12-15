@@ -1264,9 +1264,3 @@ body:not(.in-app) .level.active,
 body:not(.in-app) .plan:nth-child(2){background:rgba(244,197,66,.085)!important}
 body:not(.in-app) .last-cta{background:#0d2a4f!important}
 body:not(.in-app) .menu-button svg{display:block;width:1em;height:1em}
-
-/* هیرو: کمی کوتاه‌تر */
-body:not(.in-app) .hero{padding:40px 0 42px}
-@media(max-width:760px){
-  body:not(.in-app) .hero{padding:26px 0 30px}
-}
