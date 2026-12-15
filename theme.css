@@ -4,8 +4,8 @@
    ============================================================ */
 
 :root{
-  --sf-bg:#081d38;
-  --sf-bg-deep:#051426;
+  --sf-bg:#061830;
+  --sf-bg-deep:#041020;
   --sf-surface:#0e3259;
   --sf-surface-2:#123a66;
   --sf-surface-3:#164374;
@@ -332,7 +332,15 @@ body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transfor
 .level-bottom{border-color:var(--sf-line);color:var(--sf-text-3)}
 .path-note{color:var(--sf-text-2)}
 
-.method{background:var(--sf-bg-deep)!important}
+.method{background:transparent!important}
+body:not(.in-app) .method{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  max-width:none!important;
+  margin-inline:0!important
+}
 .method-card{background:rgba(255,255,255,.045)!important;border-color:var(--sf-line-2)!important}
 .method-card h3{color:var(--sf-text)}
 .method-card p{color:var(--sf-text-2)}
@@ -1209,3 +1217,38 @@ body:not(.in-app) .faq-layout .last-cta{grid-column:1/-1;margin-top:44px}
 
 /* برچسب شناور قدیمی روی کارت دوم پلن‌ها حذف شد */
 body:not(.in-app) .plan:before{display:none!important;content:none!important}
+
+
+/* موشن ریز پس‌زمینه: هاله‌های سرد که خیلی آرام نفس می‌کشند */
+body::after{
+  content:'';
+  position:fixed;
+  inset:-12%;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(52% 46% at 72% 28%,rgba(150,190,255,.10),transparent 70%);
+  animation:bg-drift 28s ease-in-out infinite;
+  will-change:transform
+}
+@keyframes bg-drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(-3.6%,2.6%,0) scale(1.06)}
+}
+body:not(.in-app) .hero:before{
+  content:'';
+  display:block!important;
+  position:absolute;
+  inset:-6% -2%;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(44% 50% at 68% 34%,rgba(150,190,255,.10),transparent 70%);
+  animation:hero-drift 21s ease-in-out infinite;
+  will-change:transform,opacity
+}
+@keyframes hero-drift{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.72}
+  50%{transform:translate3d(-3%,2%,0) scale(1.07);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  body::after,body:not(.in-app) .hero:before{animation:none}
+}
