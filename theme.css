@@ -1219,35 +1219,40 @@ body:not(.in-app) .faq-layout .last-cta{grid-column:1/-1;margin-top:44px}
 body:not(.in-app) .plan:before{display:none!important;content:none!important}
 
 
-/* موشن ریز پس‌زمینه: هاله‌های سرد که خیلی آرام نفس می‌کشند */
+/* موشن ریز پس‌زمینه: هاله‌های پهن و سرد که خیلی آرام نفس می‌کشند */
 body::after{
   content:'';
   position:fixed;
-  inset:-12%;
+  inset:-16%;
   z-index:0;
   pointer-events:none;
-  background:radial-gradient(52% 46% at 72% 28%,rgba(150,190,255,.10),transparent 70%);
-  animation:bg-drift 28s ease-in-out infinite;
+  background:
+    radial-gradient(90% 80% at 30% 34%,rgba(150,190,255,.065),transparent 78%),
+    radial-gradient(80% 72% at 78% 74%,rgba(120,170,255,.05),transparent 80%);
+  animation:bg-drift 24s ease-in-out infinite;
   will-change:transform
 }
 @keyframes bg-drift{
   0%,100%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(-3.6%,2.6%,0) scale(1.06)}
+  33%{transform:translate3d(-4.4%,2.6%,0) scale(1.055)}
+  66%{transform:translate3d(3%,-2.2%,0) scale(1.04)}
 }
 body:not(.in-app) .hero:before{
   content:'';
   display:block!important;
   position:absolute;
-  inset:-6% -2%;
+  inset:-8% -4%;
   z-index:-1;
   pointer-events:none;
-  background:radial-gradient(44% 50% at 68% 34%,rgba(150,190,255,.10),transparent 70%);
-  animation:hero-drift 21s ease-in-out infinite;
+  background:
+    radial-gradient(78% 70% at 62% 38%,rgba(150,190,255,.085),transparent 78%),
+    radial-gradient(60% 60% at 24% 76%,rgba(120,170,255,.05),transparent 80%);
+  animation:hero-drift 19s ease-in-out infinite;
   will-change:transform,opacity
 }
 @keyframes hero-drift{
   0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.72}
-  50%{transform:translate3d(-3%,2%,0) scale(1.07);opacity:1}
+  50%{transform:translate3d(-3.6%,2.4%,0) scale(1.07);opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
   body::after,body:not(.in-app) .hero:before{animation:none}
