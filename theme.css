@@ -1252,3 +1252,12 @@ body:not(.in-app) .hero:before{
 @media(prefers-reduced-motion:reduce){
   body::after,body:not(.in-app) .hero:before{animation:none}
 }
+
+/* اسکیل: بدون سایهٔ متن روی نام برند و بدون گرادیان روی سطح‌ها */
+body:not(.in-app) .brand-name{text-shadow:none!important}
+body:not(.in-app) .review-prompt{background:rgba(244,197,66,.06)!important}
+body:not(.in-app) .strip-panel{background:rgba(255,255,255,.055)!important}
+body:not(.in-app) .level.active,
+body:not(.in-app) .plan:nth-child(2){background:rgba(244,197,66,.085)!important}
+body:not(.in-app) .last-cta{background:#0d2a4f!important}
+body:not(.in-app) .menu-button svg{display:block;width:1em;height:1em}
