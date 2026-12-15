@@ -267,7 +267,7 @@ body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transfor
    لندینگ
    ============================================================ */
 .hero{
-  background:transparent!important;
+  background:var(--sf-bg)!important;
   color:var(--sf-text)!important;
   border-radius:0 0 36px 36px
 }
