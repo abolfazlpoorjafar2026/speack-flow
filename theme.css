@@ -1224,8 +1224,8 @@ body::after{
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(90% 80% at 30% 34%,rgba(150,190,255,.028),transparent 78%),
-    radial-gradient(80% 72% at 78% 74%,rgba(120,170,255,.02),transparent 80%);
+    radial-gradient(90% 80% at 30% 34%,rgba(150,190,255,.065),transparent 78%),
+    radial-gradient(80% 72% at 78% 74%,rgba(120,170,255,.05),transparent 80%);
   animation:bg-drift 24s ease-in-out infinite;
   will-change:transform
 }
