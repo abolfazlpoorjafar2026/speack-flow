@@ -417,20 +417,34 @@ test('next-stage assessment requires a fresh answer after either advancement pat
   }
 });
 
-test('hero keeps one message, one CTA and a stacked talking-partner card', () => {
+test('hero keeps one message, one CTA and a stacked sample card', () => {
   const heroStart = html.indexOf('<section class="hero"');
-  const heroEnd = html.indexOf('<section class="strip"');
+  const heroEnd = html.indexOf('<div class="rule"');
   assert.ok(heroStart > -1 && heroEnd > heroStart);
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
   assert.match(hero, /<span>واقعا هست<\/span>/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
-  assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان مکالمه/);
+  assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان/);
   assert.match(hero, /class="practice-card"/);
   assert.match(hero, /data-scene="cafe"/);
   assert.doesNotMatch(hero, /hero-mock|mock-app/);
+  assert.doesNotMatch(hero, /پارتنر مکالمه/, 'the hero no longer shows an AI partner');
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
-  assert.equal((html.match(/<section class="strip"/g) || []).length, 1);
+});
+
+test('landing keeps its sections between the header and the footer, split by thin rules', () => {
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const sections = [...main.matchAll(/<section /g)].length;
+  assert.equal(sections, 9, 'hero, features strip, problem, method, path, planner, plans, story, faq');
+  assert.equal((main.match(/class="rule"/g) || []).length, sections - 1);
+  assert.match(main, /class="strip-panel"/, 'the features strip sits in a glass panel');
+  const strip = main.slice(main.indexOf('class="strip"'), main.indexOf('id="problem"'));
+  for (const item of ['پلنر زبان', 'تمرین نوشتاری', 'مرور ویار', 'مسیر یادگیری']) assert.ok(strip.includes(item), item);
+  assert.doesNotMatch(strip, /پارتنر هوش مصنوعی|۹ ?ماه/, 'the strip no longer advertises the old product');
+  assert.doesNotMatch(main, /value-lab/, 'the extra demo section is gone');
+  assert.doesNotMatch(main, /پارتنر هوش مصنوعی|پارتنر مکالمه/, 'no AI partner claim survives');
+  assert.doesNotMatch(main, /۹ ?ماه/, 'the path is not nine months any more');
 });
 
 test('header keeps the menu and one start button, with sign-in reachable elsewhere', () => {
@@ -449,13 +463,16 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
 });
 
 test('learning path and plans keep Silver, Gold and Diamond with the real prices', () => {
-  const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="daily-title"') > -1 ? html.indexOf('<section class="daily') : html.length);
+  const path = html.slice(html.indexOf('id="path"'), html.indexOf('<section class="daily wrap"'));
   assert.match(path, /Silver/);
   assert.match(path, /Gold/);
   assert.match(path, /Diamond/);
-  const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('class="section wrap value-lab"'));
-  for (const price of ['۲٬۶۰۰٬۰۰۰', '۳٬۹۵۰٬۰۰۰', '۵٬۵۰۰٬۰۰۰']) assert.ok(plans.includes(price), price);
-  assert.equal([...plans.matchAll(/class="plan"/g)].length, 3);
+  assert.match(path, /مرحلهٔ ۵ و ۶/, 'six stages across two-month levels');
+  const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="story"'));
+  assert.ok(plans.includes('۱٬۱۹۰٬۰۰۰'), 'Pro price is the monthly one');
+  assert.ok(plans.includes('رایگان'), 'the free plan is shown');
+  assert.equal([...plans.matchAll(/class="plan"/g)].length, 2);
+  assert.doesNotMatch(plans, /Basic|Medium/, 'the retired plans are gone');
 });
 
 test('landing styling is scoped, responsive and motion-safe', () => {

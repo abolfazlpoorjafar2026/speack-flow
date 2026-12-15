@@ -906,27 +906,40 @@ body:not(.in-app) .faq-list details[open]{
 }
 
 /* ============================================================
-   سکشن «امکانات ما» — نوار چرخشی
+   سکشن «امکانات ما» — پنل شیشه‌ای با نوار چرخشی
    ============================================================ */
 body:not(.in-app) .strip{
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
-  padding-block:72px 0!important;
-  margin-top:8px;
-  overflow:hidden
+  padding-block:58px!important;
+  margin:0;
+  overflow:visible
 }
 body:not(.in-app) .strip .wrap{
   display:block!important;
   text-align:center
 }
+body:not(.in-app) .strip-panel{
+  position:relative;
+  border-radius:28px;
+  padding:38px 0 30px;
+  overflow:hidden;
+  background:linear-gradient(160deg,rgba(244,197,66,.07),rgba(255,255,255,.055) 42%)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:
+    0 24px 60px -36px rgba(0,0,0,.9),
+    inset 0 1px 0 rgba(255,255,255,.08)!important
+}
 body:not(.in-app) .strip-head{
   display:block!important;
   text-align:center;
-  margin-bottom:34px
+  margin-bottom:24px
 }
 body:not(.in-app) .strip-title{
-  font-size:clamp(22px,2.3vw,30px)!important;
+  font-size:clamp(24px,2.5vw,32px)!important;
   font-weight:700!important;
   letter-spacing:-.4px;
   line-height:1.6;
@@ -940,29 +953,30 @@ body:not(.in-app) .strip-title:after{
   margin:12px auto 0
 }
 
-/* ریل چرخشی */
+/* ریل چرخشی: نوار باریک درون پنل */
 body:not(.in-app) .strip-marquee{
   position:relative;
   width:100%;
   direction:ltr;
-  padding-block:18px;
-  border-block:1px solid rgba(255,255,255,.12);
+  padding-block:20px;
+  border-block:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.025);
   overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)
 }
 body:not(.in-app) .strip-track{
   display:flex;align-items:center;width:max-content;direction:ltr;
-  animation:strip-roll 42s linear infinite;
+  animation:strip-roll 46s linear infinite;
   will-change:transform;
   transform:translate3d(0,0,0)
 }
 body:not(.in-app) .strip-marquee:hover .strip-track{animation-play-state:paused}
 body:not(.in-app) .strip-set{display:flex;align-items:center;flex:0 0 auto}
 body:not(.in-app) .strip-item{
-  display:inline-flex;align-items:center;gap:11px;
-  padding-inline:26px;
-  font-size:17px!important;
+  display:inline-flex;align-items:center;gap:12px;
+  padding-inline:30px;
+  font-size:18px!important;
   font-weight:700!important;
   line-height:1.7;
   white-space:nowrap;
@@ -970,13 +984,13 @@ body:not(.in-app) .strip-item{
   direction:rtl
 }
 .strip-ico{
-  width:17px;height:17px;flex:0 0 17px;
+  width:19px;height:19px;flex:0 0 19px;
   fill:none;stroke:var(--sf-accent);stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round;
   box-sizing:content-box;
-  padding:9px;border-radius:50%;
+  padding:10px;border-radius:50%;
   background:rgba(244,197,66,.12);
-  border:1px solid rgba(244,197,66,.28)
+  border:1px solid rgba(244,197,66,.30)
 }
 @keyframes strip-roll{
   from{transform:translate3d(0,0,0)}
@@ -986,6 +1000,13 @@ body:not(.in-app) .strip-item{
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) .strip-track{animation:none}
   body:not(.in-app) .strip-marquee{overflow-x:auto}
+}
+@media(max-width:760px){
+  body:not(.in-app) .strip{padding-block:38px!important}
+  body:not(.in-app) .strip-panel{padding:26px 0 22px;border-radius:20px}
+  body:not(.in-app) .strip-item{font-size:15px!important;padding-inline:22px;gap:9px}
+  .strip-ico{width:15px;height:15px;flex-basis:15px;padding:7px}
+  body:not(.in-app) .strip-marquee{padding-block:15px}
 }
 
 /* شمارهٔ کارت‌های مشکل: فقط عدد، بدون کادر */
@@ -1167,3 +1188,24 @@ body{
 
 /* آبجکت تزئینی «Speak. Repeat.» پشت بخش روش حذف شد */
 .method:before{display:none!important;content:none!important}
+
+/* خط نازک بین بخش‌های لندینگ — هم‌عرض ستون محتوا */
+body:not(.in-app) .rule{
+  width:min(1160px,calc(100% - 64px));
+  height:1px;
+  margin:0 auto;
+  background:rgba(255,255,255,.13);
+  border:0
+}
+@media(max-width:1000px){
+  body:not(.in-app) .rule{width:calc(100% - 44px)}
+}
+@media(max-width:760px){
+  body:not(.in-app) .rule{width:calc(100% - 36px)}
+}
+
+/* دعوت پایانی، انتهای بخش سؤال‌ها */
+body:not(.in-app) .faq-layout .last-cta{grid-column:1/-1;margin-top:44px}
+
+/* برچسب شناور قدیمی روی کارت دوم پلن‌ها حذف شد */
+body:not(.in-app) .plan:before{display:none!important;content:none!important}
