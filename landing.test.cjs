@@ -436,8 +436,9 @@ test('hero keeps one message, one CTA and a stacked sample card', () => {
 test('landing keeps its sections between the header and the footer, split by thin rules', () => {
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   const sections = [...main.matchAll(/<section /g)].length;
-  assert.equal(sections, 9, 'hero, features strip, problem, method, path, planner, plans, story, faq');
+  assert.equal(sections, 8, 'hero, features strip, problem, path, planner, plans, story, faq');
   assert.equal((main.match(/class="rule"/g) || []).length, sections - 1);
+  assert.doesNotMatch(main, /id="method"|class="section method"/, 'the method section is removed');
   assert.match(main, /class="strip-panel"/, 'the features strip sits in a glass panel');
   const strip = main.slice(main.indexOf('class="strip"'), main.indexOf('id="problem"'));
   for (const item of ['پلنر زبان', 'تمرین نوشتاری', 'مرور ویار', 'مسیر یادگیری']) assert.ok(strip.includes(item), item);
