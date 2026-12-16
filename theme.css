@@ -1300,5 +1300,5 @@ body:not(.in-app) .hero-actions .button{
 /* هیرو: بلوک متن کمی بالاتر، بدون حاشیهٔ زرد زیر تیتر */
 body:not(.in-app) .hero h1 span:after{display:none!important}
 @media(min-width:761px){
-  body:not(.in-app) .hero-copy{transform:translateY(-48px)}
+  body:not(.in-app) .hero-copy{transform:translateY(-72px)}
 }
