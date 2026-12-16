@@ -1,9 +1,6 @@
 {
-  "platform": "node",
-  "app": "speakflow",
   "port": 3000,
-  "build": {
-    "location": "iran"
-  },
-  "disks": []
+  "node": {
+    "version": "22"
+  }
 }
