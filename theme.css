@@ -1302,3 +1302,14 @@ body:not(.in-app) .hero h1 span:after{display:none!important}
 @media(min-width:761px){
   body:not(.in-app) .hero-copy{transform:translateY(-96px)}
 }
+
+/* هیرو: دکمه وسطِ متن، سابتایتل کوچک‌تر نسبت به تیتر */
+body:not(.in-app) .hero-copy{justify-self:start;width:fit-content;max-width:100%}
+body:not(.in-app) .hero-actions{justify-content:center}
+body:not(.in-app) .hero-copy>p{font-size:clamp(22px,2.4vw,34px)}
+@media(max-width:1000px){
+  body:not(.in-app) .hero-copy>p{font-size:clamp(18px,2.4vw,26px)}
+}
+@media(max-width:760px){
+  body:not(.in-app) .hero-copy>p{font-size:clamp(19px,5.2vw,26px)}
+}
