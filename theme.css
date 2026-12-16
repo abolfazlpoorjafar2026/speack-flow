@@ -1306,3 +1306,7 @@ body:not(.in-app) .hero h1 span:after{display:none!important}
 /* هیرو: دکمه وسطِ متن */
 body:not(.in-app) .hero-copy{justify-self:start;width:fit-content;max-width:100%}
 body:not(.in-app) .hero-actions{justify-content:center}
+
+/* هیرو: سابتایتل دوخطی و نزدیک‌تر به تیتر */
+body:not(.in-app) .hero h1{margin-bottom:4px}
+body:not(.in-app) .hero-copy>p{line-height:1.4}

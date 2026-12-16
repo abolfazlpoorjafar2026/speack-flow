@@ -424,7 +424,7 @@ test('hero keeps one message, one CTA and a stacked sample card', () => {
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
   assert.match(hero, /id="hero-title">همراه تو در <span>مسیر مکالمه<\/span><\/h1>/);
-  assert.match(hero, /<p>زبان رو جوری که واقعا هست یاد بگیر\.<\/p>/);
+  assert.match(hero, /<p>زبان رو جوری که<br> واقعا هست یاد بگیر\.<\/p>/);
   assert.match(hero, /<button class="button" data-start>شروع رایگان<\/button>/);
   assert.doesNotMatch(hero, /class="arrow"/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
