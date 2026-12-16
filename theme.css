@@ -1269,35 +1269,30 @@ body:not(.in-app) .menu-button svg{display:block;width:1em;height:1em}
    هیرو: تیتر در یک خط، سابتایتل بزرگ‌تر، دکمهٔ کپسولی زیر آن
    ============================================================ */
 body:not(.in-app) .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
-body:not(.in-app) .hero-copy{align-self:start}
 body:not(.in-app) .hero h1{
   font-size:clamp(44px,4.4vw,60px);
   letter-spacing:-1.6px;
   white-space:nowrap
 }
-body:not(.in-app) .hero h1 span:after{display:none!important}
 body:not(.in-app) .hero-copy>p{
   font-size:clamp(24px,2.8vw,40px);
   line-height:1.7;
   max-width:640px
 }
-body:not(.in-app) .hero-actions{justify-content:center}
 body:not(.in-app) .hero-actions .button{
-  min-height:46px;
-  padding:0 96px;
+  min-height:44px;
+  padding:0 44px;
   border-radius:999px;
   line-height:1;
-  font-size:18px;
-  font-weight:900
+  font-size:19px
 }
 @media(max-width:1000px){
   body:not(.in-app) .hero h1{font-size:clamp(36px,4.4vw,46px);letter-spacing:-1.2px}
   body:not(.in-app) .hero-copy>p{font-size:clamp(24px,2.8vw,32px)}
-  body:not(.in-app) .hero-actions .button{padding:0 72px}
 }
 @media(max-width:760px){
   body:not(.in-app) .hero-grid{grid-template-columns:1fr}
   body:not(.in-app) .hero h1{font-size:clamp(24px,8vw,42px);letter-spacing:-1.2px}
   body:not(.in-app) .hero-copy>p{font-size:clamp(20px,5.8vw,30px);line-height:1.7}
-  body:not(.in-app) .hero-actions .button{min-height:44px;padding:0 56px;font-size:17px}
+  body:not(.in-app) .hero-actions .button{min-height:42px;padding:0 34px;font-size:17px}
 }
