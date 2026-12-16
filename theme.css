@@ -1318,3 +1318,25 @@ body:not(.in-app) .hero-stage{zoom:.93}
 body:not(.in-app) .hero h1{line-height:1.35;margin-bottom:2px}
 body:not(.in-app) .hero-copy>p{line-height:1.5}
 body:not(.in-app) .hero-actions{margin-top:14px}
+
+/* همهٔ دکمه‌های «شروع رایگان» مثل دکمهٔ هدر */
+body:not(.in-app) .button[data-start]:not(.header-action){
+  min-height:48px;
+  padding:0 22px;
+  font-size:18px;
+  font-weight:900;
+  border-radius:999px;
+  border:1px solid transparent;
+  line-height:1.8;
+  box-shadow:0 3px 0 var(--sf-shadow)!important;
+  transition:background .18s,transform .18s
+}
+body:not(.in-app) .button[data-start]:not(.header-action):hover{
+  background:var(--sf-accent)!important;
+  color:var(--sf-on-cta)!important;
+  box-shadow:0 5px 0 var(--sf-shadow)!important
+}
+body:not(.in-app) .plans .plan .button[data-start]{width:auto;align-self:flex-start}
+@media(max-width:430px){
+  body:not(.in-app) .button[data-start]:not(.header-action){min-height:42px;padding:0 18px;font-size:16px}
+}
