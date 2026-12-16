@@ -46,7 +46,7 @@ function complete(s, stage, topic, now = 1000) { assert.equal(C.start(s, stage, 
 
 test('landing retains brand, slogan and real internal anchors; obsolete dialog removed', () => {
   assert.match(html, /<html lang="fa" dir="rtl">/);
-  assert.match(html, /<p>زبان رو جوری که واقعا هست یاد بگیر\.<\/p>/);
+  assert.match(html, /<p>زبان رو جوری که<br> واقعا هست یاد بگیر\.<\/p>/);
   assert.doesNotMatch(html, /<dialog|دوره‌ها|اساتید/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(ids.length, new Set(ids).size);
