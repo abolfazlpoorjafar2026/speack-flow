@@ -1296,3 +1296,9 @@ body:not(.in-app) .hero-actions .button{
   body:not(.in-app) .hero-copy>p{font-size:clamp(20px,5.8vw,30px);line-height:1.7}
   body:not(.in-app) .hero-actions .button{min-height:42px;padding:0 34px;font-size:17px}
 }
+
+/* هیرو: بلوک متن کمی بالاتر، بدون حاشیهٔ زرد زیر تیتر */
+body:not(.in-app) .hero h1 span:after{display:none!important}
+@media(min-width:761px){
+  body:not(.in-app) .hero-copy{transform:translateY(-48px)}
+}
