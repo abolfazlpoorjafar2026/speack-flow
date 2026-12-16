@@ -550,3 +550,12 @@ test('no personal data collection, network submission, fake microphone or extern
   assert.doesNotMatch(appSource, /document\.cookie|sendBeacon|new WebSocket/);
   assert.doesNotMatch(fs.readFileSync(`${__dirname}/app.css`, 'utf8'), /url\(/);
 });
+
+test('page version stays in sync so cached HTML refreshes itself', () => {
+  const inline = html.match(/var v = '(\d+)'/);
+  const css = html.match(/theme\.css\?v=(\d+)/);
+  const file = fs.readFileSync(`${__dirname}/version.txt`, 'utf8').trim();
+  assert.ok(inline && css, 'inline version and css query are present');
+  assert.equal(inline[1], css[1]);
+  assert.equal(file, css[1]);
+});
