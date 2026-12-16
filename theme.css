@@ -1303,10 +1303,6 @@ body:not(.in-app) .hero h1 span:after{display:none!important}
   body:not(.in-app) .hero-copy{transform:translateY(-96px)}
 }
 
-/* هیرو: همه‌چیز وسط */
-body:not(.in-app) .hero-copy{justify-self:center;width:fit-content;max-width:100%;text-align:center}
+/* هیرو: دکمه وسطِ متن */
+body:not(.in-app) .hero-copy{justify-self:start;width:fit-content;max-width:100%}
 body:not(.in-app) .hero-actions{justify-content:center}
-
-/* هیرو: سابتایتل دوخطی و نزدیک‌تر به تیتر */
-body:not(.in-app) .hero h1{margin-bottom:4px}
-body:not(.in-app) .hero-copy>p{line-height:1.4}
