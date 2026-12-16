@@ -1,0 +1,13 @@
+{
+  "name": "speakflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SpeakFlow static SaaS prototype",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test landing.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
