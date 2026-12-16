@@ -46,7 +46,7 @@ function complete(s, stage, topic, now = 1000) { assert.equal(C.start(s, stage, 
 
 test('landing retains brand, slogan and real internal anchors; obsolete dialog removed', () => {
   assert.match(html, /<html lang="fa" dir="rtl">/);
-  assert.match(html, /<p>زبان رو جوری که<br> واقعا هست یاد بگیر\.<\/p>/);
+  assert.match(html, /<p>زبان رو جوری که واقعا هست<br> یاد بگیر\.<\/p>/);
   assert.doesNotMatch(html, /<dialog|دوره‌ها|اساتید/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(ids.length, new Set(ids).size);
@@ -424,7 +424,7 @@ test('hero keeps one message, one CTA and a stacked sample card', () => {
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
   assert.match(hero, /id="hero-title">همراه تو در <span>مسیر مکالمه<\/span><\/h1>/);
-  assert.match(hero, /<p>زبان رو جوری که<br> واقعا هست یاد بگیر\.<\/p>/);
+  assert.match(hero, /<p>زبان رو جوری که واقعا هست<br> یاد بگیر\.<\/p>/);
   assert.match(hero, /<button class="button" data-start>شروع رایگان<\/button>/);
   assert.doesNotMatch(hero, /class="arrow"/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
