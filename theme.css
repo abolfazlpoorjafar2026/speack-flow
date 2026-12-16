@@ -1310,3 +1310,11 @@ body:not(.in-app) .hero-actions{justify-content:center}
 /* هیرو: ارتفاع کمتر (حدود ۳ سانت)، بدون تغییر اندازهٔ متن‌ها */
 body:not(.in-app) .hero{padding:19px 0 21px}
 body:not(.in-app) .hero-stage{zoom:.93}
+
+/* هیرو: بلوک متن کمی پایین‌تر و فاصلهٔ سطرها کمتر */
+@media(min-width:761px){
+  body:not(.in-app) .hero-copy{transform:translateY(-64px)}
+}
+body:not(.in-app) .hero h1{line-height:1.35;margin-bottom:2px}
+body:not(.in-app) .hero-copy>p{line-height:1.5}
+body:not(.in-app) .hero-actions{margin-top:14px}
