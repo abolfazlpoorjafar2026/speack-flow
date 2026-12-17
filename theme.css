@@ -1340,3 +1340,6 @@ body:not(.in-app) .plans .plan .button[data-start]{width:auto;align-self:flex-st
 @media(max-width:430px){
   body:not(.in-app) .button[data-start]:not(.header-action){min-height:42px;padding:0 18px;font-size:16px}
 }
+
+/* هیرو: کارت‌های نمونه پنهان‌اند؛ فضا و متن‌ها دست‌نخورده */
+body:not(.in-app) .hero-stage{visibility:hidden;pointer-events:none}
