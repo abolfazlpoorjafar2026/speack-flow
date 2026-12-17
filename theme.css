@@ -1346,3 +1346,11 @@ body:not(.in-app) .hero-stage{visibility:hidden;pointer-events:none}
 
 /* برچسب فیلدها روی تم تیرهٔ پنل */
 body.in-app .app-field{color:var(--sf-text-2)}
+
+/* هیرو: ناحیهٔ محتوا سه‌بخشی؛ یک‌سوم برای متن، دوسوم خالی برای مسکات */
+@media(min-width:761px){
+  body:not(.in-app) .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:0}
+  body:not(.in-app) .hero-copy{justify-self:stretch;width:100%;container-type:inline-size}
+  body:not(.in-app) .hero h1{font-size:max(22px,10.2cqi)}
+  body:not(.in-app) .hero-copy>p{font-size:max(14px,6.3cqi);max-width:none}
+}
