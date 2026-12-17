@@ -1343,3 +1343,6 @@ body:not(.in-app) .plans .plan .button[data-start]{width:auto;align-self:flex-st
 
 /* هیرو: کارت‌های نمونه پنهان‌اند؛ فضا و متن‌ها دست‌نخورده */
 body:not(.in-app) .hero-stage{visibility:hidden;pointer-events:none}
+
+/* برچسب فیلدها روی تم تیرهٔ پنل */
+body.in-app .app-field{color:var(--sf-text-2)}

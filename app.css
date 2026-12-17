@@ -1021,3 +1021,17 @@ body:not(.in-app) .footer-note{color:#a6bad1;max-width:52ch}
   .header-signin{display:none}
 }
 body:not(.in-app) .nav{flex:1;justify-content:center}
+
+/* ---------- PLANNER v1: پلنر زبان با تب‌های درونی ---------- */
+.planner-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+body.in-app .planner-tabs .sheet-btn{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;
+  border:1px solid #0f36661f;background:#fff;color:#173552;box-shadow:none;
+  font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s
+}
+body.in-app .planner-tabs .sheet-btn:hover{border-color:#0f3666;background:#f6f9ff;color:#0f3666}
+body.in-app .planner-tabs .sheet-btn[aria-pressed="true"]{background:#0f3666;border-color:#0f3666;color:#fff;box-shadow:inset 0 -3px 0 #f4c542}
+body.in-app .planner-tabs .sheet-btn:focus-visible{outline:3px solid #0f3666;outline-offset:3px}
+.app-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.app-plans{grid-template-columns:1fr}}
