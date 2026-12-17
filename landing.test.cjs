@@ -417,7 +417,7 @@ test('next-stage assessment requires a fresh answer after either advancement pat
   }
 });
 
-test('hero keeps one message, one CTA and a stacked sample card', () => {
+test('hero keeps one message, one CTA and no sample card', () => {
   const heroStart = html.indexOf('<section class="hero"');
   const heroEnd = html.indexOf('<div class="rule"');
   assert.ok(heroStart > -1 && heroEnd > heroStart);
@@ -429,8 +429,7 @@ test('hero keeps one message, one CTA and a stacked sample card', () => {
   assert.doesNotMatch(hero, /class="arrow"/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان/);
-  assert.match(hero, /class="practice-card"/);
-  assert.match(hero, /data-scene="cafe"/);
+  assert.doesNotMatch(hero, /hero-stage|practice-card|sheet-stack|data-scene/);
   assert.doesNotMatch(hero, /hero-mock|mock-app/);
   assert.doesNotMatch(hero, /پارتنر مکالمه/, 'the hero no longer shows an AI partner');
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
@@ -486,7 +485,7 @@ test('landing styling is scoped, responsive and motion-safe', () => {
   const css = fs.readFileSync(`${__dirname}/app.css`, 'utf8');
   for (const selector of ['.practice-card']) assert.ok(css.includes(selector), selector);
   for (const selector of ['.hero-character', '.hero-stage', '.practice-card']) assert.ok(css.includes(selector), selector);
-  for (const klass of ['footer-main', 'plan-grid', 'hero-stage']) assert.ok(html.includes(klass), klass);
+  for (const klass of ['footer-main', 'plan-grid']) assert.ok(html.includes(klass), klass);
 });
 
 test('subscription page lets the learner pick a stage and plan without inventing plan differences', () => {
@@ -532,12 +531,10 @@ test('practice hub marks the running session step and offers a single clear call
   assert.match(out, /What would you like to drink\?/);
 });
 
-test('the landing hero is mascot-free and stacks two switchable sample sheets', () => {
+test('the landing hero is mascot-free and carries no sample card', () => {
   assert.doesNotMatch(html, /buddy\.svg|hero-character/);
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
-  assert.match(hero, /class="sheet-stack"/);
-  assert.equal([...hero.matchAll(/class="sheet sheet-/g)].length, 2);
-  assert.equal([...hero.matchAll(/data-sheet-btn=/g)].length, 2);
+  assert.doesNotMatch(hero, /hero-stage|sheet-stack|sheet-btn|practice-card/);
   assert.doesNotMatch(hero, /class="hero-words"/, 'the hero keeps a flat background');
   assert.doesNotMatch(html, /class="page-words"/, 'no drifting word layer over the page');
   assert.doesNotMatch(appSource, /buddy\.svg|buddy-scene|page-emblem/);

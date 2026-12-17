@@ -1340,3 +1340,7 @@ body:not(.in-app) .plans .plan .button[data-start]{width:auto;align-self:flex-st
 @media(max-width:430px){
   body:not(.in-app) .button[data-start]:not(.header-action){min-height:42px;padding:0 18px;font-size:16px}
 }
+
+/* هیرو بدون کارت نمونه: متن وسط هیرو */
+body:not(.in-app) .hero-grid{grid-template-columns:1fr;justify-items:center}
+body:not(.in-app) .hero-copy{justify-self:center;text-align:center;transform:none!important}

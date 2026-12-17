@@ -31,7 +31,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
   <link rel="stylesheet" href="app.css?v=29">
-  <link rel="stylesheet" href="theme.css?v=103">
+  <link rel="stylesheet" href="theme.css?v=104">
 </head>
 <body>
   <a href="#main" class="skip-link" style="position:absolute;inset-inline-start:16px;top:-70px;z-index:100;background:white;color:#0f3666;padding:10px" onfocus="this.style.top='10px'" onblur="this.style.top='-70px'">رفتن به محتوای اصلی</a>
@@ -54,44 +54,7 @@
           <p>زبان رو جوری که واقعا هست یاد بگیر.</p>
           <div class="hero-actions"><button class="button" data-start>شروع رایگان</button></div>
         </div>
-        <div class="hero-stage" role="group" aria-label="پیش‌نمایش یک درس، بازخورد و مرور نمونه">
-          <div class="sheet-stack" data-sheet="a">
-            <article class="sheet sheet-a">
-              <div class="practice-card">
-                <div class="practice-top"><div class="mini-logo"><b aria-hidden="true">≋</b> درس امروز</div><span class="en">SILVER / 01</span></div>
-                <div class="practice-body">
-                  <div class="practice-caption"><span>امروز دوست داری کجا باشی؟</span><span class="pill"><span class="dot"></span> تمرین نمونه</span></div>
-                  <div class="scene-tabs" role="tablist" aria-label="موقعیت درس"><button class="scene-tab" id="tab-cafe" role="tab" aria-selected="true" aria-controls="scene-panel" data-scene="cafe">توی کافه</button><button class="scene-tab" id="tab-film" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="film">فیلم و سریال</button><button class="scene-tab" id="tab-travel" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="travel">توی سفر</button></div>
-                  <div id="scene-panel" role="tabpanel" aria-labelledby="tab-cafe" tabindex="0">
-                    <div class="chat"><div class="bubble"><span class="speaker">درس امروز</span><span id="partner-line">Hey! What would you like to drink?</span></div><div class="bubble you"><span class="speaker">جملهٔ تو</span><span id="user-line">I want a coffee, please.</span></div></div>
-                    <div class="correction"><strong>یه راه طبیعی‌تر برای گفتنش</strong><p class="en" id="better-line">I'd like a coffee, please.</p><p id="tip-line">برای سفارش‌دادن، «I'd like» مؤدبانه‌تره.</p></div>
-                  </div>
-                  <div class="sample-label"><span>نمونهٔ آموزشی از پیش آماده‌شده</span></div>
-                </div>
               </div>
-            </article>
-            <article class="sheet sheet-b">
-              <div class="practice-card review-sheet">
-                <div class="practice-top"><div class="mini-logo"><b aria-hidden="true">↶</b> مرور امروز</div><span class="en">REVIEW / 03</span></div>
-                <div class="practice-body">
-                  <div class="practice-caption"><span>همون جمله، این بار از حافظه</span><span class="pill"><span class="dot"></span> نمونه</span></div>
-                  <div class="review-prompt">
-                    <span class="review-prompt-label en">SAY IT IN ENGLISH</span>
-                    <p class="review-prompt-text">یه قهوه می‌خواستم، لطفاً.</p>
-                    <span class="review-reveal-hint">اول خودت بگو، بعد جواب رو ببین</span>
-                  </div>
-                  <div class="correction"><strong>جواب نمونه</strong><p class="en">I'd like a coffee, please.</p><p>همون عبارتی که سه روز پیش یاد گرفتی، این بار بدون نگاه‌کردن.</p></div>
-                  <div class="sample-label"><span>نمونهٔ آموزشی از پیش آماده‌شده</span></div>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="sheet-switch" role="group" aria-label="جابه‌جایی بین نمونه‌ها">
-            <button type="button" class="sheet-btn" data-sheet-btn="a" aria-pressed="true">درس امروز</button>
-            <button type="button" class="sheet-btn" data-sheet-btn="b" aria-pressed="false">مرور امروز</button>
-          </div>
-        </div>
-      </div>
     </section>
     
     <div class="rule" aria-hidden="true"></div>
@@ -119,7 +82,7 @@
   <script>
     /* اگر مرورگر نسخهٔ کش‌شدهٔ قدیمی صفحه را نشان دهد، خودش نسخهٔ تازه را باز می‌کند */
     (function () {
-      var v = '103';
+      var v = '104';
       fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) {
