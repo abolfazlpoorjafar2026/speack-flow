@@ -375,6 +375,11 @@ body:not(.in-app) .footer-contact{
   direction:ltr;text-align:right;transition:color .18s
 }
 body:not(.in-app) .footer-contact:hover{color:var(--accent)}
+body:not(.in-app) .footer-social{display:inline-flex;align-items:center;gap:8px}
+body:not(.in-app) .footer-social svg{
+  width:18px;height:18px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
 body:not(.in-app) .footer-note{
   margin-top:48px;font-size:14px;color:var(--ink-3)
 }
