@@ -1348,11 +1348,11 @@ body.in-app .app-field{color:var(--sf-text-2)}
 /* هیرو: کل گروه متن (تیتر، سابتایتل، دکمه) بزرگ‌تر و هم‌نسبت؛ تیتر بزرگ‌ترین و لنگر راست */
 @media(min-width:761px){
   body:not(.in-app) .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:0}
-  body:not(.in-app) .hero-copy{justify-self:start;width:max-content;max-width:none;--hero-title:clamp(37px,3.85vw,56px)}
+  body:not(.in-app) .hero-copy{justify-self:start;width:max-content;max-width:none;--hero-title:clamp(35px,3.6vw,52px)}
   body:not(.in-app) .hero h1{font-size:var(--hero-title)}
   body:not(.in-app) .hero-copy>p{font-size:calc(var(--hero-title)*.45);max-width:none;margin-inline:auto}
   body:not(.in-app) .hero-actions .button,
-  body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){font-size:22.75px;min-height:calc(clamp(35px,3.6vw,52px)*1.14);padding:0 calc(clamp(35px,3.6vw,52px)*.56);line-height:1.2}
+  body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){font-size:22.75px;min-height:calc(var(--hero-title)*1.14);padding:0 calc(var(--hero-title)*.56);line-height:1.2}
 }
 
 /* لندینگ: زردِ آیکون نوار امکانات و کلید باز/بستهٔ سوالات هم دقیقاً زرد برند F4C542 */
@@ -1476,7 +1476,3 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 @media(max-width:760px){
   body:not(.in-app) .hero h1 br{display:inline}
 }
-
-/* هیرو: دکمه کمی باریک‌تر از عرض گروه */
-body:not(.in-app) .hero-actions .button,
-body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){width:calc(100% - 12px)}
