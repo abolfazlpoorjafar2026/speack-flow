@@ -1348,7 +1348,7 @@ body.in-app .app-field{color:var(--sf-text-2)}
 /* هیرو: کل گروه متن (تیتر، سابتایتل، دکمه) بزرگ‌تر و هم‌نسبت؛ تیتر بزرگ‌ترین و لنگر راست */
 @media(min-width:761px){
   body:not(.in-app) .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:0}
-  body:not(.in-app) .hero-copy{justify-self:start;width:max-content;max-width:none;--hero-title:clamp(35px,3.6vw,52px)}
+  body:not(.in-app) .hero-copy{justify-self:start;width:max-content;max-width:none;--hero-title:clamp(37px,3.85vw,56px)}
   body:not(.in-app) .hero h1{font-size:var(--hero-title)}
   body:not(.in-app) .hero-copy>p{font-size:calc(var(--hero-title)*.45);max-width:none;margin-inline:auto}
   body:not(.in-app) .hero-actions .button,
