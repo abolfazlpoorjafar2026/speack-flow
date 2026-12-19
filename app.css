@@ -757,7 +757,7 @@ body:not(.in-app) .last-cta{
 body:not(.in-app) .last-cta h2{color:#fff}
 body:not(.in-app) .last-cta p{color:#cbdaea}      /* ۷٫۳:۱ روی سرمه‌ای */
 body:not(.in-app) .last-cta .button{background:var(--c-accent);color:var(--c-on-accent)}
-body:not(.in-app) .last-cta .button:hover{background:#ffda65}
+body:not(.in-app) .last-cta .button:hover{background:#f4c542}
 
 /* ---------- سلسله‌مراتب CTA: رنگ یکی، وزن از اندازه ---------- */
 /* ردهٔ بزرگ — نقطهٔ ورود اصلی صفحه */

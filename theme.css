@@ -71,7 +71,7 @@ body.in-app{background:var(--sf-bg)}
 }
 .brand:hover .brand-mark{transform:rotate(0) scale(1.06)}
 .brand-mark i{
-  background:linear-gradient(180deg,var(--sf-accent),#e0ae2a);
+  background:#f4c542;
   border-radius:3px;
   box-shadow:0 0 6px rgba(244,197,66,.5)
 }
@@ -142,7 +142,7 @@ body:not(.in-app) .header-action{
   border:1px solid transparent;border-radius:999px;white-space:nowrap;
   transition:background .18s,transform .18s
 }
-body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transform:translateY(-1px)}
+body:not(.in-app) .header-action:hover{background:#f4c542;color:#0f3666;transform:translateY(-1px)}
 @media(min-width:1021px){
   /* جای دکمهٔ حذف‌شده: کمی درون‌تر از لبه */
   body:not(.in-app) .header-actions{margin-inline-end:38px}
@@ -290,7 +290,7 @@ body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transfor
   border-color:rgba(255,255,255,.18)!important;
   box-shadow:5px 5px 0 rgba(244,197,66,.5)!important
 }
-.hero-level-chip{background:rgba(244,197,66,.16);border-color:rgba(244,197,66,.4);color:#ffe08a}
+.hero-level-chip{background:rgba(244,197,66,.16);border-color:rgba(244,197,66,.4);color:#f4c542}
 .hero-stage .practice-card{
   background:var(--sf-surface)!important;
   border-color:var(--sf-line-2)!important;
@@ -302,7 +302,7 @@ body:not(.in-app) .header-action:hover{background:#ffd35c;color:#0f3666;transfor
 .scene-tab{background:rgba(255,255,255,.04)!important;border-color:var(--sf-line-2)!important;color:var(--sf-text-2)}
 .scene-tab[aria-selected="true"]{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#0f3666!important}
 .bubble{background:var(--sf-surface-2)!important;color:var(--sf-text)!important;border:1px solid var(--sf-line)}
-.bubble.you{background:rgba(244,197,66,.16)!important;border-color:rgba(244,197,66,.28)!important;color:#ffe9ab!important}
+.bubble.you{background:rgba(244,197,66,.16)!important;border-color:rgba(244,197,66,.28)!important;color:#f4c542!important}
 .speaker{color:var(--sf-text-3)}
 .correction{background:rgba(77,156,120,.12)!important;color:var(--sf-text-2)}
 .correction .en{color:#d8f0e2}
@@ -344,7 +344,7 @@ body:not(.in-app) .method{
 .method-card{background:rgba(255,255,255,.045)!important;border-color:var(--sf-line-2)!important}
 .method-card h3{color:var(--sf-text)}
 .method-card p{color:var(--sf-text-2)}
-.method-card .example{color:#ffe08a;border-color:var(--sf-line)}
+.method-card .example{color:#f4c542;border-color:var(--sf-line)}
 
 .daily-box{
   background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;
@@ -402,7 +402,7 @@ body:not(.in-app) .method{
 .last-cta h2{color:#ffffff}
 .last-cta p{color:var(--sf-text-2)}
 .last-cta .button{background:var(--sf-accent);color:#081d38}
-.last-cta .button:hover{background:#ffd35c}
+.last-cta .button:hover{background:#f4c542}
 
 /* ============================================================
    فوتر
@@ -422,7 +422,7 @@ body:not(.in-app) .method{
 body:not(.in-app) .hero .small-note,
 body:not(.in-app) .hero-foot{color:var(--sf-text-3)}
 body:not(.in-app) .hero-foot span+span{border-color:rgba(255,255,255,.18)}
-body:not(.in-app) .strip-item b{background:rgba(244,197,66,.16);color:#ffe08a}
+body:not(.in-app) .strip-item b{background:#f4c542;color:#0f3666}
 body:not(.in-app) .problem .number{color:var(--sf-accent);background:rgba(244,197,66,.14)}
 body:not(.in-app) .problem h3{color:var(--sf-text)}
 body:not(.in-app) .problem p{color:var(--sf-text-2)}
@@ -436,7 +436,7 @@ body:not(.in-app) .last-cta{
 body:not(.in-app) .last-cta h2{color:#ffffff}
 body:not(.in-app) .last-cta p{color:var(--sf-text-2)}
 body:not(.in-app) .last-cta .button{background:var(--sf-accent);color:#081d38}
-body:not(.in-app) .last-cta .button:hover{background:#ffd35c}
+body:not(.in-app) .last-cta .button:hover{background:#f4c542}
 body:not(.in-app) .last-cta .button{box-shadow:0 5px 0 rgba(0,0,0,.28)}
 body:not(.in-app) .last-cta .button:hover{box-shadow:0 8px 0 rgba(0,0,0,.28)}
 
@@ -489,7 +489,7 @@ body:not(.in-app) .plans .plan .button.outline:hover{
 body:not(.in-app) .plans .plan:nth-child(2) .button{
   background:var(--sf-accent);color:#0f3666;box-shadow:0 3px 0 #c9a132
 }
-body:not(.in-app) .plans .plan:nth-child(2) .button:hover{background:#ffd35c;color:#0f3666}
+body:not(.in-app) .plans .plan:nth-child(2) .button:hover{background:#f4c542;color:#0f3666}
 
 /* پلن: دکمهٔ خط‌دار */
 body:not(.in-app) .plan .button.outline{background:rgba(255,255,255,.06);color:var(--sf-text);border-color:var(--sf-line-2);box-shadow:0 3px 0 rgba(0,0,0,.22)}
@@ -555,7 +555,7 @@ body.in-app .app-footer-nav a[aria-current=page]{background:var(--sf-accent);col
 .auth-submit{background:var(--sf-accent);color:#081d38;box-shadow:0 4px 0 #c9a132}
 .auth-submit:hover{background:#ffd35c;box-shadow:0 7px 0 #c9a132}
 .button.auth-submit,.auth-submit.button{background:var(--sf-accent)!important;color:#081d38!important;box-shadow:0 4px 0 #c9a132!important}
-.button.auth-submit:hover,.auth-submit.button:hover{background:#ffd35c!important;color:#081d38!important}
+.button.auth-submit:hover,.auth-submit.button:hover{background:#f4c542!important;color:#081d38!important}
 
 /* دکمهٔ هدر داخل اپ */
 body.in-app .header-action{
@@ -833,7 +833,7 @@ body:not(.in-app) .hero-grid{align-items:center}
   padding:8px 15px;border-radius:999px;
   background:rgba(244,197,66,.10);
   border:1px solid rgba(244,197,66,.30);
-  font-size:13px;font-weight:700;line-height:1.6;color:#ffe08a;
+  font-size:13px;font-weight:700;line-height:1.6;color:#f4c542;
   margin-bottom:20px
 }
 .trail-dots{display:inline-flex;align-items:center;direction:ltr}
@@ -1119,7 +1119,7 @@ body:not(.in-app) .header-action{
 }
 body:not(.in-app) .button:not(.outline):hover,
 body:not(.in-app) .header-action:hover{
-  background:#ffd35c!important;
+  background:#f4c542!important;
   color:var(--sf-on-cta)!important
 }
 body:not(.in-app) .button:not(.outline):focus-visible,
@@ -1332,7 +1332,7 @@ body:not(.in-app) .button[data-start]:not(.header-action){
   transition:background .18s,transform .18s
 }
 body:not(.in-app) .button[data-start]:not(.header-action):hover{
-  background:#ffd35c!important;
+  background:#f4c542!important;
   color:var(--sf-on-cta)!important;
   box-shadow:0 5px 0 var(--sf-shadow)!important
 }
@@ -1354,3 +1354,7 @@ body.in-app .app-field{color:var(--sf-text-2)}
   body:not(.in-app) .hero h1{font-size:max(22px,10.2cqi)}
   body:not(.in-app) .hero-copy>p{font-size:max(14px,6.3cqi);max-width:none}
 }
+
+/* لندینگ: زردِ آیکون نوار امکانات و کلید باز/بستهٔ سوالات هم دقیقاً زرد برند F4C542 */
+body:not(.in-app) .strip-ico{background:#f4c542;border-color:#f4c542;stroke:#0f3666}
+body:not(.in-app) .faq-list summary:after{background:#f4c542;color:#0f3666;border-color:#f4c542}
