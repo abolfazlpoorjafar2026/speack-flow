@@ -1476,3 +1476,7 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 @media(max-width:760px){
   body:not(.in-app) .hero h1 br{display:inline}
 }
+
+/* هیرو: دکمه کمی باریک‌تر از عرض گروه */
+body:not(.in-app) .hero-actions .button,
+body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){width:calc(100% - 12px)}
