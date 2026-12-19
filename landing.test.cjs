@@ -639,10 +639,9 @@ test('retired screens and the old AI partner are gone from the product', () => {
   assert.doesNotMatch(b.output(), /پارتنر|صدا|میکروفون/);
 });
 
-test('the landing hero shows a three-paper kraft stack with a numbered list and a mascot outside it', () => {
-  assert.doesNotMatch(html, /buddy\.svg|hero-character/);
+test('the landing hero shows a three-paper kraft stack with a numbered list and no mascot', () => {
+  assert.doesNotMatch(html, /buddy\.svg|hero-character|hero-mascot/);
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
-  assert.match(hero, /class="hero-mascot"/);
   assert.match(hero, /class="hero-stack"/);
   assert.equal([...hero.matchAll(/class="sheet-back /g)].length, 2, 'two papers sit behind the main sheet');
   assert.match(hero, /class="hero-sheet"/);
@@ -654,7 +653,8 @@ test('the landing hero shows a three-paper kraft stack with a numbered list and 
   assert.doesNotMatch(hero, /نمونه|Cold fish/, 'the hero card carries no sample label and no old idiom');
   for (const txt of ['تمرین امروز', 'اصطلاحات', 'ثبت توی پلنر', 'تمرین نوشتاری', 'مرور کردن']) assert.ok(hero.includes(txt), txt);
   const theme = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
-  for (const kf of ['sf-title', 'sf-sub', 'sf-step1', 'sf-step2', 'sf-step3', 'sf-dots3', 'sf-num3', 'sf-wave', 'sf-twinkle']) assert.match(theme, new RegExp(`@keyframes ${kf}\\b`), kf);
+  for (const kf of ['sf-title', 'sf-sub', 'sf-step1', 'sf-step2', 'sf-step3', 'sf-dots3', 'sf-num3']) assert.match(theme, new RegExp(`@keyframes ${kf}\\b`), kf);
+  assert.doesNotMatch(theme, /hero-mascot|sf-wave|sf-twinkle/, 'no mascot styles remain');
   assert.match(theme, /\.hero-scene:hover\s+\.hero-sheet/, 'the stack reacts on hover');
   assert.match(theme, /prefers-reduced-motion:reduce\)\{\s*\.hero-scene/);
   assert.doesNotMatch(hero, /class="hero-words"/, 'the hero keeps a flat background');
