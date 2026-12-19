@@ -1313,7 +1313,7 @@ body:not(.in-app) .hero-stage{zoom:.93}
 
 /* هیرو: بلوک متن کمی پایین‌تر و فاصلهٔ سطرها کمتر */
 @media(min-width:761px){
-  body:not(.in-app) .hero-copy{transform:translateY(-40px) scaleX(.94);transform-origin:right center}
+  body:not(.in-app) .hero-copy{transform:translateY(-40px)}
 }
 body:not(.in-app) .hero h1{line-height:1.35;margin-bottom:10px}
 body:not(.in-app) .hero-copy>p{line-height:1.7}
@@ -1377,7 +1377,3 @@ body:not(.in-app) .hero-actions .button[data-start]:not(.header-action):focus-vi
 /* هیرو: سابتایتل دوخطی و وسط‌چین هم‌راستا با دکمه */
 body:not(.in-app) .hero-copy>p{text-align:center}
 body:not(.in-app) .hero-actions .button{text-align:center}
-
-/* هیرو: تیتر پله‌ای؛ «همراه تو در» بالا و راست، «مسیر مکالمه» پلهٔ پایین‌تر و متمایل به چپ */
-body:not(.in-app) .hero h1{text-indent:.9em}
-body:not(.in-app) .hero h1 span{display:block;margin-inline-start:3.7em;margin-inline-end:.9em;text-indent:0}
