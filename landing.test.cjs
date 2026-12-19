@@ -652,6 +652,8 @@ test('the landing hero pairs one simple mascot with a single animated kraft-pape
   const theme = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
   for (const kf of ['sf-word', 'sf-mean', 'sf-step1', 'sf-step2', 'sf-step3', 'sf-tick3', 'sf-mascot-arm']) assert.match(theme, new RegExp(`@keyframes ${kf}\\b`), kf);
   assert.match(theme, /prefers-reduced-motion:reduce\)\{\s*\.hero-scene/);
+  assert.match(theme, /\.hero h1 span\{color:inherit\}/, 'the headline is one ink colour, no yellow highlight');
+  assert.match(theme, /\.hero-scene\{transform:translateX\(-\d+px\)\}/, 'the sheet sits further left');
   assert.doesNotMatch(hero, /class="hero-words"/, 'the hero keeps a flat background');
   assert.doesNotMatch(html, /class="page-words"/, 'no drifting word layer over the page');
   assert.doesNotMatch(appSource, /buddy\.svg|buddy-scene|page-emblem/);
