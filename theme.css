@@ -1341,8 +1341,6 @@ body:not(.in-app) .plans .plan .button[data-start]{width:auto;align-self:flex-st
   body:not(.in-app) .button[data-start]:not(.header-action){min-height:42px;padding:0 18px;font-size:16px}
 }
 
-/* هیرو: کارت‌های نمونه پنهان‌اند؛ فضا و متن‌ها دست‌نخورده */
-body:not(.in-app) .hero-stage{visibility:hidden;pointer-events:none}
 
 /* برچسب فیلدها روی تم تیرهٔ پنل */
 body.in-app .app-field{color:var(--sf-text-2)}
@@ -1377,3 +1375,101 @@ body:not(.in-app) .hero-actions .button[data-start]:not(.header-action):focus-vi
 /* هیرو: سابتایتل دوخطی و وسط‌چین هم‌راستا با دکمه */
 body:not(.in-app) .hero-copy>p{text-align:center}
 body:not(.in-app) .hero-actions .button{text-align:center}
+
+/* هیرو: صحنهٔ متحرک — آدمک ساده و یک برگهٔ کاغذ کاهی که چرخهٔ ثبت، تمرین و مرور را نشان می‌دهد */
+.hero-scene{position:relative;width:100%;max-width:620px;min-height:596px;display:flex;align-items:center;justify-content:center}
+.hero-sheet{
+  position:relative;width:432px;padding:46px 38px 28px;
+  transform:rotate(-2deg);
+  color:#0F3666;
+  background-color:#E8D5A9;
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(120,86,40,.13) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 73% 65%, rgba(120,86,40,.10) 0 1.2px, transparent 1.8px),
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.28), transparent 68%),
+    linear-gradient(180deg, transparent 32.6%, rgba(120,86,40,.14) 33%, transparent 33.4%, transparent 66.6%, rgba(120,86,40,.11) 67%, transparent 67.4%);
+  background-size:37px 41px,29px 33px,100% 100%,100% 100%;
+  border-radius:5px 7px 4px 8px / 6px 5px 7px 4px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.45) inset,
+    0 0 26px rgba(120,86,40,.28) inset,
+    0 0 0 1px rgba(92,66,30,.35),
+    0 28px 44px -18px rgba(0,0,0,.7);
+}
+.hero-tape{position:absolute;top:-13px;left:50%;width:98px;height:26px;margin-left:-49px;transform:rotate(-2.5deg);background:rgba(244,197,66,.82);border-radius:2px;box-shadow:0 2px 5px rgba(0,0,0,.22)}
+.sheet-term{position:relative}
+.sheet-word{
+  display:inline-block;
+  font-family:'DM Sans',sans-serif;font-size:46px;font-weight:700;line-height:1.1;letter-spacing:-.8px;
+  color:#0F3666;direction:ltr;unicode-bidi:isolate;
+  clip-path:inset(0 0 0 0);
+  animation:sf-word 9s linear infinite;
+}
+.sheet-meaning{display:block;margin-top:6px;font-size:21px;font-weight:600;line-height:1.7;color:#0F3666;animation:sf-mean 9s linear infinite}
+.sheet-steps{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
+.sheet-step{display:flex;align-items:center;gap:12px;font-size:19.5px;font-weight:600;line-height:1.5;color:#0F3666}
+.sheet-step .tick{flex:0 0 auto;width:26px;height:26px;border:2.5px solid #0F3666;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:#F4C542}
+.sheet-step .tick svg{width:19px;height:19px;display:block}
+.sheet-step .tick path{fill:none;stroke:#0F3666;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:0}
+.sheet-sample{display:block;margin-top:22px;padding-top:10px;font-size:12.5px;font-weight:600;color:rgba(15,54,102,.62);border-top:1.5px dashed rgba(15,54,102,.3);text-align:right}
+.sheet-step.step-1{animation:sf-step1 9s linear infinite}
+.sheet-step.step-2{animation:sf-step2 9s linear infinite}
+.sheet-step.step-3{animation:sf-step3 9s linear infinite}
+.step-1 .tick{animation:sf-box1 9s linear infinite}
+.step-2 .tick{animation:sf-box2 9s linear infinite}
+.step-3 .tick{animation:sf-box3 9s linear infinite}
+.step-1 .tick path{animation:sf-tick1 9s linear infinite}
+.step-2 .tick path{animation:sf-tick2 9s linear infinite}
+.step-3 .tick path{animation:sf-tick3 9s linear infinite}
+.hero-mascot{position:absolute;left:0;bottom:106px;width:196px;z-index:2;pointer-events:none}
+.hero-mascot-art{display:block;width:100%;height:auto;animation:sf-mascot-bob 3.6s ease-in-out infinite}
+.hero-mascot-art .m-arm{transform-box:view-box;transform-origin:160px 122px;animation:sf-mascot-arm 9s ease-in-out infinite}
+.hero-mascot-art .m-eye{transform-box:view-box;animation:sf-blink 4.6s linear infinite}
+.hero-mascot-art .m-eye-l{transform-origin:88px 104px}
+.hero-mascot-art .m-eye-r{transform-origin:136px 104px}
+
+@keyframes sf-word{0%,4%{clip-path:inset(0 100% 0 0)}17%,86%{clip-path:inset(0 0 0 0)}94%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes sf-mean{0%,15%{opacity:0;transform:translateY(8px)}22%,86%{opacity:1;transform:none}92.5%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes sf-step1{0%,22%{opacity:0;transform:translateY(8px)}28%,86%{opacity:1;transform:none}92.5%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes sf-step2{0%,34%{opacity:0;transform:translateY(8px)}40%,86%{opacity:1;transform:none}92.5%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes sf-step3{0%,46%{opacity:0;transform:translateY(8px)}52%,86%{opacity:1;transform:none}92.5%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes sf-box1{0%,25%{background:transparent}28%,93%{background:#F4C542}100%{background:transparent}}
+@keyframes sf-box2{0%,37%{background:transparent}40%,93%{background:#F4C542}100%{background:transparent}}
+@keyframes sf-box3{0%,49%{background:transparent}52%,93%{background:#F4C542}100%{background:transparent}}
+@keyframes sf-tick1{0%,27%{stroke-dashoffset:26}34%,100%{stroke-dashoffset:0}}
+@keyframes sf-tick2{0%,39%{stroke-dashoffset:26}46%,100%{stroke-dashoffset:0}}
+@keyframes sf-tick3{0%,51%{stroke-dashoffset:26}58%,100%{stroke-dashoffset:0}}
+@keyframes sf-mascot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes sf-mascot-arm{
+  0%,4%{transform:rotate(0deg)}
+  7%{transform:rotate(-6deg)}10%{transform:rotate(3deg)}13%{transform:rotate(-5deg)}16%{transform:rotate(4deg)}
+  19%{transform:rotate(-6deg)}22%{transform:rotate(3deg)}25%{transform:rotate(-4deg)}28%{transform:rotate(4deg)}
+  31%{transform:rotate(-5deg)}34%{transform:rotate(3deg)}37%{transform:rotate(-6deg)}40%{transform:rotate(4deg)}
+  43%{transform:rotate(-4deg)}46%{transform:rotate(3deg)}49%{transform:rotate(-5deg)}52%{transform:rotate(4deg)}
+  55%{transform:rotate(-3deg)}58%{transform:rotate(3deg)}
+  62%,100%{transform:rotate(0deg)}
+}
+@keyframes sf-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@media(max-width:760px){
+  .hero-scene{min-height:0;max-width:400px;margin-top:6px}
+  .hero-sheet{width:min(86vw,340px);padding:34px 24px 22px}
+  .sheet-word{font-size:38px}
+  .sheet-meaning{font-size:17px}
+  .sheet-step{font-size:16px;gap:10px}
+  .sheet-step .tick{width:22px;height:22px;border-radius:6px}
+  .sheet-step .tick svg{width:16px;height:16px}
+  .hero-mascot{left:-6px;bottom:6px;width:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-scene *, .hero-scene *:before, .hero-scene *:after{animation:none!important}
+}
+@media(min-width:761px) and (max-width:859px){
+  .hero-scene{max-width:380px;margin-inline-start:auto;margin-inline-end:0}
+  .hero-sheet{width:360px;padding:38px 28px 22px}
+  .sheet-word{font-size:38px}
+  .sheet-meaning{font-size:18px}
+  .sheet-step{font-size:16.5px;gap:10px}
+  .sheet-step .tick{width:23px;height:23px;border-radius:6px}
+  .sheet-step .tick svg{width:17px;height:17px}
+  .hero-mascot{width:164px;bottom:96px;left:-2px}
+}

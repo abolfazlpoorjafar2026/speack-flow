@@ -489,7 +489,7 @@ test('next-level assessment requires a fresh answer after advancing', () => {
   assert.match(a.elements.get('#assessment-feedback').innerHTML, /اول یه پاسخ انتخاب کن/);
 });
 
-test('hero keeps one message, one CTA and a stacked sample card', () => {
+test('hero keeps one message, one CTA and an animated sample sheet', () => {
   const heroStart = html.indexOf('<section class="hero"');
   const heroEnd = html.indexOf('<div class="rule"');
   assert.ok(heroStart > -1 && heroEnd > heroStart);
@@ -501,8 +501,8 @@ test('hero keeps one message, one CTA and a stacked sample card', () => {
   assert.doesNotMatch(hero, /class="arrow"/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان/);
-  assert.match(hero, /class="practice-card"/);
-  assert.match(hero, /data-scene="cafe"/);
+  assert.match(hero, /class="hero-scene"/);
+  assert.match(hero, /class="hero-sheet"/);
   assert.doesNotMatch(hero, /hero-mock|mock-app/);
   assert.doesNotMatch(hero, /پارتنر مکالمه/, 'the hero no longer shows an AI partner');
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
@@ -640,12 +640,19 @@ test('retired screens and the old AI partner are gone from the product', () => {
   assert.doesNotMatch(b.output(), /پارتنر|صدا|میکروفون/);
 });
 
-test('the landing hero is mascot-free and stacks two switchable sample sheets', () => {
+test('the landing hero pairs one simple mascot with a single animated kraft-paper sheet', () => {
   assert.doesNotMatch(html, /buddy\.svg|hero-character/);
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
-  assert.match(hero, /class="sheet-stack"/);
-  assert.equal([...hero.matchAll(/class="sheet sheet-/g)].length, 2);
-  assert.equal([...hero.matchAll(/data-sheet-btn=/g)].length, 2);
+  assert.match(hero, /class="hero-mascot"/);
+  assert.match(hero, /class="hero-sheet"/);
+  assert.equal([...hero.matchAll(/class="hero-sheet"/g)].length, 1, 'one sheet only');
+  assert.equal([...hero.matchAll(/class="sheet-step /g)].length, 3, 'three planner steps are ticked');
+  assert.doesNotMatch(hero, /sheet-stack|data-sheet-btn|data-scene=/, 'the old stacked sample cards are gone');
+  assert.match(hero, /Cold fish/);
+  for (const step of ['توی پلنر ثبت شد', 'تمرین نوشتاری انجام شد', 'مرور برای فردا ثبت شد']) assert.ok(hero.includes(step), step);
+  const theme = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
+  for (const kf of ['sf-word', 'sf-mean', 'sf-step1', 'sf-step2', 'sf-step3', 'sf-tick3', 'sf-mascot-arm']) assert.match(theme, new RegExp(`@keyframes ${kf}\\b`), kf);
+  assert.match(theme, /prefers-reduced-motion:reduce\)\{\s*\.hero-scene/);
   assert.doesNotMatch(hero, /class="hero-words"/, 'the hero keeps a flat background');
   assert.doesNotMatch(html, /class="page-words"/, 'no drifting word layer over the page');
   assert.doesNotMatch(appSource, /buddy\.svg|buddy-scene|page-emblem/);

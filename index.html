@@ -31,7 +31,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
   <link rel="stylesheet" href="app.css?v=41">
-  <link rel="stylesheet" href="theme.css?v=146">
+  <link rel="stylesheet" href="theme.css?v=151">
 </head>
 <body>
   <a href="#main" class="skip-link" style="position:absolute;inset-inline-start:16px;top:-70px;z-index:100;background:white;color:#0f3666;padding:10px" onfocus="this.style.top='10px'" onblur="this.style.top='-70px'">رفتن به محتوای اصلی</a>
@@ -54,42 +54,55 @@
           <p>با SpeakFlow آموزش ببین، تمرین کن و انگلیسی رو<br>برای استفاده تو دنیای واقعی یاد بگیر.</p>
           <div class="hero-actions"><button class="button" data-start>شروع رایگان</button></div>
         </div>
-        <div class="hero-stage" aria-hidden="true">
-          <div class="sheet-stack" data-sheet="a">
-            <article class="sheet sheet-a">
-              <div class="practice-card">
-                <div class="practice-top"><div class="mini-logo"><b aria-hidden="true">≋</b> درس امروز</div><span class="en">SILVER / 01</span></div>
-                <div class="practice-body">
-                  <div class="practice-caption"><span>امروز دوست داری کجا باشی؟</span><span class="pill"><span class="dot"></span> تمرین نمونه</span></div>
-                  <div class="scene-tabs" role="tablist" aria-label="موقعیت درس"><button class="scene-tab" id="tab-cafe" role="tab" aria-selected="true" aria-controls="scene-panel" data-scene="cafe">توی کافه</button><button class="scene-tab" id="tab-film" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="film">فیلم و سریال</button><button class="scene-tab" id="tab-travel" role="tab" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-scene="travel">توی سفر</button></div>
-                  <div id="scene-panel" role="tabpanel" aria-labelledby="tab-cafe" tabindex="0">
-                    <div class="chat"><div class="bubble"><span class="speaker">درس امروز</span><span id="lesson-line">Hey! What would you like to drink?</span></div><div class="bubble you"><span class="speaker">جملهٔ تو</span><span id="user-line">I want a coffee, please.</span></div></div>
-                    <div class="correction"><strong>یه راه طبیعی‌تر برای گفتنش</strong><p class="en" id="better-line">I'd like a coffee, please.</p><p id="tip-line">برای سفارش‌دادن، «I'd like» مؤدبانه‌تره.</p></div>
-                  </div>
-                  <div class="sample-label"><span>نمونهٔ آموزشی از پیش آماده‌شده</span></div>
-                </div>
+        <div class="hero-stage">
+          <figure class="hero-scene" role="img" aria-label="نمونهٔ استفاده از SpeakFlow: اصطلاح Cold fish یعنی آدم سرد و بی‌احساس در پلنر زبان ثبت می‌شود، تمرین نوشتاری انجام می‌شود و مرور برای فردا ثبت می‌شود.">
+            <div class="hero-sheet" aria-hidden="true">
+              <span class="hero-tape"></span>
+              <div class="sheet-term">
+                <span class="sheet-word en">Cold fish</span>
+                <span class="sheet-meaning">آدم سرد و بی‌احساس</span>
               </div>
-            </article>
-            <article class="sheet sheet-b">
-              <div class="practice-card review-sheet">
-                <div class="practice-top"><div class="mini-logo"><b aria-hidden="true">↶</b> مرور امروز</div><span class="en">REVIEW / 03</span></div>
-                <div class="practice-body">
-                  <div class="practice-caption"><span>همون جمله، این بار از حافظه</span><span class="pill"><span class="dot"></span> نمونه</span></div>
-                  <div class="review-prompt">
-                    <span class="review-prompt-label en">SAY IT IN ENGLISH</span>
-                    <p class="review-prompt-text">یه قهوه می‌خواستم، لطفاً.</p>
-                    <span class="review-reveal-hint">اول خودت بگو، بعد جواب رو ببین</span>
-                  </div>
-                  <div class="correction"><strong>جواب نمونه</strong><p class="en">I'd like a coffee, please.</p><p>همون عبارتی که سه روز پیش یاد گرفتی، این بار بدون نگاه‌کردن.</p></div>
-                  <div class="sample-label"><span>نمونهٔ آموزشی از پیش آماده‌شده</span></div>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="sheet-switch" role="group" aria-label="جابه‌جایی بین نمونه‌ها">
-            <button type="button" class="sheet-btn" data-sheet-btn="a" aria-pressed="true">درس امروز</button>
-            <button type="button" class="sheet-btn" data-sheet-btn="b" aria-pressed="false">مرور امروز</button>
-          </div>
+              <ul class="sheet-steps">
+                <li class="sheet-step step-1"><span class="tick"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.6 4.5L19 7.5"/></svg></span><span>توی پلنر ثبت شد</span></li>
+                <li class="sheet-step step-2"><span class="tick"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.6 4.5L19 7.5"/></svg></span><span>تمرین نوشتاری انجام شد</span></li>
+                <li class="sheet-step step-3"><span class="tick"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.6 4.5L19 7.5"/></svg></span><span>مرور برای فردا ثبت شد</span></li>
+              </ul>
+              <span class="sheet-sample">نمونهٔ آموزشی</span>
+            </div>
+            <div class="hero-mascot" aria-hidden="true">
+              <svg class="hero-mascot-art" viewBox="0 0 224 240" focusable="false">
+                <ellipse cx="112" cy="226" rx="62" ry="9" fill="#020A14" opacity=".5"/>
+                <rect x="84" y="184" width="22" height="38" rx="11" fill="#0F3666"/>
+                <rect x="118" y="184" width="22" height="38" rx="11" fill="#0F3666"/>
+                <ellipse cx="92" cy="222" rx="18" ry="9" fill="#0F3666"/>
+                <ellipse cx="132" cy="222" rx="18" ry="9" fill="#0F3666"/>
+                <path d="M56 134c-11 10-16 23-16 36" stroke="#0F3666" stroke-width="15" stroke-linecap="round" fill="none"/>
+                <circle cx="41" cy="174" r="10" fill="#FFFFFF" stroke="#0F3666" stroke-width="4"/>
+                <rect x="50" y="64" width="124" height="130" rx="56" fill="#F4C542" stroke="#0F3666" stroke-width="6"/>
+                <g fill="#0F3666" opacity=".92">
+                  <rect x="92" y="156" width="4.4" height="13" rx="2.2"/>
+                  <rect x="99.5" y="149" width="4.4" height="20" rx="2.2"/>
+                  <rect x="107" y="141" width="4.4" height="28" rx="2.2"/>
+                  <rect x="114.5" y="149" width="4.4" height="20" rx="2.2"/>
+                  <rect x="122" y="156" width="4.4" height="13" rx="2.2"/>
+                </g>
+                <g class="m-eye m-eye-l"><ellipse cx="88" cy="104" rx="7" ry="8.5" fill="#0F3666"/><circle cx="90.6" cy="101" r="2.4" fill="#FFFFFF"/></g>
+                <g class="m-eye m-eye-r"><ellipse cx="136" cy="104" rx="7" ry="8.5" fill="#0F3666"/><circle cx="138.6" cy="101" r="2.4" fill="#FFFFFF"/></g>
+                <path d="M97 123c8 9 21 9 29 0" stroke="#0F3666" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <circle cx="72" cy="124" r="6" fill="#FFFFFF" opacity=".55"/>
+                <circle cx="152" cy="124" r="6" fill="#FFFFFF" opacity=".55"/>
+                <g class="m-arm">
+                  <path d="M160 122c18 5 30 17 34 34" stroke="#0F3666" stroke-width="15" stroke-linecap="round" fill="none"/>
+                  <g transform="translate(196 156) rotate(20)">
+                    <rect x="-5" y="-30" width="10" height="48" rx="3" fill="#0F3666"/>
+                    <path d="M-5 -30 L0 -45 L5 -30 Z" fill="#F4C542" stroke="#0F3666" stroke-width="2.4" stroke-linejoin="round"/>
+                    <path d="M0 -45 L0 -39" stroke="#0F3666" stroke-width="2.6" stroke-linecap="round"/>
+                  </g>
+                  <circle cx="196" cy="158" r="11" fill="#FFFFFF" stroke="#0F3666" stroke-width="4"/>
+                </g>
+              </svg>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
@@ -119,7 +132,7 @@
   <script>
     /* اگر مرورگر نسخهٔ کش‌شدهٔ قدیمی صفحه را نشان دهد، خودش نسخهٔ تازه را باز می‌کند */
     (function () {
-      var v = '146';
+      var v = '151';
       fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) {
