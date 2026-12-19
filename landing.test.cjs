@@ -489,7 +489,7 @@ test('next-level assessment requires a fresh answer after advancing', () => {
   assert.match(a.elements.get('#assessment-feedback').innerHTML, /اول یه پاسخ انتخاب کن/);
 });
 
-test('hero keeps one message, one CTA and an animated sample sheet', () => {
+test('hero keeps one message, one CTA and a live practice dashboard', () => {
   const heroStart = html.indexOf('<section class="hero"');
   const heroEnd = html.indexOf('<div class="rule"');
   assert.ok(heroStart > -1 && heroEnd > heroStart);
@@ -501,7 +501,7 @@ test('hero keeps one message, one CTA and an animated sample sheet', () => {
   assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان/);
   assert.match(hero, /class="hero-scene"/);
-  assert.match(hero, /class="hero-sheet"/);
+  assert.match(hero, /class="hero-dash"/);
   assert.doesNotMatch(hero, /hero-mock|mock-app/);
   assert.doesNotMatch(hero, /پارتنر مکالمه/, 'the hero no longer shows an AI partner');
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
@@ -639,23 +639,25 @@ test('retired screens and the old AI partner are gone from the product', () => {
   assert.doesNotMatch(b.output(), /پارتنر|صدا|میکروفون/);
 });
 
-test('the landing hero shows a three-paper kraft stack with a numbered list and no mascot', () => {
+test('the landing hero shows a live dashboard: daily practice card, planner panel and smart review panel', () => {
   assert.doesNotMatch(html, /buddy\.svg|hero-character|hero-mascot/);
   const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf('</section>', html.indexOf('<section class="hero"')));
-  assert.match(hero, /class="hero-stack"/);
-  assert.equal([...hero.matchAll(/class="sheet-back /g)].length, 2, 'two papers sit behind the main sheet');
-  assert.match(hero, /class="hero-sheet"/);
-  assert.equal([...hero.matchAll(/class="hero-sheet"/g)].length, 1, 'one main sheet');
-  assert.equal([...hero.matchAll(/class="sheet-step /g)].length, 3, 'three numbered planner steps');
-  assert.equal([...hero.matchAll(/class="step-num"/g)].length, 3, 'every step has its number');
-  assert.equal([...hero.matchAll(/class="step-dots"/g)].length, 3, 'every step has its dotted leader');
+  assert.match(hero, /class="hero-dash"/);
+  assert.match(hero, /class="hd-panel hd-practice"/);
+  assert.match(hero, /class="hd-panel hd-planner"/);
+  assert.match(hero, /class="hd-panel hd-vr"/);
+  assert.equal([...hero.matchAll(/class="act act-/g)].length, 3, 'three practice activities with status nodes');
+  assert.equal([...hero.matchAll(/class="act-node"/g)].length, 3, 'every activity has a status node');
+  assert.equal([...hero.matchAll(/class="pl-row"/g)].length, 3, 'planner shows its three rows');
+  assert.match(hero, /class="hd-ribbon"/);
+  assert.doesNotMatch(hero, /hero-mascot|hero-stack|hero-sheet|sheet-back|sheet-step|hero-tape|paper|kaghaz/, 'no mascot or kraft-paper leftovers');
   assert.doesNotMatch(hero, /sheet-stack|data-sheet-btn|data-scene=/, 'the old stacked sample cards are gone');
-  assert.doesNotMatch(hero, /نمونه|Cold fish/, 'the hero card carries no sample label and no old idiom');
-  for (const txt of ['تمرین امروز', 'اصطلاحات', 'ثبت توی پلنر', 'تمرین نوشتاری', 'مرور کردن']) assert.ok(hero.includes(txt), txt);
+  assert.doesNotMatch(hero, /نمونه|Cold fish/, 'the hero carries no sample label and no old idiom');
+  for (const txt of ['تمرین امروز', 'اصطلاحات روزمره', 'Piece of cake', 'خیلی آسون', 'ثبت در پلنر', 'تمرین نوشتاری', 'مرور کردن', 'پلنر یادگیری', 'برنامه امروز', 'ثبت آموخته‌ها', 'پیگیری پیشرفت', 'مرور هوشمند', 'وقتشه مطالب قبلی رو مرور کنی!', 'Break a leg', 'موفق باشی']) assert.ok(hero.includes(txt), txt);
   const theme = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
-  for (const kf of ['sf-title', 'sf-sub', 'sf-step1', 'sf-step2', 'sf-step3', 'sf-dots3', 'sf-num3']) assert.match(theme, new RegExp(`@keyframes ${kf}\\b`), kf);
-  assert.doesNotMatch(theme, /hero-mascot|sf-wave|sf-twinkle/, 'no mascot styles remain');
-  assert.match(theme, /\.hero-scene:hover\s+\.hero-sheet/, 'the stack reacts on hover');
+  for (const kf of ['sf-enter', 'sf-phA', 'sf-phB', 'sf-ulineA', 'sf-n1', 'sf-n2', 'sf-n3', 'sf-c1', 'sf-c3', 'sf-prog', 'sf-vrAlert']) assert.match(theme, new RegExp(`@keyframes ${kf}\\b`), kf);
+  assert.doesNotMatch(theme, /hero-mascot|sheet-back|sheet-title|sf-wave|sf-twinkle/, 'no mascot or kraft-paper styles remain');
+  assert.match(theme, /\.hero-scene:hover\s+\.hd-practice/, 'the dashboard reacts on hover');
   assert.match(theme, /prefers-reduced-motion:reduce\)\{\s*\.hero-scene/);
   assert.doesNotMatch(hero, /class="hero-words"/, 'the hero keeps a flat background');
   assert.doesNotMatch(html, /class="page-words"/, 'no drifting word layer over the page');
