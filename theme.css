@@ -1317,7 +1317,7 @@ body:not(.in-app) .hero-stage{zoom:.93}
 }
 body:not(.in-app) .hero h1{line-height:1.35;margin-bottom:5px}
 body:not(.in-app) .hero-copy>p{line-height:1.6}
-body:not(.in-app) .hero-actions{margin-top:17px}
+body:not(.in-app) .hero-actions{margin-top:26px}
 
 /* همهٔ دکمه‌های «شروع رایگان» مثل دکمهٔ هدر */
 body:not(.in-app) .button[data-start]:not(.header-action){
