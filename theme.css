@@ -1377,7 +1377,7 @@ body:not(.in-app) .hero-copy>p{text-align:center}
 body:not(.in-app) .hero-actions .button{text-align:center}
 
 /* هیرو: داشبورد زنده — کارت تمرین امروز، پنل پلنر یادگیری و پنل مرور هوشمند */
-.hero-scene{position:relative;width:100%;max-width:720px;min-height:628px;margin:0;display:flex;align-items:center;justify-content:center;transform:translateX(-64px)}
+.hero-scene{position:relative;width:100%;max-width:720px;min-height:628px;margin:0;display:flex;align-items:center;justify-content:center;transform:translateX(-112px)}
 .hero-dash{position:relative;width:640px;height:520px;animation:sf-enter .9s cubic-bezier(.2,.8,.2,1) both}
 .hd-ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
 .hd-panel{position:absolute;border-radius:22px;border:1px solid rgba(255,255,255,.13);box-shadow:0 22px 40px -20px rgba(0,0,0,.75);overflow:hidden;transition:transform .5s cubic-bezier(.22,.9,.28,1)}
@@ -1462,11 +1462,11 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 @keyframes sf-vrAlert{0%,42%{border-color:rgba(255,255,255,.13)}46%,50%{border-color:rgba(244,197,66,.8)}54%,84%{border-color:rgba(255,255,255,.13)}88%,93%{border-color:rgba(244,197,66,.8)}97%,100%{border-color:rgba(255,255,255,.13)}}
 
 @media(max-width:1199px){
-  .hero-scene{transform:translateX(-40px)}
+  .hero-scene{transform:translateX(-76px)}
   .hero-dash{zoom:.88}
 }
 @media(max-width:929px){
-  .hero-scene{transform:translateX(-18px)}
+  .hero-scene{transform:translateX(-44px)}
   .hero-dash{zoom:.76}
 }
 @media(min-width:761px) and (max-width:859px){
