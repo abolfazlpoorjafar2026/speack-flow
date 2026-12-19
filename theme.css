@@ -16,7 +16,7 @@
   --sf-text-3:#a9c3dd;
   --sf-accent:#f4c542;
   --sf-on-accent:#0f3666;
-  --sf-accent-dp:#d9a81f;
+  --sf-accent-dp:#f4c542;
   --sf-shadow:#04101f;
 
   /* override متغیرهای قدیمی */
@@ -232,7 +232,7 @@ body:not(.in-app) .header-action:hover{background:#f4c542;color:#0f3666;transfor
   color:var(--sf-text-2)
 }
 .app-note{background:rgba(255,255,255,.06);border-color:var(--sf-line-2);color:var(--sf-text-2)}
-.app-note.warning{background:rgba(244,197,66,.12);border-color:var(--sf-accent);color:#ffe9ab}
+.app-note.warning{background:rgba(244,197,66,.12);border-color:var(--sf-accent);color:#f4c542}
 .app-note.success{background:rgba(77,156,120,.14);border-color:#4d9c78;color:#bfe6d2}
 .app-note.error{background:rgba(200,90,60,.14);border-color:#c85a3c;color:#ffc7b4}
 .app-summary div{background:rgba(255,255,255,.05);border-color:var(--sf-line)}
@@ -252,7 +252,7 @@ body:not(.in-app) .header-action:hover{background:#f4c542;color:#0f3666;transfor
 
 /* دکمه‌ها روی تم تیره */
 .button{background:var(--sf-accent);color:#0f3666;border:0}
-.button:hover{background:#ffd35c}
+.button:hover{background:#f4c542}
 .button.navy{background:rgba(255,255,255,.10);color:var(--sf-text);box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .button.navy:hover{background:rgba(255,255,255,.16)}
 .button.outline{
@@ -449,7 +449,7 @@ body:not(.in-app) .level-top>span{background:rgba(255,255,255,.07);border-color:
 body:not(.in-app) .level:after{color:rgba(255,255,255,.04)}
 body:not(.in-app) .level-nodes{border-top-color:var(--sf-line-2)}
 body:not(.in-app) .level-node{background:rgba(255,255,255,.05);border-color:var(--sf-line-2);color:var(--sf-text-2);box-shadow:none}
-body:not(.in-app) .level-node.is-now{background:var(--sf-accent);color:#0f3666;border-color:var(--sf-accent);box-shadow:0 3px 0 #c9a132}
+body:not(.in-app) .level-node.is-now{background:var(--sf-accent);color:#0f3666;border-color:var(--sf-accent);box-shadow:0 3px 0 var(--sf-shadow)}
 body:not(.in-app) .level-node.is-locked{border-color:rgba(255,255,255,.16);color:#7f9cbd;background:transparent;box-shadow:none}
 body:not(.in-app) .level-node-caption{color:var(--sf-text-3)}
 
@@ -487,7 +487,7 @@ body:not(.in-app) .plans .plan .button.outline:hover{
   background:rgba(255,255,255,.09);color:var(--sf-text);border-color:rgba(255,255,255,.4)
 }
 body:not(.in-app) .plans .plan:nth-child(2) .button{
-  background:var(--sf-accent);color:#0f3666;box-shadow:0 3px 0 #c9a132
+  background:var(--sf-accent);color:#0f3666;box-shadow:0 3px 0 var(--sf-shadow)
 }
 body:not(.in-app) .plans .plan:nth-child(2) .button:hover{background:#f4c542;color:#0f3666}
 
@@ -552,9 +552,9 @@ body.in-app .app-footer-nav a[aria-current=page]{background:var(--sf-accent);col
 .auth-legal{border-top-color:var(--sf-line-2)}
 .auth-legal .app-check{background:rgba(255,255,255,.05)!important;border-color:var(--sf-line-2)!important;color:var(--sf-text-2)}
 .auth-error{background:rgba(200,90,60,.16);border-right-color:#e0764f;color:#ffc7b4}
-.auth-submit{background:var(--sf-accent);color:#081d38;box-shadow:0 4px 0 #c9a132}
-.auth-submit:hover{background:#ffd35c;box-shadow:0 7px 0 #c9a132}
-.button.auth-submit,.auth-submit.button{background:var(--sf-accent)!important;color:#081d38!important;box-shadow:0 4px 0 #c9a132!important}
+.auth-submit{background:var(--sf-accent);color:#081d38;box-shadow:0 4px 0 var(--sf-shadow)}
+.auth-submit:hover{background:#f4c542;box-shadow:0 7px 0 var(--sf-shadow)}
+.button.auth-submit,.auth-submit.button{background:var(--sf-accent)!important;color:#081d38!important;box-shadow:0 4px 0 var(--sf-shadow)!important}
 .button.auth-submit:hover,.auth-submit.button:hover{background:#f4c542!important;color:#081d38!important}
 
 /* دکمهٔ هدر داخل اپ */
@@ -658,7 +658,7 @@ body.in-app .header-action{
 .plan-card .plan-price small,.plan-line,.sub-note,.checkout-fine,.gateway-line{color:var(--sf-text-2)!important}
 .plan-card.is-on{border-color:var(--sf-accent)!important;box-shadow:inset 0 3px 0 var(--sf-accent)!important}
 .mini-steps li{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important;color:var(--sf-text-2)!important}
-.mini-steps li.is-done{background:rgba(244,197,66,.2)!important;border-color:rgba(244,197,66,.5)!important;color:#ffe6a8!important}
+.mini-steps li.is-done{background:rgba(244,197,66,.2)!important;border-color:rgba(244,197,66,.5)!important;color:#f4c542!important}
 .mini-steps li.is-current{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#0f3666!important}
 .mini-steps.is-flow li{background:rgba(255,255,255,.07)!important;border-color:var(--sf-line-2)!important;color:var(--sf-text-2)!important}
 .mini-steps.is-flow li.is-done{background:var(--sf-accent)!important;border-color:var(--sf-accent)!important;color:#0f3666!important}
