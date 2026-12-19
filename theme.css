@@ -1365,6 +1365,9 @@ body.in-app .hub-chip,body.in-app .hub-topic-start{color:#0E3259!important}
 
 /* هیرو: دکمه هم‌عرض متن‌ها، بدون سایه/حاشیهٔ تیره دور آن */
 body:not(.in-app) .hero-actions{width:100%}
-body:not(.in-app) .hero-actions .button{width:100%;box-shadow:none!important;border:0!important}
+body:not(.in-app) .hero-actions .button,
+body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){width:100%;box-shadow:none!important;border:0!important}
 body:not(.in-app) .hero-actions .button:hover,
-body:not(.in-app) .hero-actions .button:focus-visible{box-shadow:none!important}
+body:not(.in-app) .hero-actions .button:focus-visible,
+body:not(.in-app) .hero-actions .button[data-start]:not(.header-action):hover,
+body:not(.in-app) .hero-actions .button[data-start]:not(.header-action):focus-visible{box-shadow:none!important;border:0!important}
