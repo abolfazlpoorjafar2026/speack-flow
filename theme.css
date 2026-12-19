@@ -1377,3 +1377,6 @@ body:not(.in-app) .hero-actions .button[data-start]:not(.header-action):focus-vi
 /* هیرو: سابتایتل دوخطی و وسط‌چین هم‌راستا با دکمه */
 body:not(.in-app) .hero-copy>p{text-align:center}
 body:not(.in-app) .hero-actions .button{text-align:center}
+
+/* هیرو: تیتر پله‌ای؛ «همراه تو در» بالا و راست، «مسیر مکالمه» پلهٔ پایین‌تر و متمایل به چپ */
+body:not(.in-app) .hero h1 span{display:block;margin-inline-start:4.6em}
