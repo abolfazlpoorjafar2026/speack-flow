@@ -1106,11 +1106,11 @@ body{word-spacing:.06em}
 .button{word-spacing:.1em}
 
 /* ============================================================
-   دکمه‌های اقدام لندینگ: زرد یک پله تیره‌تر، متن سرمه‌ای.
+   دکمه‌های اقدام لندینگ: زرد برند #F4C542 با متن سرمه‌ای.
    زرد هرگز با سفید جفت نمی‌شود؛ هر پرکننده رنگ نوشتهٔ خودش را دارد.
    فقط لندینگ؛ دکمه‌های داخل اپ دست‌نخورده می‌مانند.
    ============================================================ */
-body:not(.in-app){--sf-cta:#e8b530;--sf-on-cta:#fff}
+body:not(.in-app){--sf-cta:#f4c542;--sf-on-cta:#0f3666}
 body:not(.in-app) .button:not(.outline),
 body:not(.in-app) .header-action{
   background:var(--sf-cta)!important;
@@ -1119,7 +1119,7 @@ body:not(.in-app) .header-action{
 }
 body:not(.in-app) .button:not(.outline):hover,
 body:not(.in-app) .header-action:hover{
-  background:var(--sf-accent)!important;
+  background:#ffd35c!important;
   color:var(--sf-on-cta)!important
 }
 body:not(.in-app) .button:not(.outline):focus-visible,
@@ -1332,7 +1332,7 @@ body:not(.in-app) .button[data-start]:not(.header-action){
   transition:background .18s,transform .18s
 }
 body:not(.in-app) .button[data-start]:not(.header-action):hover{
-  background:var(--sf-accent)!important;
+  background:#ffd35c!important;
   color:var(--sf-on-cta)!important;
   box-shadow:0 5px 0 var(--sf-shadow)!important
 }
