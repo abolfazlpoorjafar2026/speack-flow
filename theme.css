@@ -1313,7 +1313,7 @@ body:not(.in-app) .hero-stage{zoom:.93}
 
 /* هیرو: بلوک متن کمی پایین‌تر و فاصلهٔ سطرها کمتر */
 @media(min-width:761px){
-  body:not(.in-app) .hero-copy{transform:translateY(-40px)}
+  body:not(.in-app) .hero-copy{transform:translateY(-40px) scaleX(.94);transform-origin:right center}
 }
 body:not(.in-app) .hero h1{line-height:1.35;margin-bottom:10px}
 body:not(.in-app) .hero-copy>p{line-height:1.7}
