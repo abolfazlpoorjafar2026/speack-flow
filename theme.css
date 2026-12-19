@@ -4,8 +4,8 @@
    ============================================================ */
 
 :root{
-  --sf-bg:#061830;
-  --sf-bg-deep:#041020;
+  --sf-bg:#05142A;
+  --sf-bg-deep:#030D1B;
   --sf-surface:#0e3259;
   --sf-surface-2:#123a66;
   --sf-surface-3:#164374;
@@ -1134,7 +1134,7 @@ body:not(.in-app) .plans .plan:nth-child(2) .en{color:var(--sf-accent)!important
    یک تیرگی ثابت و بی‌حرکت پشت صفحه می‌نشیند تا بلور دیده شود.
    ============================================================ */
 body{
-  background:linear-gradient(180deg,#071A32 0%,#0A1D37 100%)!important;
+  background:linear-gradient(180deg,#05142A 0%,#07182F 100%)!important;
   background-attachment:fixed
 }
 
