@@ -1371,3 +1371,7 @@ body:not(.in-app) .hero-actions .button:hover,
 body:not(.in-app) .hero-actions .button:focus-visible,
 body:not(.in-app) .hero-actions .button[data-start]:not(.header-action):hover,
 body:not(.in-app) .hero-actions .button[data-start]:not(.header-action):focus-visible{box-shadow:none!important;border:0!important}
+
+/* هیرو: سابتایتل دوخطی و وسط‌چین هم‌راستا با دکمه */
+body:not(.in-app) .hero-copy>p{text-align:center}
+body:not(.in-app) .hero-actions .button{text-align:center}
