@@ -1473,3 +1473,6 @@ body:not(.in-app) .hero-actions .button{text-align:center}
   .sheet-step .tick svg{width:17px;height:17px}
   .hero-mascot{width:164px;bottom:96px;left:-2px}
 }
+@media(max-width:760px){
+  body:not(.in-app) .hero h1 br{display:inline}
+}
