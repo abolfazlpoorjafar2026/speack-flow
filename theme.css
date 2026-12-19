@@ -1315,9 +1315,9 @@ body:not(.in-app) .hero-stage{zoom:.93}
 @media(min-width:761px){
   body:not(.in-app) .hero-copy{transform:translateY(-40px)}
 }
-body:not(.in-app) .hero h1{line-height:1.35;margin-bottom:2px}
-body:not(.in-app) .hero-copy>p{line-height:1.5}
-body:not(.in-app) .hero-actions{margin-top:14px}
+body:not(.in-app) .hero h1{line-height:1.35;margin-bottom:5px}
+body:not(.in-app) .hero-copy>p{line-height:1.6}
+body:not(.in-app) .hero-actions{margin-top:17px}
 
 /* همهٔ دکمه‌های «شروع رایگان» مثل دکمهٔ هدر */
 body:not(.in-app) .button[data-start]:not(.header-action){
@@ -1350,7 +1350,7 @@ body.in-app .app-field{color:var(--sf-text-2)}
 /* هیرو: کل گروه متن (تیتر، سابتایتل، دکمه) بزرگ‌تر و هم‌نسبت؛ تیتر بزرگ‌ترین و لنگر راست */
 @media(min-width:761px){
   body:not(.in-app) .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:0}
-  body:not(.in-app) .hero-copy{justify-self:start;width:max-content;max-width:none;--hero-title:clamp(36px,3.75vw,54px)}
+  body:not(.in-app) .hero-copy{justify-self:start;width:max-content;max-width:none;--hero-title:clamp(34px,3.5vw,50px)}
   body:not(.in-app) .hero h1{font-size:var(--hero-title)}
   body:not(.in-app) .hero-copy>p{font-size:calc(var(--hero-title)*.42);max-width:none;margin-inline:auto}
   body:not(.in-app) .hero-actions .button,
