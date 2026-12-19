@@ -495,10 +495,9 @@ test('hero keeps one message, one CTA and an animated sample sheet', () => {
   assert.ok(heroStart > -1 && heroEnd > heroStart);
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
-  assert.match(hero, /id="hero-title">همراه تو در <span>مسیر مکالمه<\/span><\/h1>/);
+  assert.match(hero, /id="hero-title">زبان رو جوری که<br> <span>واقعا هست<\/span> یادبگیر\.<\/h1>/);
   assert.match(hero, /<p>با SpeakFlow آموزش ببین، تمرین کن و انگلیسی رو<br>برای استفاده تو دنیای واقعی یاد بگیر\.<\/p>/);
-  assert.match(hero, /<button class="button" data-start>شروع رایگان<\/button>/);
-  assert.doesNotMatch(hero, /class="arrow"/);
+  assert.match(hero, /<button class="button" data-start>شروع رایگان<span class="arrow" aria-hidden="true">←<\/span><\/button>/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان/);
   assert.match(hero, /class="hero-scene"/);
