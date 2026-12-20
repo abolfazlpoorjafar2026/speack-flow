@@ -1509,20 +1509,3 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 }
 
 body:not(.in-app) .hero-stage{max-width:720px}
-
-/* ============================================================
-   لندینگ: کارت‌ها با همان ظاهر نوار «امکانات ما» (سفید نیمه‌شفاف روی زمینهٔ تیره)،
-   فقط یه ذره روشن‌تر؛ خود نوار «امکانات ما» دست‌نخورده است
-   ============================================================ */
-body:not(.in-app) .problem,
-body:not(.in-app) .level,
-body:not(.in-app) .level.active,
-body:not(.in-app) .daily-box,
-body:not(.in-app) #plans.plans.section,
-body:not(.in-app) .story blockquote,
-body:not(.in-app) .founder,
-body:not(.in-app) .faq-list details,
-body:not(.in-app) .last-cta{background:rgba(255,255,255,.072)!important}
-body:not(.in-app) .task,
-body:not(.in-app) .plan,
-body:not(.in-app) .plan:nth-child(2){background:rgba(255,255,255,.022)!important}
