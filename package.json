@@ -5,7 +5,8 @@
   "description": "SpeakFlow static SaaS prototype",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test landing.test.cjs"
+    "test": "node --test landing.test.cjs",
+    "deploy": "node deploy-liara.cjs"
   },
   "engines": {
     "node": ">=18"
