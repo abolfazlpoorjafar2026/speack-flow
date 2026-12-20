@@ -1509,3 +1509,58 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 }
 
 body:not(.in-app) .hero-stage{max-width:720px}
+
+/* ============================================================
+   لندینگ: باکس‌های محتوا به حالت شیشهٔ بلور کدر
+   (نوار امکانات، کارت‌های مسئله، سطح‌های مسیر، باکس پلنر و تسک‌ها،
+   کارت‌های اشتراک، سؤال‌های متداول و CTA پایانی)
+   ============================================================ */
+body:not(.in-app) .strip-panel,
+body:not(.in-app) .problem,
+body:not(.in-app) .level,
+body:not(.in-app) .daily-box,
+body:not(.in-app) .task,
+body:not(.in-app) .plan,
+body:not(.in-app) .faq-list details,
+body:not(.in-app) .last-cta{
+  background:linear-gradient(150deg,rgba(255,255,255,.135) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,.095) 100%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-color:rgba(255,255,255,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.04),0 24px 48px -28px rgba(0,0,0,.75)!important;
+}
+/* کارت‌های فعال/ویژه: همان شیشه با ته‌رنگ زرد برند */
+body:not(.in-app) .level.active,
+body:not(.in-app) .plan:nth-child(2){
+  background:linear-gradient(150deg,rgba(244,197,66,.20) 0%,rgba(255,255,255,.06) 52%,rgba(244,197,66,.10) 100%)!important;
+  border-color:rgba(244,197,66,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 0 0 1px rgba(244,197,66,.08),0 24px 48px -28px rgba(0,0,0,.75)!important;
+}
+body:not(.in-app) .task:nth-child(2){
+  background:linear-gradient(150deg,rgba(244,197,66,.16) 0%,rgba(255,255,255,.07) 60%,rgba(244,197,66,.08) 100%)!important;
+  border-color:rgba(244,197,66,.42)!important;
+}
+body:not(.in-app) .faq-list details[open]{
+  background:linear-gradient(150deg,rgba(244,197,66,.13) 0%,rgba(255,255,255,.07) 55%,rgba(255,255,255,.09) 100%)!important;
+  border-color:rgba(244,197,66,.42)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.04),0 5px 0 rgba(244,197,66,.25),0 24px 48px -28px rgba(0,0,0,.75)!important;
+}
+body:not(.in-app) .last-cta{
+  background:linear-gradient(150deg,rgba(255,255,255,.14) 0%,rgba(18,58,102,.55) 52%,rgba(255,255,255,.08) 100%)!important;
+  border-color:rgba(255,255,255,.24)!important;
+}
+body:not(.in-app) #plans.plans.section,
+body:not(.in-app) .story blockquote{
+  background:linear-gradient(150deg,rgba(255,255,255,.135) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,.095) 100%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-color:rgba(255,255,255,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.04),0 24px 48px -28px rgba(0,0,0,.75)!important;
+}
+body:not(.in-app) .founder{
+  background:linear-gradient(150deg,rgba(255,255,255,.135) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,.095) 100%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-color:rgba(255,255,255,.22)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.04),0 24px 48px -28px rgba(0,0,0,.75)!important;
+}
