@@ -491,7 +491,7 @@ test('next-level assessment requires a fresh answer after advancing', () => {
 
 test('hero keeps one message, one CTA and a live practice dashboard', () => {
   const heroStart = html.indexOf('<section class="hero"');
-  const heroEnd = html.indexOf('<div class="rule"');
+  const heroEnd = html.indexOf('id="problem"');
   assert.ok(heroStart > -1 && heroEnd > heroStart);
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
@@ -500,20 +500,20 @@ test('hero keeps one message, one CTA and a live practice dashboard', () => {
   assert.match(hero, /<button class="button" data-start>شروع رایگان<span class="arrow" aria-hidden="true">←<\/span><\/button>/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان/);
-  assert.match(hero, /class="hero-scene"/);
+  assert.match(hero, /class="hero-scene" data-ui role="img"/, 'the dashboard is marked as a real interface fragment');
   assert.match(hero, /class="hero-dash"/);
   assert.doesNotMatch(hero, /hero-mock|mock-app/);
   assert.doesNotMatch(hero, /پارتنر مکالمه/, 'the hero no longer shows an AI partner');
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
 });
 
-test('landing keeps its sections between the header and the footer, split by thin rules', () => {
+test('landing keeps its sections between the header and the footer, separated by space and tone', () => {
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   const sections = [...main.matchAll(/<section /g)].length;
   assert.equal(sections, 8, 'hero, problem, features strip, path, planner, plans, story, faq');
-  assert.equal((main.match(/class="rule"/g) || []).length, sections - 1);
+  assert.equal((main.match(/class="rule"/g) || []).length, 0, 'no decorative divider lines between sections');
   assert.doesNotMatch(main, /id="method"|class="section method"/, 'the method section is removed');
-  assert.match(main, /class="strip-panel"/, 'the features strip sits in a glass panel');
+  assert.match(main, /class="strip-panel"/, 'the features strip sits in a tonal panel');
   const strip = main.slice(main.indexOf('class="strip"'), main.indexOf('id="path"'));
   for (const item of ['پلنر زبان', 'تمرین نوشتاری', 'مرور VR', 'مسیر یادگیری']) assert.ok(strip.includes(item), item);
   assert.doesNotMatch(strip, /پارتنر هوش مصنوعی|۹ ?ماه/, 'the strip no longer advertises the old product');

@@ -1399,7 +1399,7 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 .hd-title{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:800;line-height:1.4;white-space:nowrap}
 .hd-ic{width:26px;height:26px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hd-practice .hd-ic{color:#F4C542}
-.hd-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:600;line-height:1.6;color:#E6F0FB;white-space:nowrap}
+.hd-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:600;line-height:1.6;color:#E6F0FB;white-space:nowrap}
 .hd-chip i{display:block;width:7px;height:7px;border-radius:50%;background:#F4C542}
 .hd-body{padding:20px 22px 22px}
 
@@ -1416,7 +1416,7 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 .ph-row{display:flex;align-items:center;gap:14px}
 .ph-main{flex:1;min-width:0;display:grid}
 .ph-a,.ph-b{grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center}
-.ph-b{opacity:0}
+.ph-b{opacity:0;visibility:hidden}
 .ph-a{animation:sf-phA 12s linear infinite}
 .ph-b{animation:sf-phB 12s linear infinite}
 .ph-word{display:block;font-family:'DM Sans',sans-serif;direction:ltr;unicode-bidi:isolate;font-size:38px;font-weight:800;line-height:1.15;letter-spacing:-.4px;color:#0F3666;white-space:nowrap}
@@ -1455,8 +1455,8 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 @keyframes sf-floatA{0%,100%{translate:0 0}50%{translate:0 -5px}}
 @keyframes sf-floatB{0%,100%{translate:0 -2px}50%{translate:0 -6px}}
 @keyframes sf-floatC{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@keyframes sf-phA{0%{opacity:0;transform:translateY(10px)}4%,48%{opacity:1;transform:none}52%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes sf-phB{0%,52%{opacity:0;transform:translateY(10px)}56%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes sf-phA{0%{opacity:0;visibility:hidden;transform:translateY(10px)}4%,48%{opacity:1;visibility:visible;transform:none}52%,100%{opacity:0;visibility:hidden;transform:translateY(-8px)}}
+@keyframes sf-phB{0%,52%{opacity:0;visibility:hidden;transform:translateY(10px)}56%,94%{opacity:1;visibility:visible;transform:none}98%,100%{opacity:0;visibility:hidden;transform:translateY(-8px)}}
 @keyframes sf-ulineA{0%,6%{transform:scaleX(0)}12%,100%{transform:scaleX(1)}}
 @keyframes sf-ulineB{0%,58%{transform:scaleX(0)}64%,100%{transform:scaleX(1)}}
 @keyframes sf-n1{0%,8%{background:#fff;border-color:#C9D6E5}10%,50%{background:#F4C542;border-color:#F4C542}54%,57%{background:#fff;border-color:#C9D6E5}60%,94%{background:#F4C542;border-color:#F4C542}97%,100%{background:#fff;border-color:#C9D6E5}}
@@ -1475,10 +1475,6 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 @media(max-width:929px){
   .hero-scene{transform:translateX(-47px)}
   .hero-dash{zoom:.76}
-}
-@media(min-width:761px) and (max-width:859px){
-  .hero-scene{max-width:440px;margin-inline-start:auto;margin-inline-end:0;transform:none}
-  .hero-dash{zoom:.68}
 }
 @media(max-width:760px){
   .hero-scene{min-height:0;max-width:400px;margin-top:14px;transform:none}
@@ -1546,4 +1542,121 @@ body:not(.in-app) .plan:nth-child(2):hover{
     max-width:780px;
     margin-inline:auto
   }
+}
+
+
+/* ============================================================
+   اصلاحات اسکیل design-taste (دسامبر ۲۰۲۶)
+   سطح‌ها با پلهٔ رنگ از زمینه جدا می‌شوند: بی‌کادر ۱px، بی‌سایهٔ ساکن،
+   بی‌شیشه؛ خط‌های نازک تزئینی حذف؛ متن‌ها خوانا و تیترها در دو خط
+   ============================================================ */
+
+/* هدر چسبان: تنها سطحی که بلور و سایه دارد؛ بدون خط جداکننده */
+body:not(.in-app) .header{border-bottom:0!important}
+body:not(.in-app) .brand-mark{background:#0F3666!important;border:0!important;box-shadow:none!important}
+
+/* کارت‌ها: یک پلهٔ رنگ روشن‌تر از صفحه، بدون کادر/سایه/بلور */
+body:not(.in-app) .problem,
+body:not(.in-app) .level,
+body:not(.in-app) .plan,
+body:not(.in-app) .plan:nth-child(2),
+body:not(.in-app) .daily-box,
+body:not(.in-app) .story blockquote,
+body:not(.in-app) .faq-list details,
+body:not(.in-app) .faq-list details[open],
+body:not(.in-app) .last-cta,
+body:not(.in-app) .founder,
+body:not(.in-app) .strip-panel,
+body:not(.in-app) .strip-marquee,
+body:not(.in-app) .plans{
+  border:0!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important
+}
+body:not(.in-app) .problem,
+body:not(.in-app) .level,
+body:not(.in-app) .plan,
+body:not(.in-app) .daily-box,
+body:not(.in-app) .story blockquote,
+body:not(.in-app) .faq-list details,
+body:not(.in-app) .founder,
+body:not(.in-app) .strip-panel{background:rgba(255,255,255,.055)!important}
+body:not(.in-app) .task{
+  background:rgba(255,255,255,.085)!important;
+  border:0!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important
+}
+body:not(.in-app) .task:nth-child(2){background:rgba(244,197,66,.12)!important}
+body:not(.in-app) .last-cta{background:#0d2a4f!important}
+body:not(.in-app) .level.active{background:rgba(244,197,66,.10)!important}
+body:not(.in-app) .faq-list details[open]{background:rgba(244,197,66,.10)!important}
+
+/* هاور = لایهٔ حالت (پلهٔ روشن‌تر) به‌جای سایه */
+body:not(.in-app) .problem:hover,
+body:not(.in-app) .level:hover,
+body:not(.in-app) .plan:hover{
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.085)!important;
+  box-shadow:none!important
+}
+body:not(.in-app) .level.active:hover{background:rgba(244,197,66,.14)!important}
+body:not(.in-app) .faq-list details[open]:hover{background:rgba(244,197,66,.12)!important}
+
+/* دکمه‌ها: پرکنندهٔ تخت، بدون سایه */
+body:not(.in-app) .button,
+body:not(.in-app) .button:hover,
+body:not(.in-app) .button:focus-visible,
+body:not(.in-app) .button:active,
+body:not(.in-app) .header-action,
+body:not(.in-app) .header-action:hover,
+body:not(.in-app) .button[data-start]:not(.header-action),
+body:not(.in-app) .button[data-start]:not(.header-action):hover,
+body:not(.in-app) .button[data-start]:not(.header-action):active,
+body:not(.in-app) .last-cta .button,
+body:not(.in-app) .last-cta .button:hover,
+body:not(.in-app) .plan .button.outline,
+body:not(.in-app) .plan .button.outline:hover,
+body:not(.in-app) .plans .plan:nth-child(2) .button,
+body:not(.in-app) .plans .plan:nth-child(2) .button:hover{box-shadow:none!important}
+body:not(.in-app) .button:active{transform:translateY(1px)}
+
+/* خط‌های نازک تزئینی: جداکننده فقط فاصله و تغییر تن است */
+body:not(.in-app) .hero{border-bottom:0!important}
+body:not(.in-app) .story{border-top:0!important}
+body:not(.in-app) .plan ul{border-top:0!important;padding-top:0!important}
+body:not(.in-app) .level-nodes{border-top:0!important;padding-top:0!important;margin-top:16px!important}
+body:not(.in-app) .level-bottom{border-top:0!important;margin-top:18px!important;padding-top:0!important}
+body:not(.in-app) .strip-marquee{border-block:0!important}
+body:not(.in-app) .footer{border-top:0!important}
+body:not(.in-app) .footer-legal{border-top:0!important;margin-top:26px!important;padding-top:0!important}
+body:not(.in-app) .footer-bottom{border-top:0!important;margin-top:16px!important;padding-top:0!important}
+
+/* گره‌های مرحله: بدون سایهٔ ساکن؛ هالهٔ «اینجا هستی» فقط با انیمیشن */
+body:not(.in-app) .level-node,
+body:not(.in-app) .level-node.is-now{box-shadow:none!important}
+body:not(.in-app) .level-node.is-locked{border-style:solid!important;border-color:rgba(255,255,255,.14)!important;background:rgba(255,255,255,.03)!important;color:#8ea9c7!important}
+@keyframes level-node-pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,197,66,.33)}50%{box-shadow:0 0 0 9px rgba(244,197,66,0)}}
+
+/* هیرو در تبلت (۷۶۱ تا ۹۶۰px): تک‌ستونه و وسط‌چین؛ متن هرگز روی داشبورد نمی‌افتد */
+@media(min-width:761px) and (max-width:960px){
+  body:not(.in-app) .hero-grid{grid-template-columns:1fr;row-gap:14px;justify-items:center}
+  body:not(.in-app) .hero-copy{justify-self:center;width:auto;max-width:100%;transform:none;text-align:center}
+  body:not(.in-app) .hero-actions{width:min(100%,314px);margin-inline:auto}
+  body:not(.in-app) .hero-scene{max-width:720px;min-height:0;margin-inline:auto;transform:none}
+  body:not(.in-app) .hero-dash{zoom:.72}
+}
+
+/* نام انگلیسی پلن هم‌لبهٔ راست کارت (جهت لاتین حفظ می‌شود، تراز از کارت می‌آید) */
+body:not(.in-app) .plan .en{text-align:right}
+
+/* فلش دکمهٔ هیرو هم‌قلم با خود دکمه (بدون تعویض قلم وسط متن) */
+body:not(.in-app) .hero-actions .arrow{font-family:inherit;font-weight:inherit;font-size:1em}
+
+/* گوشی: داستان تک‌ستونه (نه دو ستون تنگ) و فاصلهٔ واقعی بین کارت‌های مسیر */
+@media(max-width:760px){
+  body:not(.in-app) .story{grid-template-columns:1fr;gap:25px}
+  body:not(.in-app) .path-grid{gap:32px}
 }
