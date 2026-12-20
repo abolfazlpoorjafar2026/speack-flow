@@ -22,7 +22,7 @@ if (!token) {
 const isWin = process.platform === 'win32';
 const result = spawnSync(
   isWin ? 'npx.cmd' : 'npx',
-  ['-y', '@liara/cli@9.7.0', 'deploy', '--api-token', token, '--path', root, '--no-app-logs', '-m', `Deploy v${version} from local machine`],
+  ['-y', '@liara/cli@9.7.0', 'deploy', '--api-token', token, '--path', root, '--no-app-logs', '-m', `v${version}-local`],
   { stdio: 'inherit', shell: isWin }
 );
 if (result.status !== 0) process.exit(result.status || 1);
