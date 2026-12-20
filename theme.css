@@ -1509,3 +1509,41 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 }
 
 body:not(.in-app) .hero-stage{max-width:720px}
+
+/* ============================================================
+   سکشن اشتراک‌ها: پنل پس‌زمینه حذف؛ کارت‌ها هم‌رنگ بقیهٔ کارت‌های لندینگ؛
+   دو کارت وسط‌چین تا جای خالی پلن سوم دیده نشود
+   ============================================================ */
+body:not(.in-app) .plans{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding-inline:0!important;
+  padding-block:var(--s-9)!important;
+  margin-block:0!important
+}
+body:not(.in-app) .plan,
+body:not(.in-app) .plan:nth-child(2){
+  background:rgba(255,255,255,.055)!important;
+  border-color:rgba(255,255,255,.11)!important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.13),
+    0 2px 0 rgba(255,255,255,.05),
+    0 4px 0 rgba(255,255,255,.034),
+    0 26px 50px -34px rgba(0,0,0,.85)!important
+}
+body:not(.in-app) .plan:nth-child(2):hover{
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.22),
+    0 3px 0 rgba(255,255,255,.06),
+    0 6px 0 rgba(255,255,255,.04),
+    0 36px 60px -34px rgba(0,0,0,.9)!important
+}
+@media(min-width:761px){
+  body:not(.in-app) .plans .plan-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    max-width:780px;
+    margin-inline:auto
+  }
+}
