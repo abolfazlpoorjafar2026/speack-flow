@@ -515,7 +515,7 @@ test('landing keeps its sections between the header and the footer, split by thi
   assert.doesNotMatch(main, /id="method"|class="section method"/, 'the method section is removed');
   assert.match(main, /class="strip-panel"/, 'the features strip sits in a glass panel');
   const strip = main.slice(main.indexOf('class="strip"'), main.indexOf('id="problem"'));
-  for (const item of ['پلنر زبان', 'تمرین نوشتاری', 'مرور ویار', 'مسیر یادگیری']) assert.ok(strip.includes(item), item);
+  for (const item of ['پلنر زبان', 'تمرین نوشتاری', 'مرور VR', 'مسیر یادگیری']) assert.ok(strip.includes(item), item);
   assert.doesNotMatch(strip, /پارتنر هوش مصنوعی|۹ ?ماه/, 'the strip no longer advertises the old product');
   assert.doesNotMatch(main, /value-lab/, 'the extra demo section is gone');
   assert.doesNotMatch(main, /پارتنر هوش مصنوعی|پارتنر مکالمه/, 'no AI partner claim survives');
@@ -594,7 +594,7 @@ test('planner keeps entry, written practice, review, day log and history on one 
   assert.equal(a.state().freeUses, 2);
   a.click('planner-tab', { tab: 'review' }); a.route('planner');
   out = a.output();
-  assert.match(out, /مرور ویار/);
+  assert.match(out, /مرور VR/);
   assert.match(out, /class="review-ladder"/);
   assert.equal([...out.matchAll(/class="ladder-dot"/g)].length, 6);
   a.click('planner-tab', { tab: 'day' }); a.route('planner');

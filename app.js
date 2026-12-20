@@ -160,7 +160,7 @@
         <ul class="auth-points">
           <li>مسیر یادگیری شش‌مرحله‌ای Silver، Gold و Diamond</li>
           <li>پلنر زبان: ثبت آموخته، تمرین نوشتاری و هدف فردا</li>
-          <li>مرور ویار داخل همان پلنر زبان</li>
+          <li>مرور VR داخل همان پلنر زبان</li>
         </ul>
         <p class="auth-aside-foot">SpeakFlow · آموزش کاربردی زبان انگلیسی</p>
       </aside>
@@ -236,7 +236,7 @@
           ${link('رفتن به پلنر', 'planner', 'outline')}
         </div>
         ${reviewLadder(state.entries.length ? C.stepOf(state, state.entries[0].id) : -1)}
-        <p class="dash-review-note">${due.length ? `${faDigits(due.length)} آموخته سررسید شده؛ مرورش رو توی پلنر زبان انجام بده.` : 'هر چیزی که یاد می‌گیری، سر فاصله‌های ویار دوباره مرور می‌شه تا توی ذهن بمونه.'}</p>
+        <p class="dash-review-note">${due.length ? `${faDigits(due.length)} آموخته سررسید شده؛ مرورش رو توی پلنر زبان انجام بده.` : 'هر چیزی که یاد می‌گیری، سر فاصله‌های VR دوباره مرور می‌شه تا توی ذهن بمونه.'}</p>
         <dl class="app-summary">
           <div><dt>امروز ثبت شده</dt><dd>${faDigits(todayEntries)} آموخته</dd></div>
           <div><dt>هدف فردا</dt><dd>${state.goal ? esc(state.goal) : 'هنوز ثبت نشده'}</dd></div>
@@ -318,7 +318,7 @@
 
   /* ---------- planner (پلنر زبان) ---------- */
   function plannerTabs(active) {
-    const tabs = [['entry', 'ثبت آموخته'], ['practice', 'تمرین نوشتاری'], ['review', 'مرور ویار'], ['day', 'زمان و هدف'], ['history', 'سوابق']];
+    const tabs = [['entry', 'ثبت آموخته'], ['practice', 'تمرین نوشتاری'], ['review', 'مرور VR'], ['day', 'زمان و هدف'], ['history', 'سوابق']];
     return `<div class="planner-tabs" role="group" aria-label="بخش‌های پلنر زبان">${tabs.map(([k, label]) => `<button type="button" class="sheet-btn" data-action="planner-tab" data-tab="${k}" aria-pressed="${active === k}">${label}</button>`).join('')}</div>`;
   }
   function plannerEntry(canUse) {
@@ -363,9 +363,9 @@
     const firstStep = active ? active.step : state.entries.length ? state.entries[0].step : -1;
     let card;
     if (!canUse) {
-      card = `<section class="app-card"><h2>مرور ویار</h2><p>مرورهای بعدی با اشتراک Pro ادامه پیدا می‌کنن. سوابق آموخته‌هات دست‌نخورده می‌مونه.</p><div class="app-actions">${link('دیدن اشتراک Pro', 'subscription')}</div></section>`;
+      card = `<section class="app-card"><h2>مرور VR</h2><p>مرورهای بعدی با اشتراک Pro ادامه پیدا می‌کنن. سوابق آموخته‌هات دست‌نخورده می‌مونه.</p><div class="app-actions">${link('دیدن اشتراک Pro', 'subscription')}</div></section>`;
     } else if (!active) {
-      card = `${reviewMessage}<section class="app-card"><h2>مرور ویار</h2>${empty(state.entries.length ? 'فعلاً مرور سررسیدشده نداری.' : 'هنوز آموخته‌ای برای مرور نیست.', state.entries.length ? 'نوبت بعدی مرور سر وقت خودش این‌جا سر می‌رسه. تا اون وقت می‌تونی آموختهٔ تازه ثبت کنی.' : 'بعد از اولین درس، آموخته‌هات این‌جا سر فاصله‌های ویار برمی‌گردن.', state.entries.length ? '' : link('ثبت آموختهٔ تازه', 'planner', 'outline'))}</section>`;
+      card = `${reviewMessage}<section class="app-card"><h2>مرور VR</h2>${empty(state.entries.length ? 'فعلاً مرور سررسیدشده نداری.' : 'هنوز آموخته‌ای برای مرور نیست.', state.entries.length ? 'نوبت بعدی مرور سر وقت خودش این‌جا سر می‌رسه. تا اون وقت می‌تونی آموختهٔ تازه ثبت کنی.' : 'بعد از اولین درس، آموخته‌هات این‌جا سر فاصله‌های VR برمی‌گردن.', state.entries.length ? '' : link('ثبت آموختهٔ تازه', 'planner', 'outline'))}</section>`;
     } else {
       const source = active.lessonId && topicFor(active.lessonId) ? topicFor(active.lessonId).title : 'ثبت دستی';
       const promptText = active.note ? `این رو به انگلیسی بنویس: «${esc(active.note)}»` : 'همون آموخته‌ای که ثبت کردی رو از حافظه به انگلیسی بنویس.';
@@ -378,7 +378,7 @@
       </section>`;
     }
     const schedule = `<section class="app-card review-schedule">
-      <h2>برنامهٔ مرور ویار</h2>
+      <h2>برنامهٔ مرور VR</h2>
       <p class="review-next-note">هر آموخته از فردا شروع می‌شه و سر این فاصله‌ها برمی‌گرده: فردا، ۳ روز بعد، ۱ هفته بعد، ۱ ماه بعد، ۲ ماه بعد.</p>
       ${reviewLadder(firstStep)}
       ${upcoming.length ? `<ul class="app-list">${upcoming.map(e => `<li class="app-row"><div><h3 class="en" lang="en">${esc(e.text)}</h3><p>${e.note ? esc(e.note) + ' · ' : ''}${esc(e.category)}</p></div><span class="app-badge">${C.reviewLabels[e.step]}</span></li>`).join('')}</ul>` : ''}
@@ -485,7 +485,7 @@
           <h2>Free و Pro</h2>
           <ul class="app-list">
             <li><h3>Free · رایگان</h3><p>بخشی از آموزش‌ها، به‌علاوهٔ سه بار استفادهٔ رایگان از پلنر زبان و مرور.</p></li>
-            <li><h3>Pro · ${money(C.prices.Pro)} تومان در ماه</h3><p>همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین نوشتاری و سیستم مرور ویار.</p></li>
+            <li><h3>Pro · ${money(C.prices.Pro)} تومان در ماه</h3><p>همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین نوشتاری و سیستم مرور VR.</p></li>
           </ul>
         </section>
       </div>
@@ -493,7 +493,7 @@
         ${C.planNames.map(name => `<article class="plan-card ${state.selectedPlan === name ? 'is-on' : ''}">
           <span class="en plan-name">${name}</span>
           <div class="plan-price">${name === 'Pro' ? money(C.prices.Pro) : 'رایگان'}<small>${name === 'Pro' ? 'تومان / ماه' : 'بدون پرداخت'}</small></div>
-          <p class="plan-line">${name === 'Pro' ? 'همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین و مرور ویار.' : 'بخشی از آموزش‌ها، به‌همراه سه بار استفادهٔ رایگان از پلنر زبان و مرور.'}</p>
+          <p class="plan-line">${name === 'Pro' ? 'همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین و مرور VR.' : 'بخشی از آموزش‌ها، به‌همراه سه بار استفادهٔ رایگان از پلنر زبان و مرور.'}</p>
           <button type="button" class="button ${state.selectedPlan === name ? '' : 'outline'}" data-action="choose-plan" data-plan="${name}">${state.selectedPlan === name ? (name === 'Pro' ? 'ادامهٔ خرید Pro' : 'ادامه با Free') : (name === 'Pro' ? 'انتخاب Pro' : 'انتخاب Free')}</button>
         </article>`).join('')}
       </div>
