@@ -1,0 +1,10 @@
+# Dev-only files — the site does not need these to run on Liara
+.claude
+.github
+.taste-skill
+outputs
+uploads
+*.md
+landing.css
+landing.test.cjs
+buddy.svg
