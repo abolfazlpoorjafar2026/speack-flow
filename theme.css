@@ -1509,3 +1509,20 @@ body:not(.in-app) .hero-actions .button{text-align:center}
 }
 
 body:not(.in-app) .hero-stage{max-width:720px}
+
+/* ============================================================
+   لندینگ: پس‌زمینهٔ همهٔ کارت‌ها و باکس‌های محتوا با آبی پنل‌های هیرو (#123F74)
+   ============================================================ */
+body:not(.in-app) .strip-panel,
+body:not(.in-app) .problem,
+body:not(.in-app) .level,
+body:not(.in-app) .daily-box,
+body:not(.in-app) .task,
+body:not(.in-app) #plans.plans.section,
+body:not(.in-app) .plan,
+body:not(.in-app) .story blockquote,
+body:not(.in-app) .founder,
+body:not(.in-app) .faq-list details,
+body:not(.in-app) .last-cta{background:#123F74!important}
+body:not(.in-app) .level.active,
+body:not(.in-app) .plan:nth-child(2){background:#123F74!important}
