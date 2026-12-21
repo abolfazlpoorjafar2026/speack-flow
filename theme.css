@@ -1584,11 +1584,10 @@ body:not(.in-app) #problem .problems{margin-top:44px;gap:26px}
 
 /* کارت: گرادیان عمق‌دار، کادر روشن، سایهٔ نرم، هلال زرد گوشه و خط بالای راست */
 body:not(.in-app) #problem .problem{
-  position:relative;display:block;text-align:center;
+  position:relative;display:block;text-align:center;overflow:hidden;
   padding:32px 26px 32px;
   border-radius:26px;
   background:
-    radial-gradient(circle 96px at 0 calc(100% + 6px),var(--sf-accent) 0 44px,rgba(244,197,66,0) 45px),
     radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
     linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
   border:1px solid rgba(255,255,255,.13)!important;
@@ -1613,6 +1612,14 @@ body:not(.in-app) #problem .problem-ico svg{width:40px;height:40px;fill:none;str
 /* سلسله‌مراتب متن داخل کارت */
 body:not(.in-app) #problem .problem h3{margin:0 0 10px;font-size:20px!important;font-weight:800;line-height:1.6;color:#fff}
 body:not(.in-app) #problem .problem p{margin:0 auto;max-width:30ch;font-size:16px!important;line-height:1.9;color:#C6D7EB!important}
+
+/* هلال زرد گوشهٔ پایین-چپ (فقط همین گوشه) */
+body:not(.in-app) #problem .problem:before{
+  content:'';position:absolute;left:-44px;bottom:-50px;width:88px;height:88px;border-radius:50%;
+  background:var(--sf-accent);z-index:0;pointer-events:none
+}
+body:not(.in-app) #problem .problem h3,
+body:not(.in-app) #problem .problem p{position:relative;z-index:1}
 
 /* هاور: کارت کمی بالا می‌آید و لبه گرم می‌شود */
 body:not(.in-app) #problem .problem:hover{
