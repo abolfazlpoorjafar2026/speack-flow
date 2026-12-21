@@ -1553,3 +1553,7 @@ body:not(.in-app) .plan:nth-child(2):hover{
    سکشن مسئله: تیتر «مشکلات زبان آموز ها» وسط‌چین
    ============================================================ */
 body:not(.in-app) .problem-head{justify-content:center;text-align:center}
+
+
+/* تیتر «مشکلات زبان آموز ها»: کمی بزرگ‌تر و بولدتر، مثل یک تیتر شاخص */
+body:not(.in-app) #problem-title{font-size:clamp(30px,3.6vw,48px);font-weight:900;letter-spacing:-.9px}
