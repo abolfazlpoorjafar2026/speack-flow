@@ -1677,12 +1677,6 @@ body:not(.in-app) .strip-title{
   color:var(--sf-text)!important;
   margin:0
 }
-body:not(.in-app) .strip-title:after{
-  content:'';display:block;
-  width:104px;height:7px;border-radius:999px;
-  background:var(--sf-accent);
-  margin:14px auto 0
-}
 body:not(.in-app) .strip-panel{
   padding:24px 0;
   border-radius:999px;
@@ -1746,3 +1740,18 @@ body:not(.in-app) .strip-ico{
 
 /* ترتیب راست‌به‌چپ آیتم‌های نوار امکانات: «مرور VR» اول از سمت راست */
 body:not(.in-app) .strip-set{direction:rtl}
+
+/* نوار امکانات: بدون خط زیر عنوان، کمی کم‌ارتفاع‌تر و دایره‌های ریزتر */
+body:not(.in-app) .strip-head{margin-bottom:20px}
+body:not(.in-app) .strip-panel{padding:20px 0}
+.strip-ico,
+body:not(.in-app) .strip-ico{width:22px;height:22px;flex-basis:22px;padding:13px}
+@media(max-width:760px){
+  body:not(.in-app) .strip-head{margin-bottom:16px}
+  body:not(.in-app) .strip-panel{padding:12px 0}
+  .strip-ico,
+  body:not(.in-app) .strip-ico{width:17px;height:17px;flex-basis:17px;padding:10px}
+}
+
+/* خط زیر تیتر نوار امکانات حذف شد */
+body:not(.in-app) .strip-title:after{display:none!important;content:none!important}
