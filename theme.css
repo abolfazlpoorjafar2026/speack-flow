@@ -1557,3 +1557,14 @@ body:not(.in-app) .problem-head{justify-content:center;text-align:center}
 
 /* تیتر «مشکلات زبان آموز ها»: کمی بزرگ‌تر و بولدتر، مثل یک تیتر شاخص */
 body:not(.in-app) #problem-title{font-size:clamp(28px,3.3vw,44px);font-weight:900;letter-spacing:-.9px;transform:translateY(-6px)}
+
+
+/* کارت‌های «مشکلات زبان آموز ها»: بدون شمارهٔ ریز؛ توضیح کوتاه (حداکثر دو خط) */
+body:not(.in-app) .problem h3{margin-top:0}
+@media(min-width:761px) and (max-width:1000px){
+  body:not(.in-app) .problems{grid-template-columns:1fr;gap:20px}
+}
+@media(max-width:760px){
+  body:not(.in-app) .problem{grid-template-columns:1fr;gap:0}
+  body:not(.in-app) .problem p{grid-column:auto}
+}
