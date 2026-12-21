@@ -1768,3 +1768,16 @@ body:not(.in-app) .strip-item{font-size:19px!important;gap:12px}
   body:not(.in-app) .strip-ico{width:16px;height:16px;flex-basis:16px;padding:9px}
   body:not(.in-app) .strip-item{font-size:15px!important;gap:9px}
 }
+
+/* تیتر «امکانات ما»: همان فونت، اندازه، وزن و فاصلهٔ حروف تیتر «مشکلات زبان آموز ها» */
+body:not(.in-app) .strip-title{
+  font-size:clamp(29px,3.5vw,46px)!important;
+  font-weight:900!important;
+  letter-spacing:-.9px!important;
+  line-height:1.5!important;
+  word-spacing:.1em;
+  color:#fff!important
+}
+@media(max-width:760px){
+  body:not(.in-app) .strip-title{font-size:clamp(29px,3.5vw,46px)!important}
+}
