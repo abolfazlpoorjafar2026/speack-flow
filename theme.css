@@ -1547,3 +1547,9 @@ body:not(.in-app) .plan:nth-child(2):hover{
     margin-inline:auto
   }
 }
+
+
+/* ============================================================
+   سکشن مسئله: تیتر «مشکلات زبان آموز ها» وسط‌چین
+   ============================================================ */
+body:not(.in-app) .problem-head{justify-content:center;text-align:center}
