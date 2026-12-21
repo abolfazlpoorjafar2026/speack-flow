@@ -1768,34 +1768,3 @@ body:not(.in-app) .strip-item{font-size:19px!important;gap:12px}
   body:not(.in-app) .strip-ico{width:16px;height:16px;flex-basis:16px;padding:9px}
   body:not(.in-app) .strip-item{font-size:15px!important;gap:9px}
 }
-
-
-/* پنل «امکانات ما»: همان ظاهر کارت‌های «مشکلات زبان آموز ها» (گردی، گرادیان، هلال زرد، کادر، سایه و هاور) */
-body:not(.in-app) .strip-panel{
-  border-radius:26px!important;
-  border:1px solid rgba(255,255,255,.13)!important;
-  background:
-    radial-gradient(96px at 0 calc(100% + 6px),#F4C542 0,#F4C542 44px,rgba(244,197,66,0) 45px),
-    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
-    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    0 22px 44px -26px rgba(0,0,0,.9),
-    0 3px 0 rgba(0,0,0,.22)!important;
-  transition:transform .35s cubic-bezier(.22,.9,.28,1),box-shadow .35s,border-color .3s
-}
-body:not(.in-app) .strip-panel:hover{
-  transform:translateY(-7px);
-  border-color:rgba(244,197,66,.45)!important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.2),
-    0 30px 54px -26px rgba(0,0,0,.95),
-    0 0 0 1px rgba(244,197,66,.14),
-    0 16px 44px -26px rgba(244,197,66,.4)!important
-}
-@media(max-width:760px){
-  body:not(.in-app) .strip-panel{border-radius:22px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  body:not(.in-app) .strip-panel,body:not(.in-app) .strip-panel:hover{transition:none;transform:none}
-}
