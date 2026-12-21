@@ -1755,3 +1755,16 @@ body:not(.in-app) .strip-ico{width:22px;height:22px;flex-basis:22px;padding:13px
 
 /* خط زیر تیتر نوار امکانات حذف شد */
 body:not(.in-app) .strip-title:after{display:none!important;content:none!important}
+
+
+/* نوار امکانات: یک پلهٔ دیگر کوچک‌تر از ارتفاع (عرض دست‌نخورده) */
+body:not(.in-app) .strip-panel{padding:16px 0}
+.strip-ico,
+body:not(.in-app) .strip-ico{width:20px;height:20px;flex-basis:20px;padding:11px}
+body:not(.in-app) .strip-item{font-size:19px!important;gap:12px}
+@media(max-width:760px){
+  body:not(.in-app) .strip-panel{padding:10px 0}
+  .strip-ico,
+  body:not(.in-app) .strip-ico{width:16px;height:16px;flex-basis:16px;padding:9px}
+  body:not(.in-app) .strip-item{font-size:15px!important;gap:9px}
+}
