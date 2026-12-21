@@ -1553,3 +1553,23 @@ body:not(.in-app) .plan:nth-child(2):hover{
    سکشن مسئله: تیتر «مشکلات زبان آموز ها» وسط‌چین
    ============================================================ */
 body:not(.in-app) .problem-head{justify-content:center;text-align:center}
+
+
+/* ============================================================
+   کارت‌های لندینگ: یک پله روشن‌تر از آبی پنل «امکانات ما» (سفید ۵٫۵٪)
+   ============================================================ */
+body:not(.in-app) .problem,
+body:not(.in-app) .level,
+body:not(.in-app) .level.gold,
+body:not(.in-app) .level.diamond,
+body:not(.in-app) .plan,
+body:not(.in-app) .plan:nth-child(2),
+body:not(.in-app) .daily-box,
+body:not(.in-app) .task,
+body:not(.in-app) .story blockquote,
+body:not(.in-app) .founder,
+body:not(.in-app) .faq-list details:not([open]){background:rgba(255,255,255,.085)!important}
+/* هایلایت‌های زرد هم‌روشنایی با کارت‌ها */
+body:not(.in-app) .level.active{background:rgba(244,197,66,.11)!important}
+body:not(.in-app) .task:nth-child(2){background:rgba(244,197,66,.11)!important}
+body:not(.in-app) .faq-list details[open]{background:rgba(244,197,66,.10)!important}
