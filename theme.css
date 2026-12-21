@@ -1580,12 +1580,12 @@ body:not(.in-app) #problem{position:relative}
 body:not(.in-app) #problem .problem-head{justify-content:center;text-align:center;margin-bottom:0}
 
 /* شبکهٔ کارت‌ها: فاصلهٔ کافی بالای کارت برای نشان شناور */
-body:not(.in-app) #problem .problems{margin-top:66px;gap:26px}
+body:not(.in-app) #problem .problems{margin-top:44px;gap:26px}
 
 /* کارت: گرادیان عمق‌دار، کادر روشن، سایهٔ نرم، هلال زرد گوشه و خط بالای راست */
 body:not(.in-app) #problem .problem{
   position:relative;display:block;text-align:center;
-  padding:52px 26px 34px;
+  padding:32px 26px 32px;
   border-radius:26px;
   background:
     linear-gradient(90deg,rgba(244,197,66,0),var(--sf-accent) 50%,rgba(244,197,66,0)) top 20px right 26px/48px 3px no-repeat,
@@ -1629,8 +1629,8 @@ body:not(.in-app) #problem .problem:hover .problem-ico{transform:translateX(-50%
 
 /* موبایل: کارت‌های تک‌ستونه با فاصلهٔ کافی برای نشان شناور */
 @media(max-width:760px){
-  body:not(.in-app) #problem .problems{margin-top:58px;gap:46px}
-  body:not(.in-app) #problem .problem{padding:44px 20px 28px;border-radius:22px}
+  body:not(.in-app) #problem .problems{margin-top:34px;gap:20px}
+  body:not(.in-app) #problem .problem{padding:26px 20px 26px;border-radius:22px}
   body:not(.in-app) #problem .problem-ico{top:-14px}
   body:not(.in-app) #problem .problem-ico svg{width:34px;height:34px}
   body:not(.in-app) #problem .problem h3{font-size:18px!important}
