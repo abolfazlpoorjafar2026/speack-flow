@@ -1568,3 +1568,93 @@ body:not(.in-app) .problem h3{margin-top:0}
   body:not(.in-app) .problem{grid-template-columns:1fr;gap:0}
   body:not(.in-app) .problem p{grid-column:auto}
 }
+
+
+/* ============================================================
+   سکشن «مشکلات زبان آموز ها» — بازطراحی کارت‌ها (دسامبر ۲۰۲۶)
+   پس‌زمینهٔ صفحه و متن‌ها دست‌نخورده؛ عمق با گرادیان ملایم،
+   کادر روشن، سایهٔ نرم، نشان آیکون شناور، هلال زرد گوشه و
+   خط تزئینی زیر عنوان. همه با CSS ساده و قابل بازسازی در المنتور.
+   ============================================================ */
+body:not(.in-app) #problem{position:relative}
+body:not(.in-app) #problem .problem-head{justify-content:center;text-align:center;margin-bottom:0}
+body:not(.in-app) #problem-title{position:relative;display:inline-block;padding-bottom:16px}
+body:not(.in-app) #problem-title:before{ /* جرقه‌های زرد کنار تیتر */
+  content:'';position:absolute;top:-8px;right:-36px;width:24px;height:5px;border-radius:5px;
+  background:var(--sf-accent);transform:rotate(-34deg);
+  box-shadow:15px 10px 0 -0.5px var(--sf-accent),-4px -16px 0 -1px var(--sf-accent);
+  pointer-events:none
+}
+body:not(.in-app) #problem-title:after{ /* خط تزئینی زیر تیتر */
+  content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%) rotate(-.8deg);
+  width:80%;height:7px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(244,197,66,0),var(--sf-accent) 22%,var(--sf-accent) 78%,rgba(244,197,66,0));
+  opacity:.95;pointer-events:none
+}
+
+/* شبکهٔ کارت‌ها: فاصلهٔ کافی بالای کارت برای نشان شناور */
+body:not(.in-app) #problem .problems{margin-top:66px;gap:26px}
+
+/* کارت: گرادیان عمق‌دار، کادر روشن، سایهٔ نرم، هلال زرد گوشه و خط بالای راست */
+body:not(.in-app) #problem .problem{
+  position:relative;display:block;text-align:center;
+  padding:52px 26px 34px;
+  border-radius:26px;
+  background:
+    linear-gradient(90deg,rgba(244,197,66,0),var(--sf-accent) 50%,rgba(244,197,66,0)) top 20px right 26px/48px 3px no-repeat,
+    radial-gradient(circle 96px at 0 calc(100% + 6px),var(--sf-accent) 0 44px,rgba(244,197,66,0) 45px),
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 22px 44px -26px rgba(0,0,0,.9),
+    0 3px 0 rgba(0,0,0,.22)!important;
+  transition:transform .35s cubic-bezier(.22,.9,.28,1),box-shadow .35s,border-color .3s
+}
+
+/* نشان آیکون شناور روی لبهٔ بالای کارت */
+body:not(.in-app) #problem .problem-ico{
+  position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-4deg);
+  width:68px;height:68px;border-radius:20px;
+  display:grid;place-items:center;
+  background:linear-gradient(160deg,#FFFFFF,#E7F0FA);
+  color:#0F3666;
+  box-shadow:0 14px 26px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.65) inset,0 4px 0 rgba(15,54,102,.16);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1)
+}
+body:not(.in-app) #problem .problem-ico:after{
+  content:'';position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;
+  background:var(--sf-accent)
+}
+body:not(.in-app) #problem .problem-ico svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* سلسله‌مراتب متن داخل کارت */
+body:not(.in-app) #problem .problem h3{margin:0 0 10px;font-size:20px!important;font-weight:800;line-height:1.6;color:#fff}
+body:not(.in-app) #problem .problem p{margin:0 auto;max-width:30ch;font-size:16px!important;line-height:1.9;color:#C6D7EB!important}
+
+/* هاور: کارت کمی بالا می‌آید و لبه گرم می‌شود */
+body:not(.in-app) #problem .problem:hover{
+  transform:translateY(-7px);
+  border-color:rgba(244,197,66,.45)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 30px 54px -26px rgba(0,0,0,.95),
+    0 0 0 1px rgba(244,197,66,.14),
+    0 16px 44px -26px rgba(244,197,66,.4)!important
+}
+body:not(.in-app) #problem .problem:hover .problem-ico{transform:translateX(-50%) rotate(0deg) scale(1.06)}
+
+/* موبایل: کارت‌های تک‌ستونه با فاصلهٔ کافی برای نشان شناور */
+@media(max-width:760px){
+  body:not(.in-app) #problem .problems{margin-top:58px;gap:46px}
+  body:not(.in-app) #problem .problem{padding:44px 20px 28px;border-radius:22px}
+  body:not(.in-app) #problem .problem-ico{width:58px;height:58px;border-radius:17px;top:-26px}
+  body:not(.in-app) #problem .problem-ico svg{width:28px;height:28px}
+  body:not(.in-app) #problem .problem h3{font-size:18px!important}
+  body:not(.in-app) #problem-title:before{right:-24px;width:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) #problem .problem,body:not(.in-app) #problem .problem-ico{transition:none}
+  body:not(.in-app) #problem .problem:hover{transform:none}
+}
