@@ -1611,8 +1611,8 @@ body:not(.in-app) #problem .problem-ico{
 body:not(.in-app) #problem .problem-ico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 /* سلسله‌مراتب متن داخل کارت */
-body:not(.in-app) #problem .problem h3{margin:0 0 10px;font-size:20px!important;font-weight:800;line-height:1.6;color:#fff}
-body:not(.in-app) #problem .problem p{margin:0 auto;max-width:30ch;font-size:16px!important;line-height:1.9;color:#C6D7EB!important}
+body:not(.in-app) #problem .problem h3{margin:0 0 12px;font-size:22px!important;font-weight:800;line-height:1.6;color:#fff}
+body:not(.in-app) #problem .problem p{margin:0 auto;max-width:32ch;font-size:18px!important;line-height:1.9;color:#C6D7EB!important}
 
 /* هاور: کارت کمی بالا می‌آید و لبه گرم می‌شود */
 body:not(.in-app) #problem .problem:hover{
@@ -1632,7 +1632,8 @@ body:not(.in-app) #problem .problem:hover .problem-ico{transform:translateX(-50%
   body:not(.in-app) #problem .problem{padding:26px 20px 26px;border-radius:22px}
   body:not(.in-app) #problem .problem-ico{top:-14px}
   body:not(.in-app) #problem .problem-ico svg{width:34px;height:34px}
-  body:not(.in-app) #problem .problem h3{font-size:18px!important}
+  body:not(.in-app) #problem .problem h3{font-size:20px!important}
+  body:not(.in-app) #problem .problem p{font-size:16px!important}
 }
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) #problem .problem,body:not(.in-app) #problem .problem-ico{transition:none}
