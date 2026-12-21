@@ -1781,3 +1781,6 @@ body:not(.in-app) .strip-title{
 @media(max-width:760px){
   body:not(.in-app) .strip-title{font-size:clamp(29px,3.5vw,46px)!important}
 }
+
+/* تیتر «امکانات ما»: چند پیکسل بالاتر */
+body:not(.in-app) .strip-title{transform:translateY(-6px)}
