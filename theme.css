@@ -1651,3 +1651,11 @@ body:not(.in-app) #problem .problem:hover .problem-ico{transform:translateX(-50%
   body:not(.in-app) .hero-copy>p{line-height:2}
   body:not(.in-app) .hero-actions{margin-top:48px}
 }
+
+
+/* پنل «امکانات ما»: همان رنگ و گرادیان کارت‌های دغدغه */
+body:not(.in-app) .strip-panel{
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+}
