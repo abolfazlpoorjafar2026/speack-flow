@@ -1556,7 +1556,7 @@ body:not(.in-app) .problem-head{justify-content:center;text-align:center}
 
 
 /* تیتر «مشکلات زبان آموز ها»: کمی بزرگ‌تر و بولدتر، مثل یک تیتر شاخص */
-body:not(.in-app) #problem-title{font-size:clamp(28px,3.3vw,44px);font-weight:900;letter-spacing:-.9px;transform:translateY(-6px)}
+body:not(.in-app) #problem-title{font-size:clamp(29px,3.5vw,46px);font-weight:900;letter-spacing:-.9px;transform:translateY(-6px)}
 
 
 /* کارت‌های «مشکلات زبان آموز ها»: بدون شمارهٔ ریز؛ توضیح کوتاه (حداکثر دو خط) */
