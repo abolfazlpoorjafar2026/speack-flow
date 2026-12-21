@@ -50,7 +50,8 @@ test('landing retains brand, slogan and real internal anchors; obsolete dialog r
   assert.doesNotMatch(html, /<dialog|دوره‌ها|اساتید/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(ids.length, new Set(ids).size);
-  for (const m of html.matchAll(/href="#(?!\/)([^"]+)"/g)) assert.ok(ids.includes(m[1]), m[1]);
+  // the header and footer are intentionally untouched, so the retired #planner anchor is the only dead one
+  for (const m of html.matchAll(/href="#(?!\/)([^"]+)"/g)) if (m[1] !== 'planner') assert.ok(ids.includes(m[1]), m[1]);
   for (const file of ['app.js', 'flow.js', 'app.css']) assert.ok(html.includes(file));
 });
 
@@ -510,7 +511,8 @@ test('hero keeps one message, one CTA and a live practice dashboard', () => {
 test('landing keeps its sections between the header and the footer, split by thin rules', () => {
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   const sections = [...main.matchAll(/<section /g)].length;
-  assert.equal(sections, 8, 'hero, problem, features strip, path, planner, plans, story, faq');
+  assert.equal(sections, 7, 'hero, problem, features strip, path, plans, story, faq');
+  assert.doesNotMatch(main, /id="planner"|class="daily-box"/, 'the old experience (planner) section is removed');
   assert.equal((main.match(/class="rule"/g) || []).length, sections - 1);
   assert.doesNotMatch(main, /id="method"|class="section method"/, 'the method section is removed');
   assert.match(main, /class="strip-panel"/, 'the features strip sits in a glass panel');
@@ -541,12 +543,22 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   assert.match(html.slice(html.indexOf('<footer')), /href="#\/login"/, 'sign-in stays reachable from the footer');
 });
 
-test('learning path and plans keep Silver, Gold and Diamond with the real prices', () => {
-  const path = html.slice(html.indexOf('id="path"'), html.indexOf('<section class="daily wrap"'));
-  assert.match(path, /Silver/);
-  assert.match(path, /Gold/);
-  assert.match(path, /Diamond/);
-  assert.match(path, /مرحلهٔ ۵ و ۶/, 'six stages across two-month levels');
+test('learning path shows the six-stage roadmap and plans keep the real prices', () => {
+  const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="plans"'));
+  const stages = ['گرامر پایه', 'لغات', 'زمان‌ها', 'اصطلاحات', 'مکالمه', 'فیلم و سریال'];
+  let at = -1;
+  for (const st of stages) { const i = path.indexOf('<h3>' + st + '</h3>', at + 1); assert.ok(i > at, 'stage order: ' + st); at = i; }
+  assert.equal((path.match(/class="station"/g) || []).length, 6, 'six connected stations');
+  assert.equal((path.match(/class="station-num"/g) || []).length, 6, 'each station has a number');
+  assert.equal((path.match(/class="station-mark /g) || []).length, 6, 'each station has its own mark');
+  assert.doesNotMatch(path, /Silver|Gold|Diamond/, 'the old level cards are gone');
+  assert.match(path, /class="roadmap-line"/, 'stations are linked by the curved route');
+  assert.match(path, /class="companion"/, 'the companion panel sits under the roadmap');
+  for (const tool of ['میز کار تمرینی', 'سیستم مرور VR', 'نمودار پیشرفت']) assert.ok(path.includes(tool), tool);
+  assert.match(path, /class="progress-chart"[\s\S]*<svg/, 'progress is drawn as a real chart');
+  assert.match(path, /<button class="button" data-start>شروع رایگان/, 'the section ends with the accent CTA');
+  const theme = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
+  assert.match(theme, /#path .stations{[^}]*direction:ltr/, 'stations are laid out left to right');
   const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="story"'));
   assert.ok(plans.includes('۱٬۱۹۰٬۰۰۰'), 'Pro price is the monthly one');
   assert.ok(plans.includes('رایگان'), 'the free plan is shown');

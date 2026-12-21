@@ -1794,3 +1794,195 @@ body:not(.in-app) .strip-ico{width:19px;height:19px;flex-basis:19px;padding:10px
   .strip-ico,
   body:not(.in-app) .strip-ico{width:16px;height:16px;flex-basis:16px;padding:8px}
 }
+
+
+/* ============================================================
+   بخش «مسیر یادگیری» — رودمپ بازی‌گونهٔ شش‌ایستگاهی (دسامبر ۲۰۲۶)
+   شمارش ایستگاه‌ها از چپ به راست؛ رنگ کارت‌ها مثل کارت‌های دغدغه
+   ============================================================ */
+body:not(.in-app) #path{position:relative}
+body:not(.in-app) #path .path-head{max-width:none;margin:0 auto 38px;text-align:center}
+body:not(.in-app) #path .path-head .heading{
+  margin:0;
+  font-size:clamp(29px,3.5vw,46px);
+  font-weight:900;
+  letter-spacing:-.9px;
+  line-height:1.5;
+  color:#fff
+}
+body:not(.in-app) #path .path-sub{
+  margin:6px 0 0;
+  font-size:clamp(16px,1.6vw,21px);
+  font-weight:600;
+  line-height:1.8;
+  color:#B9CCE1
+}
+
+/* مسیر منحنی پشت ایستگاه‌ها */
+body:not(.in-app) #path .roadmap{position:relative;padding-top:28px}
+body:not(.in-app) #path .roadmap-line{
+  position:absolute;top:0;left:0;width:100%;height:60px;
+  z-index:0;pointer-events:none;overflow:visible
+}
+body:not(.in-app) #path .roadmap-line path{
+  fill:none;stroke:var(--sf-accent);stroke-width:3.5;stroke-linecap:round;
+  filter:drop-shadow(0 0 6px rgba(244,197,66,.35))
+}
+body:not(.in-app) #path .roadmap-line circle{fill:var(--sf-accent)}
+body:not(.in-app) #path .stations{
+  position:relative;z-index:1;
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;
+  direction:ltr
+}
+
+/* ایستگاه‌ها: کارت با رنگ و عمق کارت‌های دغدغه */
+body:not(.in-app) #path .station{
+  position:relative;direction:rtl;text-align:center;
+  padding:36px 12px 20px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 18px 36px -24px rgba(0,0,0,.9),
+    0 3px 0 rgba(0,0,0,.22)!important;
+  transition:transform .35s cubic-bezier(.22,.9,.28,1),border-color .3s,box-shadow .35s
+}
+body:not(.in-app) #path .station:hover{
+  transform:translateY(-6px);
+  border-color:rgba(244,197,66,.45)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 26px 44px -24px rgba(0,0,0,.95),
+    0 0 0 1px rgba(244,197,66,.14),
+    0 16px 40px -24px rgba(244,197,66,.4)!important
+}
+body:not(.in-app) #path .station-num{
+  position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+  width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--sf-accent);color:#0f3666;
+  font-family:Peyda,sans-serif;font-size:20px;font-weight:900;line-height:1;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.75);
+  z-index:2
+}
+
+/* نشانهٔ بصری اختصاصی هر ایستگاه: نقش‌های هندسی، بدون آیکون */
+body:not(.in-app) #path .station-mark{
+  display:grid;place-items:center;width:38px;height:38px;
+  margin:0 auto 10px;border-radius:12px;
+  background:rgba(244,197,66,.12);border:1px solid rgba(244,197,66,.28)
+}
+body:not(.in-app) #path .station-mark:before{content:'';display:block;width:22px;height:22px}
+body:not(.in-app) #path .mark-1:before{ /* سه خط گرامر */
+  background:
+    linear-gradient(var(--sf-accent),var(--sf-accent)) 0 2px/22px 3px no-repeat,
+    linear-gradient(var(--sf-accent),var(--sf-accent)) 0 9.5px/15px 3px no-repeat,
+    linear-gradient(var(--sf-accent),var(--sf-accent)) 0 17px/19px 3px no-repeat;
+  border-radius:2px
+}
+body:not(.in-app) #path .mark-2:before{ /* چهار نقطهٔ لغات */
+  width:21px;height:21px;
+  background:radial-gradient(circle,var(--sf-accent) 2.6px,rgba(244,197,66,0) 3.2px) 0 0/10.5px 10.5px
+}
+body:not(.in-app) #path .mark-3:before{ /* حلقهٔ زمان‌ها */
+  width:19px;height:19px;border:3px solid var(--sf-accent);border-radius:50%
+}
+body:not(.in-app) #path .mark-4:before{ /* لوزی اصطلاحات */
+  width:15px;height:15px;background:var(--sf-accent);border-radius:3px;transform:rotate(45deg)
+}
+body:not(.in-app) #path .mark-5:before{ /* دو دایرهٔ هم‌پوشان مکالمه */
+  background:
+    radial-gradient(circle 6.5px at 36% 50%,var(--sf-accent) 96%,rgba(244,197,66,0) 100%) no-repeat,
+    radial-gradient(circle 6.5px at 64% 50%,var(--sf-accent) 96%,rgba(244,197,66,0) 100%) no-repeat
+}
+body:not(.in-app) #path .mark-6:before{ /* نوارهای مورب فیلم و سریال */
+  background:repeating-linear-gradient(115deg,var(--sf-accent) 0 3px,rgba(244,197,66,0) 3px 8px);
+  border-radius:2px
+}
+
+body:not(.in-app) #path .station h3{margin:0 0 6px;font-size:clamp(16px,1.4vw,19px);font-weight:800;line-height:1.5;color:#fff}
+body:not(.in-app) #path .station p{margin:0;font-size:14px;line-height:1.85;color:#C6D7EB}
+
+/* پنل مکمل: امکانات همراه یادگیری + نمودار پیشرفت */
+body:not(.in-app) #path .companion{
+  margin-top:46px;
+  padding:30px 30px;
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 22px 44px -26px rgba(0,0,0,.9),
+    0 3px 0 rgba(0,0,0,.22)!important;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center
+}
+body:not(.in-app) #path .companion h3{margin:0 0 16px;font-size:clamp(20px,2vw,26px);font-weight:800;line-height:1.6;color:#fff}
+body:not(.in-app) #path .companion-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+body:not(.in-app) #path .companion-list li{
+  position:relative;
+  padding:13px 36px 13px 18px;
+  border-radius:14px;
+  background:rgba(255,255,255,.05);
+  font-size:16px;line-height:1.8;color:#C6D7EB
+}
+body:not(.in-app) #path .companion-list li:before{
+  content:'';position:absolute;right:15px;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;background:var(--sf-accent)
+}
+body:not(.in-app) #path .companion-list strong{display:block;font-size:17px;font-weight:800;line-height:1.7;color:#fff}
+
+body:not(.in-app) #path .progress-chart{
+  border-radius:18px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  padding:16px 16px 8px
+}
+body:not(.in-app) #path .chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+body:not(.in-app) #path .chart-title{font-size:16px;font-weight:700;color:#fff}
+body:not(.in-app) #path .chart-sample{
+  font-size:13px;font-weight:700;line-height:1.6;color:#0f3666;
+  background:var(--sf-accent);border-radius:999px;padding:2px 10px
+}
+body:not(.in-app) #path .progress-chart svg{display:block;width:100%;height:auto}
+body:not(.in-app) #path .chart-grid line{stroke:rgba(255,255,255,.1);stroke-width:1}
+body:not(.in-app) #path .chart-area{fill:url(#sfChartFill)}
+body:not(.in-app) #path .chart-line{fill:none;stroke:var(--sf-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+body:not(.in-app) #path .chart-dots circle{fill:var(--sf-accent);stroke:#0F3666;stroke-width:2.5}
+body:not(.in-app) #path .chart-labels text{fill:#A9BED6;font-family:Peyda,sans-serif;font-size:12px;text-anchor:middle}
+
+/* CTA پایان بخش */
+body:not(.in-app) #path .path-cta{margin-top:38px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+body:not(.in-app) #path .path-cta .button{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  min-height:56px;padding:0 44px;border-radius:999px;
+  font-size:20px;font-weight:800;
+  box-shadow:0 10px 28px -12px rgba(244,197,66,.55)!important;
+  transition:transform .2s,box-shadow .2s,background .2s
+}
+body:not(.in-app) #path .path-cta .button:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(244,197,66,.7)!important}
+body:not(.in-app) #path .path-cta .text-link{font-size:16px;color:var(--sf-accent);border-color:rgba(244,197,66,.4)}
+
+@media(max-width:1000px){
+  body:not(.in-app) #path .roadmap-line{display:none}
+  body:not(.in-app) #path .roadmap{padding-top:24px}
+  body:not(.in-app) #path .stations{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 14px}
+}
+@media(max-width:700px){
+  body:not(.in-app) #path .path-head{margin-bottom:30px}
+  body:not(.in-app) #path .stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}
+  body:not(.in-app) #path .station{padding:34px 10px 16px;border-radius:18px}
+  body:not(.in-app) #path .station-num{width:36px;height:36px;font-size:18px;top:-18px}
+  body:not(.in-app) #path .station h3{font-size:17px}
+  body:not(.in-app) #path .companion{grid-template-columns:1fr;padding:22px 18px;gap:22px;border-radius:22px}
+  body:not(.in-app) #path .path-cta .button{font-size:18px;min-height:50px;padding:0 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) #path .station,body:not(.in-app) #path .path-cta .button{transition:none}
+  body:not(.in-app) #path .station:hover,body:not(.in-app) #path .path-cta .button:hover{transform:none}
+}
