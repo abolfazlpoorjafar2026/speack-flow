@@ -1659,3 +1659,90 @@ body:not(.in-app) .strip-panel{
     radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
     linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
 }
+
+
+/* ============================================================
+   نوار «امکانات ما» — بازطراحی (دسامبر ۲۰۲۶)
+   پنل کپسولی گلاسه، عنوان وسط‌چین بالای نوار، شش قابلیت با
+   آیکون در دایرهٔ زرد، جداکنندهٔ ظریف و چرخش پیوسته
+   ============================================================ */
+body:not(.in-app) .strip{padding-block:58px!important}
+body:not(.in-app) .strip .wrap{display:block!important;text-align:center}
+body:not(.in-app) .strip-head{display:block!important;text-align:center;margin-bottom:26px}
+body:not(.in-app) .strip-title{
+  font-size:clamp(24px,2.5vw,32px)!important;
+  font-weight:800!important;
+  letter-spacing:-.4px;
+  line-height:1.6;
+  color:var(--sf-text)!important;
+  margin:0
+}
+body:not(.in-app) .strip-title:after{
+  content:'';display:block;
+  width:104px;height:7px;border-radius:999px;
+  background:var(--sf-accent);
+  margin:14px auto 0
+}
+body:not(.in-app) .strip-panel{
+  padding:24px 0;
+  border-radius:999px;
+  overflow:hidden
+}
+body:not(.in-app) .strip-marquee{
+  position:relative;
+  width:100%;
+  direction:ltr;
+  padding-block:4px;
+  border-block:0!important;
+  background:transparent!important;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)
+}
+body:not(.in-app) .strip-track{
+  display:flex;align-items:center;width:max-content;direction:ltr;
+  animation:strip-roll 46s linear infinite;
+  will-change:transform;
+  transform:translate3d(0,0,0)
+}
+body:not(.in-app) .strip-marquee:hover .strip-track{animation-play-state:paused}
+body:not(.in-app) .strip-set{display:flex;align-items:center;flex:0 0 auto}
+body:not(.in-app) .strip-item{
+  position:relative;
+  display:inline-flex;align-items:center;gap:14px;
+  padding-inline:32px;
+  font-size:20px!important;
+  font-weight:700!important;
+  line-height:1.7;
+  white-space:nowrap;
+  color:#fff!important;
+  direction:rtl
+}
+body:not(.in-app) .strip-item:before{
+  content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:1px;height:30px;background:rgba(255,255,255,.16)
+}
+body:not(.in-app) .strip-track .strip-set:first-child .strip-item:first-child:before{display:none}
+.strip-ico,
+body:not(.in-app) .strip-ico{
+  width:24px;height:24px;flex:0 0 24px;
+  fill:none;stroke:#0f3666;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+  box-sizing:content-box;
+  padding:15px;border-radius:50%;
+  background:#f4c542;border:0
+}
+@media(max-width:760px){
+  body:not(.in-app) .strip{padding-block:38px!important}
+  body:not(.in-app) .strip-head{margin-bottom:18px}
+  body:not(.in-app) .strip-title{font-size:24px!important}
+  body:not(.in-app) .strip-title:after{width:72px;height:5px;margin-top:10px}
+  body:not(.in-app) .strip-panel{padding:14px 0;border-radius:999px}
+  body:not(.in-app) .strip-marquee{padding-block:2px}
+  body:not(.in-app) .strip-item{font-size:16px!important;padding-inline:20px;gap:10px}
+  body:not(.in-app) .strip-item:before{height:22px}
+  .strip-ico,
+  body:not(.in-app) .strip-ico{width:18px;height:18px;flex-basis:18px;padding:11px}
+}
+
+/* ترتیب راست‌به‌چپ آیتم‌های نوار امکانات: «مرور VR» اول از سمت راست */
+body:not(.in-app) .strip-set{direction:rtl}

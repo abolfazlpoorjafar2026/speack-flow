@@ -515,7 +515,11 @@ test('landing keeps its sections between the header and the footer, split by thi
   assert.doesNotMatch(main, /id="method"|class="section method"/, 'the method section is removed');
   assert.match(main, /class="strip-panel"/, 'the features strip sits in a glass panel');
   const strip = main.slice(main.indexOf('class="strip"'), main.indexOf('id="path"'));
-  for (const item of ['پلنر زبان', 'تمرین نوشتاری', 'مرور VR', 'مسیر یادگیری']) assert.ok(strip.includes(item), item);
+  const items = ['مرور VR', 'ویدیو آموزشی', 'سیستم انجام تمرین', 'پلنر زبان', '۱۸۰ محتوای آموزشی', 'مکالمه واقعی'];
+  for (const item of items) assert.ok(strip.includes(item), item);
+  let at = -1;
+  for (const item of items) { const i = strip.indexOf(item, at + 1); assert.ok(i > at, 'order: ' + item); at = i; }
+  assert.equal((strip.match(/class="strip-item"/g) || []).length, 18, 'six features repeated three times for a seamless loop');
   assert.doesNotMatch(strip, /پارتنر هوش مصنوعی|۹ ?ماه/, 'the strip no longer advertises the old product');
   assert.doesNotMatch(main, /value-lab/, 'the extra demo section is gone');
   assert.doesNotMatch(main, /پارتنر هوش مصنوعی|پارتنر مکالمه/, 'no AI partner claim survives');
