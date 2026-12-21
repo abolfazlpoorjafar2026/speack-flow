@@ -1638,3 +1638,15 @@ body:not(.in-app) #problem .problem:hover .problem-ico{transform:translateX(-50%
   body:not(.in-app) #problem .problem,body:not(.in-app) #problem .problem-ico{transition:none}
   body:not(.in-app) #problem .problem:hover{transform:none}
 }
+
+
+/* ============================================================
+   هیرو در دسکتاپ: گروه متن (تیتر، سابتایتل، دکمه) متعادل در ارتفاع هیرو
+   فاصلهٔ زیر دکمه کم می‌شود؛ اندازهٔ دکمه دست‌نخورده می‌ماند
+   ============================================================ */
+@media(min-width:961px){
+  body:not(.in-app) .hero-copy{transform:none}
+  body:not(.in-app) .hero h1{margin-bottom:24px}
+  body:not(.in-app) .hero-copy>p{line-height:2}
+  body:not(.in-app) .hero-actions{margin-top:48px}
+}
