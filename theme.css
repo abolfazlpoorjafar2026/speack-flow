@@ -2494,7 +2494,8 @@ body:not(.in-app) .final-banner{
   position:relative;
   isolation:isolate;
   overflow:hidden;
-  margin-top:44px;
+  max-width:1060px;
+  margin:44px auto 0;
   padding:clamp(30px,4vw,44px) clamp(20px,4vw,56px);
   border-radius:30px;
   text-align:center;
