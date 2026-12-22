@@ -1999,16 +1999,9 @@ body:not(.in-app) #path .path-head .heading{
   font-weight:900;
   letter-spacing:-.9px;
   line-height:1.5;
-  color:#fff
-}
-body:not(.in-app) #path .path-swoosh{display:block;width:200px;height:16px;margin:0 auto}
-body:not(.in-app) #path .path-swoosh path{fill:none;stroke:var(--sf-accent);stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(244,197,66,.45))}
-body:not(.in-app) #path .path-sub{
-  margin:4px 0 0;
-  font-size:clamp(16px,1.6vw,21px);
-  font-weight:600;
-  line-height:1.8;
-  color:#B9CCE1
+  word-spacing:.1em;
+  color:#fff;
+  transform:translateY(-6px)
 }
 body:not(.in-app) #path .stage-sprite{position:absolute;width:0;height:0;overflow:hidden}
 
@@ -2216,7 +2209,6 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
 }
 @media(max-width:760px){
   body:not(.in-app) #path .path-head{margin-bottom:8px}
-  body:not(.in-app) #path .path-swoosh{width:150px}
   body:not(.in-app) #path .path-stage{gap:22px;margin-top:22px}
   body:not(.in-app) #path .vroad{padding:6px 0}
   body:not(.in-app) #path .vstations{gap:14px}
