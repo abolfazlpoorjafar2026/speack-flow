@@ -2001,7 +2001,9 @@ body:not(.in-app) #path .path-head .heading{
   line-height:1.5;
   word-spacing:.1em;
   color:#fff;
-  transform:translateY(-6px)
+  -webkit-text-stroke:.55px #fff;
+  paint-order:stroke fill;
+  transform:translateY(-11px)
 }
 body:not(.in-app) #path .stage-sprite{position:absolute;width:0;height:0;overflow:hidden}
 
