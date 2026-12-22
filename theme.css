@@ -2465,9 +2465,9 @@ body:not(.in-app) .faq-head .heading{
   line-height:1.5;
   word-spacing:.1em;
   color:#fff;
-  transform:translateY(-6px)
+  transform:translateY(-20px)
 }
-body:not(.in-app) .faq-list{max-width:860px;margin-inline:auto}
+body:not(.in-app) .faq-list{max-width:780px;margin-inline:auto}
 body:not(.in-app) .faq-layout .last-cta{grid-column:auto;margin-top:44px}
 @media(max-width:760px){
   body:not(.in-app) .faq-head{margin-bottom:26px}
