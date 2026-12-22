@@ -2080,13 +2080,13 @@ body:not(.in-app) #path .vstation-label{
   backdrop-filter:blur(8px);
   transition:border-color .3s,background .3s,box-shadow .3s
 }
-body:not(.in-app) #path .vstation-label strong{font-size:20px;font-weight:800;line-height:1.55;color:#fff;white-space:nowrap}
+body:not(.in-app) #path .vstation-label strong{font-size:20px;font-weight:900;line-height:1.55;color:#fff;white-space:nowrap;-webkit-text-stroke:.3px #fff;paint-order:stroke fill}
 body:not(.in-app) #path .vstation-label small{font-size:12px;font-weight:600;line-height:1.5;color:#9FB8D6}
 
 /* وضعیت مراحل: قفل‌شده / در حال یادگیری / تکمیل‌شده */
 body:not(.in-app) #path .vstation[data-status="locked"] .vstation-platform{filter:saturate(.85) brightness(.86)}
 body:not(.in-app) #path .vstation[data-status="locked"] .vstation-num{background:rgba(15,54,102,.85);color:#A9BED6;border:2px solid rgba(255,255,255,.16);box-shadow:none}
-body:not(.in-app) #path .vstation[data-status="locked"] .vstation-label strong{color:#DCE7F3}
+body:not(.in-app) #path .vstation[data-status="locked"] .vstation-label strong{color:#F4F8FC;-webkit-text-stroke:.3px #F4F8FC}
 body:not(.in-app) #path .vstation[data-status="done"] .vstation-num{background:var(--sf-accent);color:#0F3666}
 
 /* هاور و انتخاب */
