@@ -539,7 +539,7 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   const navBlock = header.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const labels = [...navBlock.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     .map(m => m[2].replace(/<[^>]+>/g, '').trim());
-  assert.deepEqual(labels, ['امکانات', 'مسیر یادگیری', 'پلن‌ها', 'درباره ما', 'سوالات متداول']);
+  assert.deepEqual(labels, ['امکانات', 'مسیر یادگیری', 'پلن‌ها', 'سوالات متداول', 'درباره ما']);
   assert.doesNotMatch(navBlock, /<svg /, 'nav items are text-only');
   assert.doesNotMatch(header, /class="header-signin"/, 'the bar carries a single call to action');
   assert.match(header, /class="button header-action" data-start>شروع رایگان/);
