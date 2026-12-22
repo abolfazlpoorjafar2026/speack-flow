@@ -2411,8 +2411,6 @@ body:not(.in-app) #plans .plans-head .heading{
   line-height:1.5;
   word-spacing:.1em;
   color:#fff;
-  -webkit-text-stroke:.3px #fff;
-  paint-order:stroke fill;
   transform:translateY(-20px)
 }
 body:not(.in-app) .plans .plan-grid{gap:24px!important}
@@ -2430,3 +2428,7 @@ body:not(.in-app) .plans .plan:nth-child(2){
   -webkit-backdrop-filter:blur(22px) saturate(1.5);
   backdrop-filter:blur(22px) saturate(1.5)
 }
+
+body:not(.in-app) .plans .plan{border-radius:20px}
+body:not(.in-app) .plans .plan:nth-child(2) .en,
+body:not(.in-app) .plans .plan:nth-child(2) .plan-price{color:#fff!important}
