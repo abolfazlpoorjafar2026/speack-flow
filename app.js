@@ -110,7 +110,6 @@
           ${nameBlock}
           <label class="auth-field auth-phone-field"><span class="sr-only">شمارهٔ موبایل</span>
             <input id="auth-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" lang="en" autocomplete="tel-national" maxlength="11" required placeholder="شماره موبایل">
-            <small>کد تأیید به همین شماره پیامک می‌شود. در این نسخهٔ نمایشی ارسال نمی‌شود.</small>
           </label>
           <div id="login-error" class="auth-error" role="status" hidden></div>
           <button class="button auth-submit" type="submit">${authMode === 'login' ? 'دریافت کد ورود' : 'ثبت نام'}</button>
@@ -540,7 +539,7 @@
 
   function render() {
     let route = location.hash.startsWith('#/') ? location.hash.slice(2).split('?')[0] : '';
-    if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
+    if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.body.classList.remove('auth-screen'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
     if (route === 'onboarding') { if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login'); return; }
     if (!pages[route]) { go('dashboard'); return; }
     const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap'];
@@ -551,6 +550,7 @@
     document.title = labels[route] + ' | SpeakFlow';
     const pageContent = pages[route]();
     const authLayout = route === 'login' || route === 'verify';
+    if (authLayout) document.body.classList.add('auth-screen'); else document.body.classList.remove('auth-screen');
     const content = pageContent.includes('app-page-title') ? pageContent : head(labels[route], 'قدم بعدی رو از همین‌جا انتخاب کن.') + pageContent;
     if (authLayout) { shell.innerHTML = `<div class="auth-shell">${pageContent}</div>`; window.scrollTo(0, 0); bindForms(); return; }
     shell.innerHTML = `<div class="app-layout"><aside class="app-sidebar"><div class="sidebar-caption"><span class="sidebar-monogram en" aria-hidden="true">sf.</span><span>فضای یادگیری تو<small class="en">LET'S GET TALKING</small></span></div>${navItems.map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}<div class="sidebar-bottom"><b>${levelName(state.stage)} · ${state.plan === 'Pro' ? 'Pro' : 'Free'}</b><p>زبان رو جوری که واقعا هست یادبگیر.</p><a class="app-subtle-link" href="#">بازگشت به لندینگ</a></div></aside><main class="app-workspace" id="app-main"><div class="app-topline"><span>SpeakFlow / ${labels[route]}</span><span class="pill">نسخهٔ نمایشی · بدون تراکنش واقعی</span></div>${content}<footer class="product-footer"><strong>SpeakFlow · هر قدم، یه فرصت برای گفتن</strong><div><a href="#/roadmap">مسیر یادگیری</a><a href="#/planner">پلنر</a><a href="#/profile">پروفایل من</a><a href="#/founder">بنیان‌گذار</a><a href="#/support">پشتیبانی</a></div></footer></main></div><nav class="app-footer-nav" aria-label="منوی فضای یادگیری">${navItems.filter(([r]) => ['dashboard', 'roadmap', 'planner', 'progress', 'settings'].includes(r)).map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</nav>`;

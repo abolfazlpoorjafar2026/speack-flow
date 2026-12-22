@@ -123,6 +123,8 @@ test('login page has no side panel, consent box or demo login and sits centered'
   assert.equal(a.handlers['demo-login'], undefined);
   assert.match(out, /class="auth-brand en">Speak<span>Flow<\/span>/);
   assert.doesNotMatch(out, /auth-kicker/);
+  assert.ok(a.document.body.classList.contains('auth-screen'));
+  assert.doesNotMatch(out, /پیامک می‌شود\. در این نسخه/);
 });
 
 test('verify rejects a short code and shows the signed-in account name', () => {

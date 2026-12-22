@@ -2676,3 +2676,17 @@ body.in-app .auth-page .auth-link{font-weight:800}
   body.in-app .auth-page .auth-field input{height:50px}
   body.in-app .auth-page .auth-submit{height:52px;font-size:17px}
 }
+
+/* صفحهٔ ورود/ثبت‌نام: بدون هدر و با کارت تیره‌تر */
+body.auth-screen .header{display:none}
+body.auth-screen .auth-shell{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+body.in-app .auth-page.auth-page-single{
+  border-color:rgba(130,175,235,.22)!important;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.12),rgba(70,132,202,0) 58%),
+    linear-gradient(168deg,#0d2f5a 0%,#0a2344 48%,#041226 100%)!important
+}
+body.in-app .auth-page .auth-field input{background-color:rgba(4,18,38,.62)!important}
+@media(max-width:760px){
+  body.auth-screen .auth-shell{padding:18px 14px}
+}
