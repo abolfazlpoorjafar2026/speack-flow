@@ -2182,11 +2182,6 @@ body:not(.in-app) #path .learn-bar{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 22px 44px -26px rgba(0,0,0,.9),0 3px 0 rgba(0,0,0,.22)!important;
   backdrop-filter:blur(10px)
 }
-body:not(.in-app) #path .learn-sample{
-  position:absolute;top:-12px;left:30px;padding:1px 12px;border-radius:999px;
-  background:var(--sf-accent);color:#0F3666;font-size:12px;font-weight:800;line-height:1.8;
-  box-shadow:0 6px 14px -6px rgba(0,0,0,.6)
-}
 body:not(.in-app) #path .learn-metric{display:flex;align-items:center;gap:12px;min-width:0}
 body:not(.in-app) #path .learn-progress{flex:1 1 auto}
 body:not(.in-app) #path .learn-ico{
@@ -2249,7 +2244,6 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
   body:not(.in-app) #path .learn-progress{flex:1 1 100%;flex-wrap:wrap;row-gap:10px}
   body:not(.in-app) #path .learn-track{flex:1 1 100%;margin-inline-start:52px;min-width:0}
   body:not(.in-app) #path .learn-sep{display:none}
-  body:not(.in-app) #path .learn-sample{left:20px}
 }
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) #path .vroad-dash,body:not(.in-app) #path .vroad-spark,

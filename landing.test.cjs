@@ -565,7 +565,6 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(path, /<button class="button" data-start>شروع رایگان/, 'the panel carries the free start button');
   assert.doesNotMatch(path, /شروع این مرحله/, 'the per-stage button was not requested');
   assert.match(path, /class="learn-bar"/, 'the progress bar sits under the roadmap');
-  assert.match(path, /class="learn-sample">نمونه</, 'progress figures are labelled as sample data');
   for (const label of ['پیشرفت شما', 'زمان یادگیری', 'امتیاز شما', 'role="progressbar"']) assert.ok(path.includes(label), label);
   for (const old of ['class="companion"', 'class="progress-chart"', 'class="path-cta"']) assert.ok(!path.includes(old), 'old companion panel is replaced: ' + old);
   const script = html.slice(html.indexOf('/* مسیر یادگیری: انتخاب ایستگاه‌ها'), html.indexOf('</script>', html.indexOf('/* مسیر یادگیری: انتخاب ایستگاه‌ها')));
