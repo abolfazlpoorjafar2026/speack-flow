@@ -2331,7 +2331,7 @@ body:not(.in-app) #story .testi-head .heading{
   line-height:1.5;
   word-spacing:.1em;
   color:#fff;
-  transform:translateY(-18px)
+  transform:translateY(-24px)
 }
 body:not(.in-app) #story .testi-box{
   display:grid;
@@ -2345,7 +2345,7 @@ body:not(.in-app) #story .testi-box{
 body:not(.in-app) #story .testi-card{
   position:relative;
   display:grid;
-  padding:30px 30px 24px;
+  padding:36px 30px 30px;
   border-radius:26px;
   border:1px solid rgba(255,255,255,.13)!important;
   background:
@@ -2370,12 +2370,12 @@ body:not(.in-app) #story .testi-dots{grid-area:2/1;display:flex;justify-content:
 body:not(.in-app) #story .testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s,transform .3s}
 body:not(.in-app) #story .testi-dot.is-on{background:var(--sf-accent);transform:scale(1.2);box-shadow:0 0 8px rgba(244,197,66,.6)}
 body:not(.in-app) #story .testi-arrow{
-  flex:0 0 auto;width:60px;height:60px;display:grid;place-items:center;
-  padding:0;cursor:pointer;color:var(--sf-accent);
+  flex:0 0 auto;width:70px;height:70px;display:grid;place-items:center;
+  padding:0;cursor:pointer;color:#FFD75E;
   background:none;border:0;border-radius:0;box-shadow:none;
   transition:transform .2s,color .3s,filter .3s
 }
-body:not(.in-app) #story .testi-arrow svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+body:not(.in-app) #story .testi-arrow svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 body:not(.in-app) #story .testi-arrow:hover{transform:scale(1.1);color:#FFD75E;filter:drop-shadow(0 0 10px rgba(244,197,66,.55))}
 body:not(.in-app) #story .testi-arrow:focus-visible{outline:2px solid var(--sf-accent);outline-offset:3px}
 @media(max-width:760px){
@@ -2384,8 +2384,8 @@ body:not(.in-app) #story .testi-arrow:focus-visible{outline:2px solid var(--sf-a
   body:not(.in-app) #story .testi-card{padding:26px 16px 22px;border-radius:22px}
   body:not(.in-app) #story .testi-name{font-size:20px}
   body:not(.in-app) #story .testi-text{font-size:17px;line-height:1.95}
-  body:not(.in-app) #story .testi-arrow{width:36px;height:36px}
-  body:not(.in-app) #story .testi-arrow svg{width:24px;height:24px}
+  body:not(.in-app) #story .testi-arrow{width:42px;height:42px}
+  body:not(.in-app) #story .testi-arrow svg{width:28px;height:28px}
 }
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) #story .testi-slide,body:not(.in-app) #story .testi-arrow,body:not(.in-app) #story .testi-dot{transition:none!important}
