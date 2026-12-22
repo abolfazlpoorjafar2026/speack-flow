@@ -78,7 +78,6 @@ test('all CTAs enter signup and protected deep links retain destination', () => 
   a.route('login');
   const login = a.elements.get('#login-form');
   login.values = { phone: '09121234567' };
-  a.elements.get('#privacy-consent').checked = true;
   login.fire('submit', { target: login });
   assert.equal(a.location.hash, '/verify');
   a.route('verify');
@@ -102,30 +101,32 @@ test('the three-question onboarding screen is removed; start goes straight to si
   assert.equal(a.location.hash, '/login');
 });
 
-test('login validates names, phone and consent before requesting a code', () => {
+test('login validates names and phone before requesting a code', () => {
   const a = setup(); a.route('login');
   const form = a.elements.get('#login-form');
   const submit = values => { form.values = values; form.fire('submit', { target: form }); };
-  a.elements.get('#privacy-consent').checked = true;
   submit({ firstName: 'ا', lastName: 'پورجعفر', phone: '09121234567' });
   assert.match(a.elements.get('#login-error').textContent, /نام و نام خانوادگی/);
   submit({ firstName: 'ابوالفضل', lastName: 'پورجعفر', phone: '0812345' });
   assert.match(a.elements.get('#login-error').textContent, /۰۹/);
-  a.elements.get('#privacy-consent').checked = false;
-  submit({ firstName: 'ابوالفضل', lastName: 'پورجعفر', phone: '09121234567' });
-  assert.match(a.elements.get('#login-error').textContent, /حریم خصوصی/);
   assert.notEqual(a.location.hash, '/verify');
-  a.elements.get('#privacy-consent').checked = true;
   submit({ firstName: 'ابوالفضل', lastName: 'پورجعفر', phone: '0912 123 4567' });
   assert.equal(a.location.hash, '/verify');
   assert.equal(a.state().preferences.interest, 'cafe');
 });
 
-test('verify rejects a short code and accepts demo login without phone', () => {
+test('login page has no side panel, consent box or demo login and sits centered', () => {
+  const a = setup(); a.route('login');
+  const out = a.output();
+  assert.match(out, /class="auth-page auth-page-single"/);
+  assert.doesNotMatch(out, /auth-aside|auth-legal|privacy-consent|auth-demo|data-action="demo-login"/);
+  assert.equal(a.handlers['demo-login'], undefined);
+});
+
+test('verify rejects a short code and shows the signed-in account name', () => {
   const a = setup(); a.route('login');
   const login = a.elements.get('#login-form');
   login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
-  a.elements.get('#privacy-consent').checked = true;
   login.fire('submit', { target: login });
   a.route('verify');
   assert.match(a.output(), /سارا احمدی/);
@@ -134,9 +135,6 @@ test('verify rejects a short code and accepts demo login without phone', () => {
   verify.values = { code: '12' };
   verify.fire('submit', { target: verify });
   assert.match(a.output(), /شش رقم/);
-  const b = setup(); b.route('login');
-  b.click('demo-login');
-  assert.equal(b.location.hash, '/dashboard');
 });
 
 test('login page switches between signup and sign-in copy', () => {

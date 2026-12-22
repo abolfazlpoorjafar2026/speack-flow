@@ -99,7 +99,7 @@
            <label class="auth-field"><span>نام</span><input name="firstName" required maxlength="40" autocomplete="given-name" placeholder="مثلاً ابوالفضل"></label>
            <label class="auth-field"><span>نام خانوادگی</span><input name="lastName" required maxlength="40" autocomplete="family-name" placeholder="مثلاً پورجعفر"></label>
          </div>`;
-    return `<div class="auth-page">
+    return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
           <span class="auth-kicker">SpeakFlow</span>
@@ -116,21 +116,7 @@
           <button class="button navy auth-submit" type="submit">${authMode === 'login' ? 'دریافت کد ورود' : 'دریافت کد تأیید'} <span aria-hidden="true">←</span></button>
         </form>
         <p class="auth-switch">${authMode === 'login' ? 'حساب ندارید؟ <button type="button" class="auth-link" data-action="toggle-auth">ساخت حساب جدید</button>' : 'قبلاً حساب ساخته‌اید؟ <button type="button" class="auth-link" data-action="toggle-auth">ورود به حساب</button>'}</p>
-        <div class="auth-legal">
-          <label class="app-check"><input type="checkbox" id="privacy-consent"> <span>با <a class="app-subtle-link" href="#/privacy">شرایط استفاده و حریم خصوصی</a> موافقم و می‌دانم این نسخه نمایشی است.</span></label>
-        </div>
-        <p class="auth-demo"><button type="button" class="auth-link" data-action="demo-login">ورود با حساب نمایشی، بدون شماره</button></p>
       </div>
-      <aside class="auth-aside">
-        <h2>زبان را برای استفاده یاد بگیرید.</h2>
-        <p>درس کوتاه، تمرین نوشتاری و پلنر زبان در یک مسیر شش‌مرحله‌ای با ساختار روشن.</p>
-        <ul class="auth-points">
-          <li>مسیر یادگیری شش‌مرحله‌ای Silver، Gold و Diamond</li>
-          <li>پلنر زبان: ثبت آموخته، تمرین نوشتاری و هدف فردا</li>
-          <li>مرور VR داخل همان پلنر زبان</li>
-        </ul>
-        <p class="auth-aside-foot">SpeakFlow · آموزش کاربردی زبان انگلیسی</p>
-      </aside>
     </div>`;
   }
   function verify() {
@@ -587,7 +573,6 @@
       if (authMode !== 'login' && (!first || !last)) return show('نام و نام خانوادگی را کامل وارد کنید.');
       if (authMode !== 'login' && (first.length < 2 || last.length < 2)) return show('نام و نام خانوادگی باید دست‌کم دو حرف باشند.');
       if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
-      if (!$('#privacy-consent')?.checked) return show('برای ادامه، شرایط استفاده و حریم خصوصی را تأیید کنید.');
       if (error) error.hidden = true;
       authProfile = { name: authMode === 'login' ? '' : `${first} ${last}`.trim(), phone };
       authStatus = '';
@@ -657,7 +642,6 @@
     'submit-settings': () => {}, 'submit-recall': () => {}, 'submit-support': () => {},
     'submit-entry': () => {}, 'submit-practice': () => {}, 'submit-review': () => {}, 'submit-day': () => {},
     'toggle-auth': () => { authMode = authMode === 'login' ? 'signup' : 'login'; authStatus = ''; render(); },
-    'demo-login': () => { authProfile = { name: 'حساب نمایشی', phone: '' }; signedIn = true; save(); go(destination); },
     'edit-phone': () => { authStatus = ''; go('login'); },
     'code-wrong': () => { authStatus = 'کد واردشده درست نیست. در نسخهٔ واقعی، می‌تونی اصلاحش کنی یا بعد از مهلت دوباره درخواست بدی.'; render(); },
     'code-expired': () => { authStatus = 'مهلت کد تموم شده؛ کد تازه درخواست کن.'; render(); },
