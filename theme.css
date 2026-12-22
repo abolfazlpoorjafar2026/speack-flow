@@ -2442,7 +2442,7 @@ body:not(.in-app) .plans .plan .plan-num{
 }
 
 /* امکانات پلن‌ها: فونت کمی درشت‌تر، کارت‌ها کمی کشیده‌تر و بدون موشن هاور */
-body:not(.in-app) .plans .plan li{font-size:15.5px}
+body:not(.in-app) .plans .plan li{font-size:17px}
 body:not(.in-app) .plans .plan{padding-block:34px}
 body:not(.in-app) .plans .plan,
 body:not(.in-app) .plans .plan:nth-child(2),
