@@ -8,7 +8,7 @@
     { title: 'موقعیت‌های واقعی', level: 2, focus: 'از عهدهٔ موقعیت برآمدن' },
     { title: 'بیان نظر', level: 2, focus: 'نگه‌داشتن گفت‌وگو' }
   ];
-  const prices = { Free: 0, Pro: 1190000 };
+  const prices = { Free: 0, Pro: 1290000 };
   const planNames = ['Free', 'Pro'];
   const FREE_USES = 3;
   const DAY = 86400000;

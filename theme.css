@@ -2432,3 +2432,11 @@ body:not(.in-app) .plans .plan:nth-child(2){
 body:not(.in-app) .plans .plan{border-radius:20px}
 body:not(.in-app) .plans .plan:nth-child(2) .en,
 body:not(.in-app) .plans .plan:nth-child(2) .plan-price{color:#fff!important}
+
+/* قیمت پلن‌ها: عدد به جداکننده‌ها نمی‌چسبد و ترتیب گروه‌ها در متن راست‌به‌چپ به‌هم نمی‌ریزد */
+body:not(.in-app) .plans .plan .plan-num{
+  display:inline-block;
+  direction:ltr;
+  unicode-bidi:isolate;
+  letter-spacing:0
+}
