@@ -2252,8 +2252,8 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
 /* کارت «امکانات همراه یادگیری» — جایگزین کارت پیشرفت، همان شیشهٔ آبی نوار امکانات ما */
 body:not(.in-app) #path .learn-tools{
   max-width:960px;
-  margin:36px auto 0;
-  padding:24px 30px 26px;
+  margin:44px auto 0;
+  padding:17px 30px 19px;
   border-radius:26px;
   border:1px solid rgba(255,255,255,.13)!important;
   background:
@@ -2264,7 +2264,7 @@ body:not(.in-app) #path .learn-tools{
   backdrop-filter:blur(22px) saturate(1.5)
 }
 body:not(.in-app) #path .learn-tools-title{
-  margin:0 0 18px;
+  margin:0 0 12px;
   text-align:center;
   font-size:clamp(21px,2vw,26px);
   font-weight:800;
@@ -2284,7 +2284,7 @@ body:not(.in-app) #path .learn-tools-list li{
   display:flex;
   flex-direction:column;
   gap:2px;
-  padding:14px 34px 14px 16px;
+  padding:10px 34px 10px 16px;
   border-radius:14px;
   background:rgba(255,255,255,.05);
   border:1px solid rgba(255,255,255,.08)
@@ -2293,7 +2293,7 @@ body:not(.in-app) #path .learn-tools-list li:before{
   content:'';
   position:absolute;
   right:14px;
-  top:24px;
+  top:20px;
   width:9px;
   height:9px;
   border-radius:50%;
