@@ -588,6 +588,8 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(plans, /data-start>خرید پرو<\/button>/, 'the Pro button starts the purchase');
   assert.match(plans, /data-start>شروع رایگان<\/button>/, 'the Free button stays a free start');
   assert.ok(plans.includes('رایگان'), 'the free plan is shown');
+  for (const item of ['دسترسی به بخشی از آموزش‌ها', 'سه بار استفادهٔ رایگان از پلنر', 'سه بار استفادهٔ رایگان از مرور ویار']) assert.ok(plans.includes(item), 'free plan item: ' + item);
+  for (const item of ['همهٔ امکانات پلن رایگان', 'پلنر زبان و سیستم تمرین', 'انجام تمرین نوشتاری', 'ویدیو تلفظ و ویدیوهای آموزشی', 'دسترسی به مرور ویار', 'دسترسی به تمام آموزش‌ها']) assert.ok(plans.includes(item), 'pro plan item: ' + item);
   assert.equal([...plans.matchAll(/class="plan"/g)].length, 2);
   assert.doesNotMatch(plans, /Basic|Medium/, 'the retired plans are gone');
 });
