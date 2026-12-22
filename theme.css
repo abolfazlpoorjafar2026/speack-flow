@@ -2485,3 +2485,6 @@ body:not(.in-app) .faq-list details[open]{
   -webkit-backdrop-filter:blur(22px) saturate(1.5);
   backdrop-filter:blur(22px) saturate(1.5)
 }
+
+/* متن جواب سوالات متداول با فونت وزیرمتن */
+body:not(.in-app) .faq-list details p{font-family:'Vazirmatn',Peyda,sans-serif}
