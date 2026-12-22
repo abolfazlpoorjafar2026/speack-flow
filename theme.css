@@ -2015,7 +2015,7 @@ body:not(.in-app) #path .path-stage{
   align-items:center;
   margin-top:30px
 }
-body:not(.in-app) #path .vroad{grid-column:2;grid-row:1;position:relative;height:600px}
+body:not(.in-app) #path .vroad{grid-column:2;grid-row:1;position:relative;height:624px}
 body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:1}
 
 /* خط نوری پیچ‌درپیچ بین سکوها */
@@ -2034,7 +2034,7 @@ body:not(.in-app) #path .vroad-spark.s2{left:5%;top:50%;animation-delay:1.3s}
 
 /* سکوهای بازی */
 body:not(.in-app) #path .vstations{list-style:none;margin:0;padding:0;position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between}
-body:not(.in-app) #path .vstation{height:84px;display:flex;align-items:center}
+body:not(.in-app) #path .vstation{height:88px;display:flex;align-items:center}
 body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{margin-left:2%}
 body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{margin-left:29%}
 body:not(.in-app) #path .vstation .vstation-btn{margin-right:auto}
@@ -2045,7 +2045,7 @@ body:not(.in-app) #path .vstation-btn{
 }
 body:not(.in-app) #path .vstation-btn:focus-visible{outline:none}
 body:not(.in-app) #path .vstation-btn:focus-visible .vstation-label{box-shadow:0 0 0 3px rgba(244,197,66,.55)}
-body:not(.in-app) #path .vstation-platform{position:relative;flex:0 0 92px;width:92px;height:84px;display:grid;place-items:center;transition:transform .3s cubic-bezier(.22,.9,.28,1)}
+body:not(.in-app) #path .vstation-platform{position:relative;flex:0 0 96px;width:96px;height:88px;display:grid;place-items:center;transition:transform .3s cubic-bezier(.22,.9,.28,1)}
 body:not(.in-app) #path .vstation-platform:after{
   content:'';position:absolute;left:5px;right:5px;bottom:-6px;height:32px;border-radius:50%;z-index:0;
   background:linear-gradient(180deg,#123a6b,#08203f);
@@ -2059,27 +2059,27 @@ body:not(.in-app) #path .vstation-platform:before{
   transition:box-shadow .3s,border-color .3s
 }
 body:not(.in-app) #path .vstation-glyph{
-  position:relative;z-index:2;width:48px;height:48px;transform:translateY(-12px);
+  position:relative;z-index:2;width:50px;height:50px;transform:translateY(-13px);
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));
   transition:transform .3s cubic-bezier(.22,.9,.28,1)
 }
 body:not(.in-app) #path .vstation-glyph svg{display:block;width:100%;height:100%}
 body:not(.in-app) #path .vstation-num{
-  flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
   background:var(--sf-accent);color:#0F3666;
-  font-family:Peyda,sans-serif;font-size:17px;font-weight:900;line-height:1;
+  font-family:Peyda,sans-serif;font-size:18px;font-weight:900;line-height:1;
   box-shadow:0 0 0 3px rgba(244,197,66,.2),0 6px 14px -6px rgba(0,0,0,.7);
   transition:transform .3s,box-shadow .3s,background .3s,color .3s
 }
 body:not(.in-app) #path .vstation-label{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;direction:rtl;
-  padding:7px 16px 8px;border-radius:16px;
+  padding:8px 17px 9px;border-radius:17px;
   background:rgba(9,40,78,.55);border:1px solid rgba(255,255,255,.13);
   backdrop-filter:blur(8px);
   transition:border-color .3s,background .3s,box-shadow .3s
 }
-body:not(.in-app) #path .vstation-label strong{font-size:18px;font-weight:800;line-height:1.55;color:#fff;white-space:nowrap}
-body:not(.in-app) #path .vstation-label small{font-size:11px;font-weight:600;line-height:1.5;color:#9FB8D6}
+body:not(.in-app) #path .vstation-label strong{font-size:19px;font-weight:800;line-height:1.55;color:#fff;white-space:nowrap}
+body:not(.in-app) #path .vstation-label small{font-size:12px;font-weight:600;line-height:1.5;color:#9FB8D6}
 
 /* وضعیت مراحل: قفل‌شده / در حال یادگیری / تکمیل‌شده */
 body:not(.in-app) #path .vstation[data-status="locked"] .vstation-platform{filter:saturate(.85) brightness(.86)}
