@@ -2441,9 +2441,11 @@ body:not(.in-app) .plans .plan .plan-num{
   letter-spacing:0
 }
 
-/* امکانات پلن‌ها: فونت کمی درشت‌تر، کارت‌ها کمی کشیده‌تر و بدون موشن هاور */
-body:not(.in-app) .plans .plan li{font-size:17px}
-body:not(.in-app) .plans .plan{padding-block:34px}
+/* امکانات پلن‌ها: کارت جمع‌وجور مثل قبل؛ درشتی نوشته‌ها از وزن فونت آمده و موشن هاور برداشته شده */
+body:not(.in-app) .plans .plan{padding-block:26px}
+body:not(.in-app) .plans .plan .plan-price{margin-block:10px 2px}
+body:not(.in-app) .plans .plan ul{margin-block:10px;padding-top:12px}
+body:not(.in-app) .plans .plan li{font-size:15px;font-weight:600;line-height:1.6;padding-block:4px}
 body:not(.in-app) .plans .plan,
 body:not(.in-app) .plans .plan:nth-child(2),
 body:not(.in-app) .plans .plan:hover,
