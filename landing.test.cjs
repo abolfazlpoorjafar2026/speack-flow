@@ -543,22 +543,39 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   assert.match(html.slice(html.indexOf('<footer')), /href="#\/login"/, 'sign-in stays reachable from the footer');
 });
 
-test('learning path shows the six-stage roadmap and plans keep the real prices', () => {
+test('learning path shows the winding six-stage roadmap with an interactive panel and sample progress bar', () => {
   const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="plans"'));
   const stages = ['گرامر پایه', 'لغات', 'زمان‌ها', 'اصطلاحات', 'مکالمه', 'فیلم و سریال'];
   let at = -1;
-  for (const st of stages) { const i = path.indexOf('<h3>' + st + '</h3>', at + 1); assert.ok(i > at, 'stage order: ' + st); at = i; }
-  assert.equal((path.match(/class="station"/g) || []).length, 6, 'six connected stations');
-  assert.equal((path.match(/class="station-num"/g) || []).length, 6, 'each station has a number');
-  assert.equal((path.match(/class="station-mark /g) || []).length, 6, 'each station has its own mark');
+  for (const st of stages) { const i = path.indexOf('<strong>' + st + '</strong>', at + 1); assert.ok(i > at, 'stage order: ' + st); at = i; }
+  assert.equal((path.match(/class="vstation"/g) || []).length, 6, 'six game platforms on the vertical road');
+  assert.equal((path.match(/class="vstation-num"/g) || []).length, 6, 'each platform has a numbered marker');
+  const nums = [...path.matchAll(/class="vstation-num"[^>]*>([^<]+)</g)].map(m => m[1]);
+  assert.deepEqual(nums, ['۱', '۲', '۳', '۴', '۵', '۶'], 'stages are numbered 1 to 6');
+  assert.equal((path.match(/<use href="#sf-stage-\d"\/>|data-stage-art href="#sf-stage-1"/g) || []).length, 7, 'each stage has its own inline graphic');
   assert.doesNotMatch(path, /Silver|Gold|Diamond/, 'the old level cards are gone');
-  assert.match(path, /class="roadmap-line"/, 'stations are linked by the curved route');
-  assert.match(path, /class="companion"/, 'the companion panel sits under the roadmap');
-  for (const tool of ['میز کار تمرینی', 'سیستم مرور VR', 'نمودار پیشرفت']) assert.ok(path.includes(tool), tool);
-  assert.match(path, /class="progress-chart"[\s\S]*<svg/, 'progress is drawn as a real chart');
-  assert.match(path, /<button class="button" data-start>شروع رایگان/, 'the section ends with the accent CTA');
+  assert.match(path, /class="vroad-line"/, 'the winding glowing route sits behind the platforms');
+  assert.match(path, /class="vstation" data-status="current"/, 'the current stage is marked');
+  assert.equal((path.match(/data-status="locked"/g) || []).length, 5, 'the other stages start locked');
+  assert.match(path, /در حال یادگیری/);
+  assert.match(path, /قفل‌شده/);
+  assert.match(path, /class="stage-panel"/, 'the details panel sits beside the road');
+  assert.match(path, /data-stage-title>گرامر پایه</, 'stage one is shown by default');
+  for (const item of ['قوانین اصلی گرامر', 'ساختار جملات ساده', 'کاربردهای روزمره']) assert.ok(path.includes(item), item);
+  assert.match(path, /<button class="button" data-start>شروع رایگان/, 'the panel carries the free start button');
+  assert.doesNotMatch(path, /شروع این مرحله/, 'the per-stage button was not requested');
+  assert.match(path, /class="learn-bar"/, 'the progress bar sits under the roadmap');
+  assert.match(path, /class="learn-sample">نمونه</, 'progress figures are labelled as sample data');
+  for (const label of ['پیشرفت شما', 'زمان یادگیری', 'امتیاز شما', 'role="progressbar"']) assert.ok(path.includes(label), label);
+  for (const old of ['class="companion"', 'class="progress-chart"', 'class="path-cta"']) assert.ok(!path.includes(old), 'old companion panel is replaced: ' + old);
+  const script = html.slice(html.indexOf('/* مسیر یادگیری: انتخاب ایستگاه‌ها'), html.indexOf('</script>', html.indexOf('/* مسیر یادگیری: انتخاب ایستگاه‌ها')));
+  assert.match(script, /addEventListener\('mouseenter'/, 'hover changes the stage');
+  assert.match(script, /addEventListener\('click'/, 'click pins the stage');
+  for (const st of ['لغات', 'زمان‌ها', 'اصطلاحات', 'مکالمه', 'فیلم و سریال']) assert.ok(script.includes(st), 'panel data for ' + st);
   const theme = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
-  assert.match(theme, /#path .stations{[^}]*direction:ltr/, 'stations are laid out left to right');
+  assert.match(theme, /#path \.vroad\{grid-column:2/, 'desktop keeps the road on the left');
+  assert.match(theme, /#path \.stage-panel\{grid-column:1/, 'and the details panel on the right');
+  assert.match(theme, /#path \.vstation:nth-child\(odd\)/, 'stations alternate along the winding road');
   const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="story"'));
   assert.ok(plans.includes('۱٬۱۹۰٬۰۰۰'), 'Pro price is the monthly one');
   assert.ok(plans.includes('رایگان'), 'the free plan is shown');
