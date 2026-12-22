@@ -2609,3 +2609,70 @@ body.in-app .auth-page{
   -webkit-backdrop-filter:blur(22px) saturate(1.5);
   backdrop-filter:blur(22px) saturate(1.5)
 }
+
+/* کارت ورود/ثبت‌نام: طبق طرح مرجع — کارت کوچک‌تر، گرادیان تیره‌تر، برند بالا و دکمهٔ زرد */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body.in-app .auth-page.auth-page-single{
+  width:min(520px,100%);
+  grid-template-columns:minmax(0,1fr);
+  border-radius:28px;
+  border:1px solid rgba(130,175,235,.28)!important;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.20),rgba(70,132,202,0) 60%),
+    linear-gradient(168deg,#123a6a 0%,#0d2d57 48%,#071a35 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 34px 70px -34px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none
+}
+body.in-app .auth-page .auth-panel{padding:36px 34px 30px}
+body.in-app .auth-page .auth-panel-head{text-align:center}
+body.in-app .auth-page .auth-brand{
+  display:block;
+  font-family:'DM Sans',sans-serif;direction:ltr;
+  font-size:clamp(34px,4.4vw,42px);font-weight:800;letter-spacing:-1.4px;line-height:1.15;
+  color:#fff;margin:0 0 10px
+}
+body.in-app .auth-page .auth-brand span{color:#F4C542}
+body.in-app .auth-page .auth-panel-head h1{font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.6;color:#fff;margin:0 0 6px}
+body.in-app .auth-page .auth-panel-head p{font-size:13.5px;line-height:1.95;color:#AFC4DC;margin:0 0 24px}
+body.in-app .auth-page .auth-hint{margin:0 0 20px;text-align:center;color:#AFC4DC}
+body.in-app .auth-page .auth-row{gap:12px}
+body.in-app .auth-page .auth-field{margin-bottom:14px;gap:0;font-size:13px}
+body.in-app .auth-page .auth-field input{
+  height:54px;border-radius:14px;
+  padding:0 46px 0 16px;
+  background-color:rgba(7,28,56,.58)!important;
+  background-repeat:no-repeat!important;
+  background-position:right 15px center!important;
+  background-size:22px 22px!important;
+  border:1px solid rgba(150,190,235,.28)!important;
+  color:#fff!important;
+  font-size:15px;
+  text-align:right;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)
+}
+body.in-app .auth-page .auth-name-field input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB8D6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-3.4 3.6-5.5 8-5.5s8 2.1 8 5.5'/%3E%3C/svg%3E")!important}
+body.in-app .auth-page .auth-phone-field input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB8D6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.6 3.5h3l1.4 3.8-2 1.4a12.5 12.5 0 0 0 5.8 5.8l1.4-2 3.8 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z'/%3E%3C/svg%3E")!important;letter-spacing:1px}
+body.in-app .auth-page .auth-field input::placeholder{color:#8FA9C6!important}
+body.in-app .auth-page .auth-field input:focus{background-color:rgba(7,28,56,.72)!important;border-color:rgba(244,197,66,.7)!important;box-shadow:0 0 0 4px rgba(244,197,66,.16)!important}
+body.in-app .auth-page .auth-field small{color:#93ABC7;font-size:11.5px;line-height:1.85}
+body.in-app .auth-page .auth-submit{
+  height:58px;border-radius:999px;margin-top:6px;
+  font-size:19px;font-weight:800;
+  background:#F4C542!important;color:#0E3259!important;
+  box-shadow:0 12px 26px -16px rgba(244,197,66,.55)!important;
+  transition:transform .2s,box-shadow .2s,background .2s
+}
+body.in-app .auth-page .auth-submit:hover{background:#FFD35E!important;box-shadow:0 16px 34px -12px rgba(244,197,66,.85)!important;transform:translateY(-2px)}
+body.in-app .auth-page .auth-switch{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:22px 0 0;font-size:14px;color:#C6D7EB
+}
+body.in-app .auth-page .auth-switch:before,
+body.in-app .auth-page .auth-switch:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.14)}
+body.in-app .auth-page .auth-link{font-weight:800}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-panel{padding:28px 20px 24px}
+  body.in-app .auth-page .auth-field input{height:50px}
+  body.in-app .auth-page .auth-submit{height:52px;font-size:17px}
+}

@@ -96,26 +96,26 @@
     const nameBlock = authMode === 'login'
       ? `<p class="auth-hint">با شمارهٔ موبایل و کد پیامکی وارد حساب خود شوید.</p>`
       : `<div class="auth-row">
-           <label class="auth-field"><span>نام</span><input name="firstName" required maxlength="40" autocomplete="given-name" placeholder="مثلاً ابوالفضل"></label>
-           <label class="auth-field"><span>نام خانوادگی</span><input name="lastName" required maxlength="40" autocomplete="family-name" placeholder="مثلاً پورجعفر"></label>
+           <label class="auth-field auth-name-field"><span class="sr-only">نام</span><input name="firstName" required maxlength="40" autocomplete="given-name" placeholder="نام"></label>
+           <label class="auth-field auth-name-field"><span class="sr-only">نام خانوادگی</span><input name="lastName" required maxlength="40" autocomplete="family-name" placeholder="نام خانوادگی"></label>
          </div>`;
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
-          <span class="auth-kicker">SpeakFlow</span>
-          <h1 class="app-page-title" tabindex="-1">${authMode === 'login' ? 'ورود به حساب کاربری' : 'ساخت حساب کاربری'}</h1>
-          <p>${authMode === 'login' ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'اطلاعات خود را وارد کنید تا مسیر یادگیری شما ساخته شود.'}</p>
+          <span class="auth-brand en">Speak<span>Flow</span></span>
+          <h1 class="app-page-title" tabindex="-1">${authMode === 'login' ? 'ورود به اسپیک‌فلو' : 'ثبت نام در اسپیک‌فلو'}</h1>
+          <p>${authMode === 'login' ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'برای شروع یادگیری و ساخت حساب کاربری، اطلاعات زیر را وارد کنید.'}</p>
         </div>
         <form id="login-form" class="auth-form" novalidate>
           ${nameBlock}
-          <label class="auth-field auth-phone-field"><span>شمارهٔ موبایل</span>
-            <input id="auth-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" lang="en" autocomplete="tel-national" maxlength="11" required placeholder="09xxxxxxxxx">
+          <label class="auth-field auth-phone-field"><span class="sr-only">شمارهٔ موبایل</span>
+            <input id="auth-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" lang="en" autocomplete="tel-national" maxlength="11" required placeholder="شماره موبایل">
             <small>کد تأیید به همین شماره پیامک می‌شود. در این نسخهٔ نمایشی ارسال نمی‌شود.</small>
           </label>
           <div id="login-error" class="auth-error" role="status" hidden></div>
-          <button class="button navy auth-submit" type="submit">${authMode === 'login' ? 'دریافت کد ورود' : 'دریافت کد تأیید'} <span aria-hidden="true">←</span></button>
+          <button class="button auth-submit" type="submit">${authMode === 'login' ? 'دریافت کد ورود' : 'ثبت نام'}</button>
         </form>
-        <p class="auth-switch">${authMode === 'login' ? 'حساب ندارید؟ <button type="button" class="auth-link" data-action="toggle-auth">ساخت حساب جدید</button>' : 'قبلاً حساب ساخته‌اید؟ <button type="button" class="auth-link" data-action="toggle-auth">ورود به حساب</button>'}</p>
+        <p class="auth-switch">${authMode === 'login' ? '<span>حساب ندارید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ثبت نام</button>' : '<span>قبلاً ثبت‌نام کرده‌اید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ورود</button>'}</p>
       </div>
     </div>`;
   }
@@ -134,7 +134,7 @@
             <small>در این نسخهٔ نمایشی پیامکی ارسال نمی‌شود؛ برای ادامه، دکمهٔ تأیید نمایشی را بزنید.</small>
           </label>
           <div id="verify-status" role="status">${authStatus ? `<div class="auth-error">${esc(authStatus)}</div>` : ''}</div>
-          <button class="button navy auth-submit" type="submit">تأیید و ورود <span aria-hidden="true">←</span></button>
+          <button class="button auth-submit" type="submit">تأیید و ورود</button>
         </form>
         <p class="auth-switch"><button type="button" class="auth-link" data-action="edit-phone">ویرایش شماره یا نام</button> · <button type="button" class="auth-link" data-action="code-resend">ارسال دوبارهٔ کد</button></p>
         <details class="app-demo-controls"><summary>نمایش حالت‌های خطای کد (نمایشی)</summary>${action('کد اشتباه', 'code-wrong', 'outline')}${action('کد منقضی', 'code-expired', 'outline')}</details>

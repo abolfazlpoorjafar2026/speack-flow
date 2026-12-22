@@ -73,7 +73,7 @@ test('all CTAs enter signup and protected deep links retain destination', () => 
   const a = setup();
   for (const button of a.starts) { button.fire('click'); assert.equal(a.location.hash, '/login'); }
   a.route('login');
-  assert.match(a.output(), /ساخت حساب کاربری/);
+  assert.match(a.output(), /ثبت نام در اسپیک‌فلو/);
   a.route('planner'); assert.equal(a.location.hash, '/login');
   a.route('login');
   const login = a.elements.get('#login-form');
@@ -95,7 +95,7 @@ test('the three-question onboarding screen is removed; start goes straight to si
   a.starts[0].fire('click');
   assert.equal(a.location.hash, '/login');
   a.route('login');
-  assert.match(a.output(), /ساخت حساب کاربری/);
+  assert.match(a.output(), /ثبت نام در اسپیک‌فلو/);
   assert.doesNotMatch(a.output(), /onboard-|۱ از ۳/);
   a.route('onboarding');
   assert.equal(a.location.hash, '/login');
@@ -121,6 +121,8 @@ test('login page has no side panel, consent box or demo login and sits centered'
   assert.match(out, /class="auth-page auth-page-single"/);
   assert.doesNotMatch(out, /auth-aside|auth-legal|privacy-consent|auth-demo|data-action="demo-login"/);
   assert.equal(a.handlers['demo-login'], undefined);
+  assert.match(out, /class="auth-brand en">Speak<span>Flow<\/span>/);
+  assert.doesNotMatch(out, /auth-kicker/);
 });
 
 test('verify rejects a short code and shows the signed-in account name', () => {
@@ -139,10 +141,10 @@ test('verify rejects a short code and shows the signed-in account name', () => {
 
 test('login page switches between signup and sign-in copy', () => {
   const a = setup(); a.route('login');
-  assert.match(a.output(), /ساخت حساب کاربری/);
+  assert.match(a.output(), /ثبت نام در اسپیک‌فلو/);
   assert.match(a.output(), /نام خانوادگی/);
   a.click('toggle-auth'); a.route('login');
-  assert.match(a.output(), /ورود به حساب کاربری/);
+  assert.match(a.output(), /ورود به اسپیک‌فلو/);
   assert.doesNotMatch(a.output(), /نام خانوادگی/);
 });
 
