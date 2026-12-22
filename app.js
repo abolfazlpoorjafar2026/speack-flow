@@ -102,9 +102,9 @@
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
-          <h1 class="app-page-title" tabindex="-1">${authMode === 'login' ? 'ورود' : 'ثبت نام'}</h1>
           <span class="auth-brand en">Speak<span>Flow</span></span>
-          <p>${authMode === 'login' ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'برای شروع یادگیری و ساخت حساب کاربری، اطلاعات زیر را وارد کنید.'}</p>
+          <h1 class="app-page-title" tabindex="-1">${authMode === 'login' ? 'ورود' : 'ثبت نام'}</h1>
+          <p>${authMode === 'login' ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'برای ساخت حساب کاربری اطلاعات زیر را وارد کنید.'}</p>
         </div>
         <form id="login-form" class="auth-form" novalidate>
           ${nameBlock}
@@ -112,7 +112,7 @@
             <input id="auth-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" lang="en" autocomplete="tel-national" maxlength="11" required placeholder="شماره موبایل">
           </label>
           <div id="login-error" class="auth-error" role="status" hidden></div>
-          <button class="button auth-submit" type="submit">${authMode === 'login' ? 'دریافت کد ورود' : 'ثبت نام'}</button>
+          <button class="button auth-submit" type="submit">دریافت کد</button>
         </form>
         <p class="auth-switch">${authMode === 'login' ? '<span>حساب ندارید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ثبت نام</button>' : '<span>قبلاً ثبت‌نام کرده‌اید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ورود</button>'}</p>
       </div>

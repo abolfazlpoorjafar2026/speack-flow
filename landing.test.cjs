@@ -124,7 +124,9 @@ test('login page has no side panel, consent box or demo login and sits centered'
   assert.match(out, /class="auth-brand en">Speak<span>Flow<\/span>/);
   assert.doesNotMatch(out, /auth-kicker/);
   assert.ok(a.document.body.classList.contains('auth-screen'));
-  assert.ok(out.indexOf('app-page-title') < out.indexOf('auth-brand'), 'title sits above the SpeakFlow wordmark');
+  assert.ok(out.indexOf('auth-brand') < out.indexOf('app-page-title'), 'the SpeakFlow wordmark sits above the title');
+  assert.match(out, /برای ساخت حساب کاربری اطلاعات زیر را وارد کنید\./);
+  assert.match(out, /<button class="button auth-submit" type="submit">دریافت کد<\/button>/);
   assert.doesNotMatch(out, /پیامک می‌شود\. در این نسخه/);
 });
 

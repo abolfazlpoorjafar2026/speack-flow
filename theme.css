@@ -2717,3 +2717,20 @@ body.in-app .auth-page .auth-field input:focus{background-color:rgba(3,14,30,.76
   body.in-app .auth-page .auth-brand{font-size:26px}
   body.in-app .auth-page .auth-panel-head p{font-size:14.5px;margin-bottom:24px}
 }
+
+/* کارت ورود/ثبت‌نام: SpeakFlow تیتر بالا، دکمه مثل دکمهٔ هدر و کمی عرض بیشتر */
+body.in-app .auth-page.auth-page-single{width:min(480px,100%)}
+body.in-app .auth-page .auth-brand{font-size:clamp(36px,4vw,42px);letter-spacing:-1.4px;margin:0 0 6px}
+body.in-app .auth-page .auth-panel-head h1{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.5;margin:0 0 8px}
+body.in-app .auth-page .auth-panel-head p{font-size:15.5px;line-height:2;color:#B6C8DD;margin:0 0 30px}
+body.in-app .auth-page .auth-submit{
+  height:58px;border-radius:999px;font-size:18px;font-weight:900;word-spacing:.1em;
+  background:var(--sf-accent)!important;color:#0E3259!important;
+  box-shadow:0 4px 0 var(--sf-shadow)!important;
+  transition:background .18s,transform .18s,box-shadow .18s
+}
+body.in-app .auth-page .auth-submit:hover{background:#f4c542!important;color:#0E3259!important;box-shadow:0 6px 0 var(--sf-shadow)!important;transform:translateY(-2px)}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-brand{font-size:36px}
+  body.in-app .auth-page .auth-panel-head h1{font-size:22px}
+}
