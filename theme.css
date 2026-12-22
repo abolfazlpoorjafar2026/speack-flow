@@ -2322,7 +2322,7 @@ body:not(.in-app) #path .learn-tools-list span{
    سکشن «رضایت هنرجوها» (جایگزین «درباره ما») — کارت وسط‌چین با فلش
    ============================================================ */
 body:not(.in-app) #story{display:block;position:relative;border-top:0}
-body:not(.in-app) #story .testi-head{text-align:center;margin-bottom:34px}
+body:not(.in-app) #story .testi-head{text-align:center;margin-bottom:20px}
 body:not(.in-app) #story .testi-head .heading{
   margin:0;
   font-size:clamp(29px,3.5vw,46px);
@@ -2331,11 +2331,11 @@ body:not(.in-app) #story .testi-head .heading{
   line-height:1.5;
   word-spacing:.1em;
   color:#fff;
-  transform:translateY(-6px)
+  transform:translateY(-12px)
 }
 body:not(.in-app) #story .testi-box{
   display:grid;
-  grid-template-columns:auto minmax(0,760px) auto;
+  grid-template-columns:auto minmax(0,700px) auto;
   align-items:center;
   justify-content:center;
   gap:18px;
@@ -2345,7 +2345,7 @@ body:not(.in-app) #story .testi-box{
 body:not(.in-app) #story .testi-card{
   position:relative;
   display:grid;
-  padding:38px 34px 30px;
+  padding:30px 30px 24px;
   border-radius:26px;
   border:1px solid rgba(255,255,255,.13)!important;
   background:
