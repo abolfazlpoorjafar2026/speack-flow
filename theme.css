@@ -2252,7 +2252,7 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
 /* کارت «امکانات همراه یادگیری» — جایگزین کارت پیشرفت، همان شیشهٔ آبی نوار امکانات ما */
 body:not(.in-app) #path .learn-tools{
   max-width:960px;
-  margin:52px auto 0;
+  margin:68px auto 0;
   padding:14px 30px 15px;
   border-radius:26px;
   border:1px solid rgba(255,255,255,.13)!important;
