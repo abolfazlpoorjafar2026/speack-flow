@@ -1986,11 +1986,3 @@ body:not(.in-app) #path .path-cta .text-link{font-size:16px;color:var(--sf-accen
   body:not(.in-app) #path .station,body:not(.in-app) #path .path-cta .button{transition:none}
   body:not(.in-app) #path .station:hover,body:not(.in-app) #path .path-cta .button:hover{transform:none}
 }
-
-/* رنگ کارت‌های ایستگاه‌ها دقیقاً مثل کارت‌های دغدغه و نوار امکانات ما */
-body:not(.in-app) #path .station{
-  background:
-    radial-gradient(96px at 0 calc(100% + 6px),var(--sf-accent) 0 44px,rgba(244,197,66,0) 45px),
-    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
-    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important
-}
