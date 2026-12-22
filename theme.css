@@ -2453,3 +2453,23 @@ body:not(.in-app) .plans .plan:nth-child(2):hover{
   transform:none!important;
   transition:none!important
 }
+
+/* سکشن سوالات متداول: تیتر وسط‌چین بالا با ظاهر تیتر «امکانات ما» و سوالات زیر آن */
+body:not(.in-app) .faq-layout{display:block}
+body:not(.in-app) .faq-head{text-align:center;margin:0 auto 36px}
+body:not(.in-app) .faq-head .heading{
+  margin:0;
+  font-size:clamp(29px,3.5vw,46px);
+  font-weight:900;
+  letter-spacing:-.9px;
+  line-height:1.5;
+  word-spacing:.1em;
+  color:#fff;
+  transform:translateY(-6px)
+}
+body:not(.in-app) .faq-list{max-width:860px;margin-inline:auto}
+body:not(.in-app) .faq-layout .last-cta{grid-column:auto;margin-top:44px}
+@media(max-width:760px){
+  body:not(.in-app) .faq-head{margin-bottom:26px}
+  body:not(.in-app) .faq-head .heading{font-size:clamp(29px,3.5vw,46px)}
+}

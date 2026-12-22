@@ -593,6 +593,10 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.ok(plans.indexOf('همهٔ امکانات پلن رایگان') < plans.indexOf('دسترسی به تمام آموزش‌ها') && plans.indexOf('دسترسی به تمام آموزش‌ها') < plans.indexOf('پلنر زبان و سیستم تمرین'), 'full access is the second Pro item');
   assert.equal([...plans.matchAll(/class="plan"/g)].length, 2);
   assert.doesNotMatch(plans, /Basic|Medium/, 'the retired plans are gone');
+  const faq = html.slice(html.indexOf('id="faq"'), html.indexOf('</main>'));
+  assert.ok(faq.includes('<div class="faq-head"><h2 class="heading" id="faq-title">سوالات متداول</h2></div>'), 'the FAQ heading is the centered «سوالات متداول» title');
+  assert.doesNotMatch(faq, /چند سؤال که|شاید تو هم داشته باشی/, 'the old right-side FAQ headline is gone');
+  assert.ok(faq.indexOf('id="faq-title"') < faq.indexOf('class="faq-list"'), 'the questions sit below the title');
 });
 
 test('landing styling is scoped, responsive and motion-safe', () => {
