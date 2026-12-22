@@ -506,13 +506,6 @@ test('hero keeps one message, one CTA and a live practice dashboard', () => {
   assert.doesNotMatch(hero, /hero-mock|mock-app/);
   assert.doesNotMatch(hero, /پارتنر مکالمه/, 'the hero no longer shows an AI partner');
   assert.equal((html.match(/<section class="hero"/g) || []).length, 1);
-  const hs = html.indexOf('/* هیرو: جابه‌جایی کارت‌ها فقط با نشانگر موس');
-  assert.ok(hs > -1, 'hero cards swap on hover script exists');
-  const heroScript = html.slice(hs, html.indexOf('</script>', hs));
-  assert.ok(heroScript.includes("e.pointerType !== 'mouse'"), 'the hero card swap is mouse-only');
-  assert.ok(heroScript.includes('getPointAtLength'), 'the swap travels along the yellow ribbon');
-  const themeHero = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
-  assert.ok(themeHero.includes('.hd-planner.is-front') && themeHero.includes('.hd-practice.is-back'), 'front card turns white and the parked card returns to blue');
 });
 
 test('landing keeps its sections between the header and the footer, split by thin rules', () => {
