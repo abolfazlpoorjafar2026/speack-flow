@@ -2370,12 +2370,12 @@ body:not(.in-app) #story .testi-dots{grid-area:2/1;display:flex;justify-content:
 body:not(.in-app) #story .testi-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:background .3s,transform .3s}
 body:not(.in-app) #story .testi-dot.is-on{background:var(--sf-accent);transform:scale(1.2);box-shadow:0 0 8px rgba(244,197,66,.6)}
 body:not(.in-app) #story .testi-arrow{
-  flex:0 0 auto;width:70px;height:70px;display:grid;place-items:center;
-  padding:0;cursor:pointer;color:#FFD75E;
+  flex:0 0 auto;width:110px;height:110px;display:grid;place-items:center;
+  padding:0;cursor:pointer;color:#FFD23F;
   background:none;border:0;border-radius:0;box-shadow:none;
   transition:transform .2s,color .3s,filter .3s
 }
-body:not(.in-app) #story .testi-arrow svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+body:not(.in-app) #story .testi-arrow svg{width:80px;height:80px;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 body:not(.in-app) #story .testi-arrow:hover{transform:scale(1.1);color:#FFD75E;filter:drop-shadow(0 0 10px rgba(244,197,66,.55))}
 body:not(.in-app) #story .testi-arrow:focus-visible{outline:2px solid var(--sf-accent);outline-offset:3px}
 @media(max-width:760px){
@@ -2384,8 +2384,8 @@ body:not(.in-app) #story .testi-arrow:focus-visible{outline:2px solid var(--sf-a
   body:not(.in-app) #story .testi-card{padding:22px 16px 18px;border-radius:22px}
   body:not(.in-app) #story .testi-name{font-size:20px}
   body:not(.in-app) #story .testi-text{font-size:17px;line-height:1.95}
-  body:not(.in-app) #story .testi-arrow{width:42px;height:42px}
-  body:not(.in-app) #story .testi-arrow svg{width:28px;height:28px}
+  body:not(.in-app) #story .testi-arrow{width:56px;height:56px}
+  body:not(.in-app) #story .testi-arrow svg{width:44px;height:44px}
 }
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) #story .testi-slide,body:not(.in-app) #story .testi-arrow,body:not(.in-app) #story .testi-dot{transition:none!important}
