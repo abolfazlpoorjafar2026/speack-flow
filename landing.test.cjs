@@ -558,7 +558,8 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(path, /class="vstation" data-status="current"/, 'the current stage is marked');
   assert.equal((path.match(/data-status="locked"/g) || []).length, 5, 'the other stages start locked');
   assert.match(path, /در حال یادگیری/);
-  assert.match(path, /قفل‌شده/);
+  assert.doesNotMatch(path, /<small>قفل‌شده<\/small>/, 'locked stations show no status caption');
+  assert.doesNotMatch(path, /vstation-btn is-active/, 'no station is highlighted until the user hovers or clicks');
   assert.match(path, /class="stage-panel"/, 'the details panel sits beside the road');
   assert.match(path, /data-stage-title>گرامر پایه</, 'stage one is shown by default');
   for (const item of ['قوانین اصلی گرامر', 'ساختار جملات ساده', 'کاربردهای روزمره']) assert.ok(path.includes(item), item);

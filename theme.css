@@ -2066,10 +2066,11 @@ body:not(.in-app) #path .vstation-glyph{
 body:not(.in-app) #path .vstation-glyph svg{display:block;width:100%;height:100%}
 body:not(.in-app) #path .vstation-num{
   flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
-  background:var(--sf-accent);color:#0F3666;
+  box-sizing:border-box;
+  background:rgba(15,54,102,.85);color:#DCE7F3;border:2px solid rgba(255,255,255,.22);
   font-family:Peyda,sans-serif;font-size:18px;font-weight:900;line-height:1;
-  box-shadow:0 0 0 3px rgba(244,197,66,.2),0 6px 14px -6px rgba(0,0,0,.7);
-  transition:transform .3s,box-shadow .3s,background .3s,color .3s
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.7);
+  transition:transform .3s,box-shadow .3s,background .3s,color .3s,border-color .3s
 }
 body:not(.in-app) #path .vstation-label{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;direction:rtl;
@@ -2083,7 +2084,7 @@ body:not(.in-app) #path .vstation-label small{font-size:12px;font-weight:600;lin
 
 /* وضعیت مراحل: قفل‌شده / در حال یادگیری / تکمیل‌شده */
 body:not(.in-app) #path .vstation[data-status="locked"] .vstation-platform{filter:saturate(.85) brightness(.86)}
-body:not(.in-app) #path .vstation[data-status="locked"] .vstation-num{background:rgba(15,54,102,.85);color:var(--sf-accent);border:2px solid rgba(244,197,66,.6);box-shadow:none}
+body:not(.in-app) #path .vstation[data-status="locked"] .vstation-num{background:rgba(15,54,102,.85);color:#A9BED6;border:2px solid rgba(255,255,255,.16);box-shadow:none}
 body:not(.in-app) #path .vstation[data-status="locked"] .vstation-label strong{color:#DCE7F3}
 body:not(.in-app) #path .vstation[data-status="done"] .vstation-num{background:var(--sf-accent);color:#0F3666}
 
@@ -2101,12 +2102,7 @@ body:not(.in-app) #path .vstation-btn.is-active .vstation-num{
   background:var(--sf-accent);color:#0F3666;border-color:transparent;transform:scale(1.1);
   box-shadow:0 0 0 4px rgba(244,197,66,.25),0 0 20px rgba(244,197,66,.55)
 }
-body:not(.in-app) #path .vstation-btn.is-active .vstation-label{
-  border-color:rgba(244,197,66,.55);background:rgba(15,54,102,.8);
-  box-shadow:0 10px 26px -14px rgba(0,0,0,.8)
-}
-body:not(.in-app) #path .vstation-btn.is-active .vstation-label strong{color:#fff}
-body:not(.in-app) #path .vstation-btn.is-active .vstation-label small{color:var(--sf-accent)}
+body:not(.in-app) #path .vstation-btn.is-active .vstation-label{background:rgba(15,54,102,.8);box-shadow:0 10px 26px -14px rgba(0,0,0,.8)}
 body:not(.in-app) #path .vstation-btn.is-selected .vstation-num{animation:sfNumPulse 2.6s ease-in-out infinite}
 @keyframes sfNumPulse{
   0%,100%{box-shadow:0 0 0 4px rgba(244,197,66,.22),0 0 16px rgba(244,197,66,.4)}
