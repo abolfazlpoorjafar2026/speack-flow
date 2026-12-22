@@ -524,6 +524,11 @@ test('landing keeps its sections between the header and the footer, split by thi
   assert.equal((strip.match(/class="strip-item"/g) || []).length, 18, 'six features repeated three times for a seamless loop');
   assert.doesNotMatch(strip, /پارتنر هوش مصنوعی|۹ ?ماه/, 'the strip no longer advertises the old product');
   assert.doesNotMatch(main, /value-lab/, 'the extra demo section is gone');
+  const story = main.slice(main.indexOf('id="story"'), main.indexOf('id="plans"'));
+  assert.match(story, /id="story-title">رضایت هنرجوها<\/h2>/, 'the story section became student testimonials');
+  assert.equal((story.match(/class="testi-slide/g) || []).length, 3, 'three testimonial cards');
+  assert.equal((story.match(/class="testi-arrow /g) || []).length, 2, 'two arrows switch the cards');
+  assert.doesNotMatch(story, /علاقه به زبان|بنیان‌گذار SpeakFlow<\/p>/, 'the old founder story is gone');
   assert.doesNotMatch(main, /پارتنر هوش مصنوعی|پارتنر مکالمه/, 'no AI partner claim survives');
   assert.doesNotMatch(main, /۹ ?ماه/, 'the path is not nine months any more');
 });
