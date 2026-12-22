@@ -102,8 +102,8 @@
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
+          <h1 class="app-page-title" tabindex="-1">${authMode === 'login' ? 'ورود' : 'ثبت نام'}</h1>
           <span class="auth-brand en">Speak<span>Flow</span></span>
-          <h1 class="app-page-title" tabindex="-1">${authMode === 'login' ? 'ورود به اسپیک‌فلو' : 'ثبت نام در اسپیک‌فلو'}</h1>
           <p>${authMode === 'login' ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'برای شروع یادگیری و ساخت حساب کاربری، اطلاعات زیر را وارد کنید.'}</p>
         </div>
         <form id="login-form" class="auth-form" novalidate>
