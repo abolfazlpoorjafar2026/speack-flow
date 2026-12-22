@@ -2495,7 +2495,7 @@ body:not(.in-app) .final-banner{
   isolation:isolate;
   overflow:hidden;
   margin-top:44px;
-  padding:clamp(34px,4.5vw,52px) clamp(20px,4vw,56px);
+  padding:clamp(30px,4vw,44px) clamp(20px,4vw,56px);
   border-radius:30px;
   text-align:center;
   border:1px solid rgba(130,175,235,.24);
@@ -2550,7 +2550,7 @@ body:not(.in-app) .final-banner p{
   color:#C6D7EB
 }
 body:not(.in-app) .final-banner .button[data-start]{
-  margin-top:26px;
+  margin-top:22px;
   min-height:66px!important;
   min-width:240px;
   padding:0 64px!important;
