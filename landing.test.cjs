@@ -597,7 +597,7 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.ok(faq.includes('<div class="faq-head"><h2 class="heading" id="faq-title">سوالات متداول</h2></div>'), 'the FAQ heading is the centered «سوالات متداول» title');
   assert.doesNotMatch(faq, /چند سؤال که|شاید تو هم داشته باشی/, 'the old right-side FAQ headline is gone');
   assert.ok(faq.indexOf('id="faq-title"') < faq.indexOf('class="faq-list"'), 'the questions sit below the title');
-  assert.ok(faq.includes('<div class="final-banner"><h2>سفر یادگیری انگلیسی رو<br>از امروز <span class="hl">شروع کن!</span></h2>'), 'the closing banner carries the new headline with highlighted شروع کن');
+  assert.ok(faq.includes('<div class="final-banner"><h2>سفر یادگیری انگلیسی رو از امروز <span class="hl">شروع کن!</span></h2>'), 'the closing banner carries the new headline with highlighted شروع کن');
   assert.ok(faq.includes('از اولین قدم تا مکالمه واقعی، با یک مسیر مشخص و تمرین هدفمند پیش برو.'), 'the closing banner carries the description');
   assert.ok(faq.includes('<button class="button" data-start>شروع رایگان</button></div></section>'), 'the closing banner ends with the free start button');
   assert.ok(!faq.includes('class="last-cta"'), 'the old closing CTA box is replaced');
