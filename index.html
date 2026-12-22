@@ -31,7 +31,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
   <link rel="stylesheet" href="app.css?v=41">
-  <link rel="stylesheet" href="theme.css?v=282">
+  <link rel="stylesheet" href="theme.css?v=283">
 </head>
 <body>
   <a href="#main" class="skip-link" style="position:absolute;inset-inline-start:16px;top:-70px;z-index:100;background:white;color:#0f3666;padding:10px" onfocus="this.style.top='10px'" onblur="this.style.top='-70px'">رفتن به محتوای اصلی</a>
@@ -401,19 +401,19 @@
       if (!main) return;
       var groups = [
         ['#problem .problem-head', 0],
-        ['#problem .problem', 80],
+        ['#problem .problem', 110],
         ['#features .strip-head', 0],
-        ['#features .strip-panel', 80],
+        ['#features .strip-panel', 110],
         ['#path .path-head', 0],
-        ['#path .stage-panel', 80],
-        ['#path .learn-tools', 160],
+        ['#path .stage-panel', 110],
+        ['#path .learn-tools', 200],
         ['#story .testi-head', 0],
-        ['#story .testi-card', 80],
+        ['#story .testi-card', 110],
         ['#plans .plans-head', 0],
-        ['#plans .plan', 100],
+        ['#plans .plan', 130],
         ['#faq .faq-head', 0],
-        ['#faq .faq-list details', 70],
-        ['#faq .final-banner', 90]
+        ['#faq .faq-list details', 95],
+        ['#faq .final-banner', 120]
       ];
       var items = [];
       groups.forEach(function (g) {
@@ -439,7 +439,7 @@
   <script>
     /* اگر مرورگر نسخهٔ کش‌شدهٔ قدیمی صفحه را نشان دهد، خودش نسخهٔ تازه را باز می‌کند */
     (function () {
-      var v = '282';
+      var v = '283';
       fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) {
