@@ -539,13 +539,16 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   const navBlock = header.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
   const labels = [...navBlock.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
     .map(m => m[2].replace(/<[^>]+>/g, '').trim());
-  assert.deepEqual(labels, ['تجربهٔ یادگیری', 'مسیر یادگیری', 'محصولات', 'درباره ما']);
+  assert.deepEqual(labels, ['امکانات', 'مسیر یادگیری', 'پلن‌ها', 'درباره ما', 'سوالات متداول']);
   assert.doesNotMatch(navBlock, /<svg /, 'nav items are text-only');
   assert.doesNotMatch(header, /class="header-signin"/, 'the bar carries a single call to action');
   assert.match(header, /class="button header-action" data-start>شروع رایگان/);
   assert.match(header, /id="menu-toggle"/);
   assert.match(header, /class="brand-name en">SpeakFlow<\/span>/);
   assert.match(html.slice(html.indexOf('<footer')), /href="#\/login"/, 'sign-in stays reachable from the footer');
+  assert.ok(header.includes('<a href="#features">امکانات</a>'), 'امکانات links to the features section');
+  assert.ok(header.includes('<a href="#faq">سوالات متداول</a>'), 'سوالات متداول links to the FAQ');
+  assert.ok(header.includes('<a href="#">درباره ما</a>'), 'درباره ما is left empty for now');
   const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
   assert.ok(!footer.includes('footer-social') && !footer.includes('instagram.com') && !footer.includes('t.me/'), 'the Instagram and Telegram links are removed from the footer');
   assert.ok(!footer.includes('footer-bottom') && !footer.includes('footer-note'), 'everything below the footer rule is replaced');
