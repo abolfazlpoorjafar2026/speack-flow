@@ -17,7 +17,6 @@
   let supportDraft = false;
   let privacyConfirm = false;
   let viewStage = state.stage;
-  let onboardStep = 0;
   let screen = 'dashboard';
   const iconPaths = {
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
@@ -37,7 +36,7 @@
   };
   const icon = name => `<svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.lesson}</svg>`;
   const visualGroups = {
-    onboarding: ['01', 'شروع از خودت', 'START YOUR FLOW', 'roadmap'], login: ['02', 'یه شروع ساده', 'WELCOME TO YOUR SPACE', 'login'], verify: ['03', 'ورود به مسیر', 'ONE STEP CLOSER', 'privacy'],
+    login: ['01', 'یه شروع ساده', 'WELCOME TO YOUR SPACE', 'login'], verify: ['02', 'ورود به مسیر', 'ONE STEP CLOSER', 'privacy'],
     dashboard: ['01', 'فضای یادگیری تو', 'YOUR DAILY FLOW', 'dashboard'], roadmap: ['02', 'نقشهٔ راه تو', 'THE BIG PICTURE', 'roadmap'], lesson: ['03', 'از فهمیدن تا تمرین', 'LEARN IT. USE IT.', 'lesson'], planner: ['04', 'پلنر زبان', 'YOUR LANGUAGE PLANNER', 'planner'], progress: ['07', 'قدم‌های خودت', 'YOUR JOURNEY SO FAR', 'progress'],
     subscription: ['08', 'انتخاب همراه مسیر', 'CHOOSE YOUR PACE', 'subscription'], checkout: ['09', 'روشن و بدون ابهام', 'BEFORE YOU CONTINUE', 'subscription'], payment: ['10', 'وضعیت سفارش تو', 'YOUR ORDER STATUS', 'privacy'], parent: ['11', 'همراهِ یادگیری', 'SUPPORT THEIR JOURNEY', 'privacy'], assessment: ['12', 'وقت به‌کاربردنه', 'PUT IT INTO PRACTICE', 'lesson'], result: ['13', 'بازخورد برای ادامه', 'YOUR NEXT CHAPTER', 'progress'], settings: ['14', 'متناسب با روز تو', 'MAKE IT YOURS', 'settings'], support: ['15', 'تنها نمی‌مونی', 'HERE TO HELP', 'support'], privacy: ['16', 'انتخاب با خودته', 'YOUR SPACE. YOUR CHOICE.', 'privacy'], terms: ['18', 'شرایط استفاده', 'TERMS OF USE', 'privacy'], completion: ['17', 'مسیرت رو ببین', 'LOOK HOW FAR YOU CAME', 'complete']
   };
@@ -60,7 +59,7 @@
   const current = () => state.session ? C.topics[state.session.id] : null;
   const topicFor = id => C.topics[id] || null;
   const navItems = [['dashboard', 'امروز من'], ['roadmap', 'مسیر یادگیری'], ['planner', 'پلنر'], ['progress', 'پیشرفت من'], ['subscription', 'اشتراک من'], ['profile', 'پروفایل من'], ['founder', 'بنیان‌گذار'], ['settings', 'تنظیمات'], ['support', 'پشتیبانی']];
-  const labels = { profile: 'پروفایل هنرجو', founder: 'بنیان‌گذار', onboarding: 'شروع مسیر', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
+  const labels = { profile: 'پروفایل هنرجو', founder: 'بنیان‌گذار', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
   function field(label, name, options, value) { return `<label class="app-field">${label}<select name="${name}">${options.map(([v, t]) => `<option value="${v}" ${value === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`; }
   const interestField = () => field('کدوم موقعیت برات جذاب‌تره؟', 'interest', Object.entries(C.previewTopics).map(([k, v]) => [k, v.title]), state.preferences.interest);
   const goalField = () => field('بیشتر برای چی زبان می‌خونی؟', 'goal', [['daily', 'استفاده در زندگی روزمره'], ['travel', 'سفر و آشنایی با آدم‌ها'], ['work', 'کار و آیندهٔ شغلی']], state.preferences.goal);
@@ -92,39 +91,7 @@
     return `<div class="strength-split"><div><span class="split-label">مرور شده</span><ul class="split-list">${strong.length ? strong.join('') : '<li class="is-muted">هنوز چیزی مرور نشده</li>'}</ul></div><div><span class="split-label">در انتظار مرور</span><ul class="split-list">${weak.length ? weak.join('') : '<li class="is-muted">چیزی منتظر مرور نیست</li>'}</ul></div></div>`;
   }
 
-  /* ---------- onboarding / auth ---------- */
-  const onboardQuestions = [
-    { key: 'goal', title: 'این مسیر رو برای چی می‌خوای؟', hint: 'با جوابت، مثال‌های تمرین رو به زندگی خودت نزدیک‌تر می‌کنیم.', options: [['daily', 'برای زندگی روزمره'], ['travel', 'برای سفر و آشنا شدن'], ['work', 'برای کار و آینده']] },
-    { key: 'experience', title: 'الان با انگلیسی چطوری؟', hint: 'این تعیین سطح نیست؛ فقط می‌خوایم از جای درست شروع کنی.', options: [['new', 'تازه شروع کردم'], ['some', 'قبلاً خوندم، کم تمرین کردم'], ['practice', 'می‌فهمم، می‌خوام حرف بزنم']] },
-    { key: 'interest', title: 'دوست داری دربارهٔ چی تمرین کنی؟', hint: 'اولین موقعیت‌های تمرینت از همین‌جا انتخاب می‌شن.', options: [['cafe', 'سفارش توی کافه'], ['film', 'حرف‌زدن دربارهٔ فیلم'], ['travel', 'پیدا کردن مسیر']] }
-  ];
-  function onboarding() {
-    const step = onboardStep;
-    const q = onboardQuestions[step];
-    const chosen = state.preferences[q.key];
-    const pct = Math.round((step + 1) / onboardQuestions.length * 100);
-    const isLast = step === onboardQuestions.length - 1;
-    return `<div class="onboard-shell">
-      <div class="onboard-top">
-        <form id="onboarding-form" class="onboard-form">
-          <div class="onboard-progress">
-            <div class="onboard-bar"><span style="width:${pct}%"></span></div>
-            <span class="onboard-count">${faDigits(step + 1)} از ${faDigits(onboardQuestions.length)}</span>
-          </div>
-          <div class="onboard-body">
-            <p class="onboard-eyebrow">شروع مسیر خودت</p>
-            <h1 class="onboard-title" tabindex="-1">${esc(q.title)}</h1>
-            <p class="onboard-hint">${esc(q.hint)}</p>
-            <div class="onboard-options" role="radiogroup" aria-label="${esc(q.title)}">${q.options.map(([value, label]) => `<button type="button" class="onboard-choice ${chosen === value ? 'is-on' : ''}" role="radio" aria-checked="${chosen === value}" data-action="onboard-pick" data-key="${q.key}" data-value="${value}"><span class="choice-mark" aria-hidden="true"></span><span>${label}</span></button>`).join('')}</div>
-          </div>
-          <div class="onboard-actions">
-            ${step > 0 ? '<button type="button" class="onboard-back" data-action="onboard-back">قبلی</button>' : '<span></span>'}
-            <button type="submit" class="onboard-next">${isLast ? 'شروع کنیم' : 'ادامه'}<span aria-hidden="true">←</span></button>
-          </div>
-        </form>
-      </div>
-    </div>`;
-  }
+  /* ---------- auth ---------- */
   function login() {
     const nameBlock = authMode === 'login'
       ? `<p class="auth-hint">با شمارهٔ موبایل و کد پیامکی وارد حساب خود شوید.</p>`
@@ -583,20 +550,20 @@
     return `<div class="app-narrow">${head('قواعد استفاده از SpeakFlow.', 'پیش‌نویس شرایط استفاده برای نسخهٔ نمایشی؛ پیش از عرضهٔ تجاری باید با مشاور حقوقی بازبینی شود.')}<div class="app-card"><ul class="app-list"><li><h3>این نسخه نمایشی است</h3><p>ورود، پرداخت و پیامک در این نسخه واقعی نیستن. هیچ مبلغی کم نمی‌شه و داده‌ای به سرور ارسال نمی‌شه.</p></li><li><h3>مسیر یادگیری</h3><p>شش ماه در شش مرحله و سه سطح Silver، Gold و Diamond. پیشرفت به تمرین و استمرار خودت بستگی داره؛ SpeakFlow تسلط تضمینی یا نتیجهٔ شغلی وعده نمی‌ده.</p></li><li><h3>پرداخت و دسترسی</h3><p>اشتراک فقط ماهانه‌ست؛ پلن Free رایگانه و پلن Pro ماهانه پرداخت می‌شه. تمدید خودکار وجود نداره. شرایط دقیق استرداد پیش از عرضهٔ نهایی اعلام می‌شه.</p></li><li><h3>حساب و داده</h3><p>ثبت‌های پلنر زبان و پیشرفت تو مال خودته. پرداخت‌کننده، مثلاً والد، با پرداخت مالک داده‌های خصوصی تو نمی‌شه.</p></li><li><h3>استفادهٔ منصفانه</h3><p>محتوای مسیر برای یادگیری شخصیه. بازفروش یا انتشار محتوا مجاز نیست.</p></li><li><h3>تغییر شرایط</h3><p>اگر این شرایط عوض بشه، نسخهٔ تازه روی همین صفحه منتشر می‌شه.</p></li></ul>${note('این متن پیش‌نویس است و جای بازبینی حقوقی را نمی‌گیرد.')}<div class="app-actions">${link('حریم خصوصی', 'privacy', 'outline')}${link('پشتیبانی', 'support', 'outline')}</div></div></div>`;
   }
 
-  const pages = { profile, founder, onboarding, login, verify, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
+  const pages = { profile, founder, login, verify, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
 
   function render() {
     let route = location.hash.startsWith('#/') ? location.hash.slice(2).split('?')[0] : '';
     if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
+    if (route === 'onboarding') { if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login'); return; }
     if (!pages[route]) { go('dashboard'); return; }
-    const publicPages = ['onboarding', 'login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap'];
+    const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap'];
     if (!signedIn && !publicPages.includes(route)) { destination = route; authMode = 'login'; go('login'); return; }
     landing.hidden = true; shell.hidden = false; document.body.classList.add('in-app');
     screen = route;
     shell.setAttribute('data-screen', route);
     document.title = labels[route] + ' | SpeakFlow';
     const pageContent = pages[route]();
-    if (route === 'onboarding') { shell.innerHTML = pageContent; window.scrollTo(0, 0); bindForms(); return; }
     const authLayout = route === 'login' || route === 'verify';
     const content = pageContent.includes('app-page-title') ? pageContent : head(labels[route], 'قدم بعدی رو از همین‌جا انتخاب کن.') + pageContent;
     if (authLayout) { shell.innerHTML = `<div class="auth-shell">${pageContent}</div>`; window.scrollTo(0, 0); bindForms(); return; }
@@ -632,15 +599,6 @@
       const code = String(new FormData(event.target).get('code') || '').replace(/[^0-9]/g, '');
       if (code && code.length !== 6) { authStatus = 'کد باید شش رقم باشد.'; render(); return; }
       signedIn = true; save(); go(destination);
-    });
-    $('#onboarding-form')?.addEventListener('change', event => { if (['goal', 'experience', 'interest'].includes(event.target.name)) { state.preferences[event.target.name] = event.target.value; save(); } });
-    $('#onboarding-form')?.addEventListener('submit', event => {
-      event.preventDefault();
-      const q = onboardQuestions[onboardStep];
-      const answer = event.target?.values?.[q.key] ?? state.preferences[q.key];
-      state.preferences[q.key] = answer; save();
-      if (onboardStep < onboardQuestions.length - 1) { onboardStep++; render(); return; }
-      onboardStep = 0; authMode = 'signup'; destination = 'dashboard'; go('login');
     });
     $('#settings-form')?.addEventListener('submit', event => { event.preventDefault(); const d = new FormData(event.target); for (const key of ['goal', 'interest', 'minutes']) state.preferences[key] = d.get(key); state.preferences.reminder = d.has('reminder'); save(); $('#settings-feedback').innerHTML = note('ترجیح‌هات در همین مرورگر ذخیره شد.', 'success'); });
     $('#support-form')?.addEventListener('submit', event => { event.preventDefault(); supportDraft = true; $('#support-feedback').innerHTML = note('پیش‌نمایش درخواست آماده شد؛ ارسال واقعی انجام نشده. برای اتصال پشتیبانی به سرویس نیاز داریم.', 'success'); });
@@ -696,9 +654,7 @@
   }
 
   const handlers = {
-    'onboard-pick': el => { const k = el.dataset.key, v = el.dataset.value; if (k) state.preferences[k] = v; save(); render(); },
-    'onboard-back': () => { if (onboardStep > 0) { onboardStep--; render(); } },
-    'submit-onboarding': () => {}, 'submit-settings': () => {}, 'submit-recall': () => {}, 'submit-support': () => {},
+    'submit-settings': () => {}, 'submit-recall': () => {}, 'submit-support': () => {},
     'submit-entry': () => {}, 'submit-practice': () => {}, 'submit-review': () => {}, 'submit-day': () => {},
     'toggle-auth': () => { authMode = authMode === 'login' ? 'signup' : 'login'; authStatus = ''; render(); },
     'demo-login': () => { authProfile = { name: 'حساب نمایشی', phone: '' }; signedIn = true; save(); go(destination); },
@@ -729,11 +685,11 @@
     remedial: () => { assessmentChoice = null; viewStage = state.stage; go('roadmap'); },
     logout: () => { signedIn = false; destination = 'dashboard'; go('login'); },
     'request-delete': () => { privacyConfirm = true; render(); }, 'cancel-delete': () => { privacyConfirm = false; render(); },
-    'confirm-delete': () => { try { localStorage.removeItem('speakflow-preview-v1'); } catch (_) {} state = C.initial(); signedIn = false; privacyConfirm = false; plannerTab = 'entry'; plannerMessage = ''; reviewMessage = ''; assessmentChoice = null; viewStage = 0; go('onboarding'); }
+    'confirm-delete': () => { try { localStorage.removeItem('speakflow-preview-v1'); } catch (_) {} state = C.initial(); signedIn = false; privacyConfirm = false; plannerTab = 'entry'; plannerMessage = ''; reviewMessage = ''; assessmentChoice = null; viewStage = 0; authMode = 'signup'; destination = 'dashboard'; go('login'); }
   };
   shell.addEventListener('click', event => { const el = event.target.closest('[data-action]'); if (!el) return; const handler = handlers[el.dataset.action]; if (handler) handler(el); });
   document.querySelectorAll('[data-start]').forEach(button => button.addEventListener('click', () => {
-    destination = 'dashboard'; go(signedIn ? 'dashboard' : 'onboarding');
+    destination = 'dashboard'; if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login');
   }));
   const menu = $('#main-nav'); const menuToggle = $('#menu-toggle');
   function closeMenu() { menu.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); }

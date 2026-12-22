@@ -55,9 +55,9 @@ test('landing retains brand, slogan and real internal anchors; obsolete dialog r
   for (const file of ['app.js', 'flow.js', 'app.css']) assert.ok(html.includes(file));
 });
 
-test('all twenty-one product routes render; links, actions and IDs resolve', () => {
+test('all twenty product routes render; links, actions and IDs resolve', () => {
   const a = setup(); a.signIn();
-  assert.equal(Object.keys(a.pages).length, 21);
+  assert.equal(Object.keys(a.pages).length, 20);
   for (const route of Object.keys(a.pages)) {
     a.route(route);
     const output = a.output();
@@ -69,9 +69,11 @@ test('all twenty-one product routes render; links, actions and IDs resolve', () 
   }
 });
 
-test('all CTAs enter onboarding and protected deep links retain destination', () => {
+test('all CTAs enter signup and protected deep links retain destination', () => {
   const a = setup();
-  for (const button of a.starts) { button.fire('click'); assert.equal(a.location.hash, '/onboarding'); }
+  for (const button of a.starts) { button.fire('click'); assert.equal(a.location.hash, '/login'); }
+  a.route('login');
+  assert.match(a.output(), /ساخت حساب کاربری/);
   a.route('planner'); assert.equal(a.location.hash, '/login');
   a.route('login');
   const login = a.elements.get('#login-form');
@@ -86,34 +88,17 @@ test('all CTAs enter onboarding and protected deep links retain destination', ()
   assert.equal(a.location.hash, '/planner');
 });
 
-test('onboarding asks one question per step, records each choice and keeps the stage at Silver', () => {
-  const a = setup(); a.route('onboarding');
-  const first = a.output();
-  assert.match(first, /class="onboard-shell"/);
-  assert.match(first, /۱ از ۳/);
-  assert.equal([...first.matchAll(/class="onboard-choice/g)].length, 3);
-  assert.doesNotMatch(first, /class="app-card"/);
-  assert.match(first, /برای زندگی روزمره/);
-  assert.match(first, /برای سفر و آشنا شدن/);
-  assert.match(first, /برای کار و آینده/);
-  a.click('onboard-pick', { key: 'goal', value: 'work' });
-  assert.equal(a.state().preferences.goal, 'work');
-  assert.match(a.output(), /is-on/);
-  let form = a.elements.get('#onboarding-form'); form.values = { goal: 'work' };
-  form.fire('submit', { target: form });
-  assert.match(a.output(), /۲ از ۳/);
-  a.click('onboard-pick', { key: 'experience', value: 'new' });
-  form = a.elements.get('#onboarding-form'); form.values = { experience: 'new' };
-  form.fire('submit', { target: form });
-  assert.match(a.output(), /۳ از ۳/);
-  assert.match(a.output(), /شروع کنیم/);
-  a.click('onboard-pick', { key: 'interest', value: 'film' });
-  form = a.elements.get('#onboarding-form'); form.values = { interest: 'film' };
-  form.fire('submit', { target: form });
-  assert.equal(a.state().preferences.interest, 'film');
-  assert.equal(a.state().preferences.goal, 'work');
-  assert.equal(a.state().stage, 0);
-  assert.equal(a.state().plan, 'Free');
+test('the three-question onboarding screen is removed; start goes straight to signup', () => {
+  const a = setup();
+  assert.equal(a.pages.onboarding, undefined);
+  assert.equal(a.handlers['onboard-pick'], undefined);
+  assert.equal(a.handlers['onboard-back'], undefined);
+  a.starts[0].fire('click');
+  assert.equal(a.location.hash, '/login');
+  a.route('login');
+  assert.match(a.output(), /ساخت حساب کاربری/);
+  assert.doesNotMatch(a.output(), /onboard-|۱ از ۳/);
+  a.route('onboarding');
   assert.equal(a.location.hash, '/login');
 });
 
@@ -320,7 +305,7 @@ test('deletion requires confirmation, cancel keeps data, confirm clears local pr
   assert.equal(a.state().completed.length, 1); a.click('cancel-delete'); assert.equal(a.state().completed.length, 1);
   a.click('request-delete'); a.click('confirm-delete'); assert.equal(a.state().completed.length, 0);
   assert.equal(a.state().entries.length, 0);
-  assert.equal(a.stored.size, 0); assert.equal(a.location.hash, '/onboarding');
+  assert.equal(a.stored.size, 0); assert.equal(a.location.hash, '/login');
 });
 
 test('hero sample tabs still switch lesson previews and the mobile menu opens and closes', () => {
@@ -364,12 +349,6 @@ test('every product page has its own visual identity and accessible heading', ()
     if (route === 'login' || route === 'verify') {
       assert.match(a.output(), /class="auth-page/);
       assert.match(a.output(), /class="app-page-title" tabindex="-1"/);
-      assert.doesNotMatch(a.output(), /undefined|null/);
-      continue;
-    }
-    if (route === 'onboarding') {
-      assert.match(a.output(), /class="onboard-shell"/);
-      assert.match(a.output(), /class="onboard-title" tabindex="-1"/);
       assert.doesNotMatch(a.output(), /undefined|null/);
       continue;
     }
