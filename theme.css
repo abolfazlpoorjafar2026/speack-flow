@@ -2581,3 +2581,54 @@ body:not(.in-app) .final-banner .button[data-start]:hover{
 
 /* فوتر: نوار پایانی با کپی‌رایت در راست و لینک‌های قانونی در چپ */
 body:not(.in-app) .footer-copy{color:#c8d6e6;font-size:var(--t-xs)}
+
+/* هیرو: جابه‌جایی کارت‌ها با موس — کارتِ جلو سفید، کارتِ کناررفته آبی، حرکت روی نوار زرد */
+.hero-scene.is-ready .hd-panel{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease,color .35s ease}
+.hero-scene.is-ready .hd-head,
+.hero-scene.is-ready .pl-rows,
+.hero-scene.is-ready .pl-row,
+.hero-scene.is-ready .pl-ico,
+.hero-scene.is-ready .rv-body,
+.hero-scene.is-ready .rv-body p,
+.hero-scene.is-ready .rv-art,
+.hero-scene.is-ready .hd-body,
+.hero-scene.is-ready .ph-word,
+.hero-scene.is-ready .ph-meaning,
+.hero-scene.is-ready .act-list:before,
+.hero-scene.is-ready .act,
+.hero-scene.is-ready .act-label,
+.hero-scene.is-ready .act-ico{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease}
+
+/* کارت‌های آبی وقتی می‌آیند جلو: پایهٔ سفید */
+.hd-planner.is-front,
+.hd-vr.is-front{
+  background:#fff!important;
+  border-color:rgba(15,54,102,.08)!important;
+  box-shadow:0 26px 44px -20px rgba(0,0,0,.72),inset 0 0 0 1px rgba(15,54,102,.06)!important
+}
+.hd-planner.is-front .hd-head,
+.hd-vr.is-front .hd-head{background:#0F3666}
+.hd-planner.is-front .pl-rows{background:#fff}
+.hd-planner.is-front .pl-row{color:#0F3666;border-bottom-color:rgba(15,54,102,.1)}
+.hd-planner.is-front .pl-ico{color:#0F3666}
+.hd-vr.is-front .rv-body{background:#fff}
+.hd-vr.is-front .rv-body p{color:#0F3666}
+.hd-vr.is-front .rv-art{background:rgba(15,54,102,.06);border-radius:16px}
+
+/* کارت تمرین وقتی کنار می‌رود: همان رنگ آبی کارت‌های کناری */
+.hd-practice.is-back{
+  background:#123F74;
+  box-shadow:0 22px 40px -20px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,255,255,.13)
+}
+.hd-practice.is-back .hd-head{background:#0B2D58;padding:18px 26px;justify-content:flex-start}
+.hd-practice.is-back .hd-chip{display:none}
+.hd-practice.is-back .hd-title{font-size:28px}
+.hd-practice.is-back .hd-ic{width:36px;height:36px}
+.hd-practice.is-back .hd-body{padding:24px 27px 28px}
+.hd-practice.is-back .ph-word{color:#EAF1FA}
+.hd-practice.is-back .ph-meaning{color:#C9DBED}
+.hd-practice.is-back .ph-badge{background:rgba(244,197,66,.16);box-shadow:inset 0 0 0 1px rgba(244,197,66,.45)}
+.hd-practice.is-back .act-list:before{background:rgba(255,255,255,.14)}
+.hd-practice.is-back .act{border-bottom-color:rgba(255,255,255,.1)}
+.hd-practice.is-back .act-label{color:#EAF1FA}
+.hd-practice.is-back .act-ico{color:#EAF1FA}
