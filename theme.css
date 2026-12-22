@@ -2578,3 +2578,6 @@ body:not(.in-app) .final-banner .button[data-start]:hover{
   body:not(.in-app) .final-banner p{font-size:15px;line-height:1.95;margin-top:12px}
   body:not(.in-app) .final-banner .button[data-start]{margin-top:24px;min-height:56px!important;min-width:200px;font-size:18px!important;padding:0 44px!important}
 }
+
+/* فوتر: نوار پایانی با کپی‌رایت در راست و لینک‌های قانونی در چپ */
+body:not(.in-app) .footer-copy{color:#c8d6e6;font-size:var(--t-xs)}

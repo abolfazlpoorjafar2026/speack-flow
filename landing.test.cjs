@@ -546,6 +546,11 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   assert.match(header, /id="menu-toggle"/);
   assert.match(header, /class="brand-name en">SpeakFlow<\/span>/);
   assert.match(html.slice(html.indexOf('<footer')), /href="#\/login"/, 'sign-in stays reachable from the footer');
+  const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+  assert.ok(!footer.includes('footer-social') && !footer.includes('instagram.com') && !footer.includes('t.me/'), 'the Instagram and Telegram links are removed from the footer');
+  assert.ok(!footer.includes('footer-bottom') && !footer.includes('footer-note'), 'everything below the footer rule is replaced');
+  assert.ok(footer.includes('<span class="footer-copy"><span class="en" dir="ltr">©2026 SpeakFlow</span> تمامی حقوق محفوظ است</span>'), 'the copyright sits on the right of the bottom row');
+  assert.ok(footer.includes('<a href="#/privacy">حریم خصوصی</a><a href="#/terms">قوانین و مقررات</a>'), 'privacy and terms sit on the left of the bottom row');
 });
 
 test('learning path shows the winding six-stage roadmap with an interactive panel and the companion tools card', () => {
