@@ -511,7 +511,7 @@ test('hero keeps one message, one CTA and a live practice dashboard', () => {
 test('landing keeps its sections between the header and the footer, split by thin rules', () => {
   const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
   const sections = [...main.matchAll(/<section /g)].length;
-  assert.equal(sections, 7, 'hero, problem, features strip, path, plans, story, faq');
+  assert.equal(sections, 7, 'hero, problem, features strip, path, story, plans, faq');
   assert.doesNotMatch(main, /id="planner"|class="daily-box"/, 'the old experience (planner) section is removed');
   assert.equal((main.match(/class="rule"/g) || []).length, sections - 1);
   assert.doesNotMatch(main, /id="method"|class="section method"/, 'the method section is removed');
@@ -544,7 +544,7 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
 });
 
 test('learning path shows the winding six-stage roadmap with an interactive panel and the companion tools card', () => {
-  const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="plans"'));
+  const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="story"'));
   const stages = ['گرامر پایه', 'لغات', 'زمان‌ها', 'اصطلاحات', 'مکالمه', 'فیلم و سریال'];
   let at = -1;
   for (const st of stages) { const i = path.indexOf('<strong>' + st + '</strong>', at + 1); assert.ok(i > at, 'stage order: ' + st); at = i; }
@@ -577,7 +577,7 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(theme, /#path \.vroad\{grid-column:2/, 'desktop keeps the road on the left');
   assert.match(theme, /#path \.stage-panel\{grid-column:1/, 'and the details panel on the right');
   assert.match(theme, /#path \.vstation:nth-child\(odd\)/, 'stations alternate along the winding road');
-  const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="story"'));
+  const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="faq"'));
   assert.ok(plans.includes('۱٬۱۹۰٬۰۰۰'), 'Pro price is the monthly one');
   assert.ok(plans.includes('رایگان'), 'the free plan is shown');
   assert.equal([...plans.matchAll(/class="plan"/g)].length, 2);
