@@ -2411,7 +2411,7 @@ body:not(.in-app) #plans .plans-head .heading{
   line-height:1.5;
   word-spacing:.1em;
   color:#fff;
-  transform:translateY(-16px)
+  transform:translateY(-30px)
 }
 body:not(.in-app) .plans .plan:nth-child(2){transform:none}
 body:not(.in-app) .plans .plan:nth-child(2):hover{transform:translateY(-5px)}
