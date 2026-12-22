@@ -2584,12 +2584,12 @@ body:not(.in-app) .footer-copy{color:#c8d6e6;font-size:var(--t-xs)}
 
 /* موشن سادهٔ لندینگ: ورود اولیهٔ متن هیرو و نمایش تدریجی بخش‌ها با اسکرول */
 @keyframes sfLoadUp{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
-body:not(.in-app) .hero-copy h1{animation:sfLoadUp .9s cubic-bezier(.2,.8,.2,1) .08s both}
-body:not(.in-app) .hero-copy>p{animation:sfLoadUp .9s cubic-bezier(.2,.8,.2,1) .24s both}
-body:not(.in-app) .hero-actions{animation:sfLoadUp .9s cubic-bezier(.2,.8,.2,1) .4s both}
+body:not(.in-app) .hero-copy h1{animation:sfLoadUp .65s cubic-bezier(.2,.8,.2,1) .05s both}
+body:not(.in-app) .hero-copy>p{animation:sfLoadUp .65s cubic-bezier(.2,.8,.2,1) .15s both}
+body:not(.in-app) .hero-actions{animation:sfLoadUp .65s cubic-bezier(.2,.8,.2,1) .25s both}
 
 .sf-reveal{opacity:0}
-.sf-reveal.sf-in{animation:sfRevealUp .85s cubic-bezier(.25,.75,.25,1) both;animation-delay:var(--sf-d,0ms)}
+.sf-reveal.sf-in{animation:sfRevealUp .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--sf-d,0ms)}
 @keyframes sfRevealUp{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) .hero-copy h1,
