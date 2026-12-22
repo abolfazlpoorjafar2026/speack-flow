@@ -585,7 +585,7 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="faq"'));
   assert.match(plans, /class="plan-num" dir="ltr">۱ ٬ ۲۹۰ ٬ ۰۰۰</, 'Pro price is the monthly one and is spaced from its separators');
   assert.doesNotMatch(plans, /<h3|<p[\s>]/, 'the two lines under the price are removed in both plans');
-  assert.match(plans, /data-start>شروع خرید<\/button>/, 'the Pro button starts the purchase');
+  assert.match(plans, /data-start>خرید پرو<\/button>/, 'the Pro button starts the purchase');
   assert.match(plans, /data-start>شروع رایگان<\/button>/, 'the Free button stays a free start');
   assert.ok(plans.includes('رایگان'), 'the free plan is shown');
   assert.equal([...plans.matchAll(/class="plan"/g)].length, 2);
