@@ -2345,6 +2345,7 @@ body:not(.in-app) #story .testi-box{
 body:not(.in-app) #story .testi-card{
   position:relative;
   display:grid;
+  overflow:hidden;
   padding:26px 30px 22px;
   border-radius:26px;
   border:1px solid rgba(255,255,255,.13)!important;
@@ -2359,11 +2360,15 @@ body:not(.in-app) #story .testi-card{
 body:not(.in-app) #story .testi-slide{
   grid-area:1/1;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;
-  opacity:0;transform:translateY(8px);
-  transition:opacity .3s ease,transform .3s ease;
+  opacity:0;transform:translateX(0);
+  transition:opacity .22s ease;
   pointer-events:none
 }
 body:not(.in-app) #story .testi-slide.is-active{opacity:1;transform:none;pointer-events:auto}
+body:not(.in-app) #story .testi-card[data-dir="next"] .testi-slide.is-active{animation:sfTestiNext .42s cubic-bezier(.22,.9,.28,1)}
+body:not(.in-app) #story .testi-card[data-dir="prev"] .testi-slide.is-active{animation:sfTestiPrev .42s cubic-bezier(.22,.9,.28,1)}
+@keyframes sfTestiNext{from{opacity:0;transform:translateX(-64px)}to{opacity:1;transform:none}}
+@keyframes sfTestiPrev{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:none}}
 body:not(.in-app) #story .testi-name{font-size:24px;font-weight:800;line-height:1.7;color:#fff}
 body:not(.in-app) #story .testi-text{margin:0 auto;max-width:52ch;font-size:20px;font-weight:500;line-height:2;color:#C6D7EB}
 body:not(.in-app) #story .testi-dots{grid-area:2/1;display:flex;justify-content:center;gap:8px;margin-top:22px}
@@ -2389,5 +2394,6 @@ body:not(.in-app) #story .testi-arrow:focus-visible{outline:2px solid var(--sf-a
 }
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) #story .testi-slide,body:not(.in-app) #story .testi-arrow,body:not(.in-app) #story .testi-dot{transition:none!important}
+  body:not(.in-app) #story .testi-slide.is-active{animation:none!important}
   body:not(.in-app) #story .testi-arrow:hover{transform:none}
 }
