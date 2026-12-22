@@ -2488,3 +2488,73 @@ body:not(.in-app) .faq-list details[open]{
 
 /* متن جواب سوالات متداول با فونت وزیرمتن */
 body:not(.in-app) .faq-list details p{font-family:'Vazirmatn',Peyda,sans-serif}
+
+/* بنر پایانی لندینگ: کارت بزرگ وسط‌چین با شیشهٔ آبی نوار امکانات، حاشیهٔ ظریف آبی و منحنی‌های نرم */
+body:not(.in-app) .final-banner{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-top:44px;
+  padding:clamp(46px,6vw,76px) clamp(22px,5vw,60px);
+  border-radius:32px;
+  text-align:center;
+  border:1px solid rgba(112,164,230,.32);
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    0 24px 60px -36px rgba(0,0,0,.9);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  backdrop-filter:blur(22px) saturate(1.5)
+}
+body:not(.in-app) .final-banner:before,
+body:not(.in-app) .final-banner:after{
+  content:'';position:absolute;z-index:-1;pointer-events:none;border-radius:50%
+}
+body:not(.in-app) .final-banner:before{
+  width:540px;height:540px;top:-310px;right:-160px;
+  background:radial-gradient(circle,rgba(70,132,202,.34),rgba(70,132,202,0) 68%)
+}
+body:not(.in-app) .final-banner:after{
+  width:640px;height:640px;bottom:-430px;left:-190px;
+  background:radial-gradient(circle,rgba(255,255,255,.09),rgba(255,255,255,0) 66%)
+}
+body:not(.in-app) .final-banner h2{
+  margin:0 auto;
+  font-size:clamp(28px,4.2vw,52px);
+  font-weight:900;
+  letter-spacing:-.8px;
+  line-height:1.55;
+  word-spacing:.08em;
+  color:#fff
+}
+body:not(.in-app) .final-banner h2 .hl{color:#F4C542}
+body:not(.in-app) .final-banner p{
+  margin:18px auto 0;
+  max-width:56ch;
+  font-size:clamp(15px,1.5vw,19px);
+  font-weight:500;
+  line-height:2;
+  color:#C6D7EB
+}
+body:not(.in-app) .final-banner .button{
+  margin-top:34px;
+  min-height:58px;
+  padding:0 38px;
+  font-size:19px;
+  border-radius:999px;
+  background:#F4C542!important;
+  color:#0E3259!important;
+  box-shadow:0 5px 0 rgba(0,0,0,.28)!important
+}
+body:not(.in-app) .final-banner .button:hover{
+  background:#f4c542!important;
+  box-shadow:0 8px 0 rgba(0,0,0,.28)!important
+}
+@media(max-width:760px){
+  body:not(.in-app) .final-banner{padding:42px 22px;border-radius:26px}
+  body:not(.in-app) .final-banner h2{font-size:clamp(24px,7vw,32px)}
+  body:not(.in-app) .final-banner p{font-size:15px;line-height:1.95;margin-top:14px}
+  body:not(.in-app) .final-banner .button{margin-top:28px;min-height:52px;font-size:17px;padding:0 30px}
+}
