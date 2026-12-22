@@ -543,7 +543,7 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   assert.match(html.slice(html.indexOf('<footer')), /href="#\/login"/, 'sign-in stays reachable from the footer');
 });
 
-test('learning path shows the winding six-stage roadmap with an interactive panel and sample progress bar', () => {
+test('learning path shows the winding six-stage roadmap with an interactive panel and the companion tools card', () => {
   const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="plans"'));
   const stages = ['گرامر پایه', 'لغات', 'زمان‌ها', 'اصطلاحات', 'مکالمه', 'فیلم و سریال'];
   let at = -1;
@@ -564,8 +564,9 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   for (const item of ['قوانین اصلی گرامر', 'ساختار جملات ساده', 'کاربردهای روزمره']) assert.ok(path.includes(item), item);
   assert.match(path, /<button class="button" data-start>شروع رایگان/, 'the panel carries the free start button');
   assert.doesNotMatch(path, /شروع این مرحله/, 'the per-stage button was not requested');
-  assert.match(path, /class="learn-bar"/, 'the progress bar sits under the roadmap');
-  for (const label of ['پیشرفت شما', 'زمان یادگیری', 'امتیاز شما', 'role="progressbar"']) assert.ok(path.includes(label), label);
+  assert.match(path, /class="learn-tools"/, 'the companion tools card sits under the roadmap');
+  for (const label of ['امکانات همراه یادگیری', 'میز کار تمرینی', 'برای تمرین آموزش‌ها', 'سیستم مرور VR', 'برای مرور مطالب', 'نمودار پیشرفت', 'برای نمایش و ثبت روند یادگیری']) assert.ok(path.includes(label), label);
+  assert.doesNotMatch(path, /class="learn-bar"|پیشرفت شما|زمان یادگیری|امتیاز شما|progressbar/, 'the progress bar card is gone');
   for (const old of ['class="companion"', 'class="progress-chart"', 'class="path-cta"']) assert.ok(!path.includes(old), 'old companion panel is replaced: ' + old);
   const script = html.slice(html.indexOf('/* مسیر یادگیری: انتخاب ایستگاه‌ها'), html.indexOf('</script>', html.indexOf('/* مسیر یادگیری: انتخاب ایستگاه‌ها')));
   assert.match(script, /addEventListener\('mouseenter'/, 'hover changes the stage');

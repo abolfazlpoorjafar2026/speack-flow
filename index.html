@@ -31,7 +31,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
   <link rel="stylesheet" href="app.css?v=41">
-  <link rel="stylesheet" href="theme.css?v=221">
+  <link rel="stylesheet" href="theme.css?v=222">
 </head>
 <body>
   <a href="#main" class="skip-link" style="position:absolute;inset-inline-start:16px;top:-70px;z-index:100;background:white;color:#0f3666;padding:10px" onfocus="this.style.top='10px'" onblur="this.style.top='-70px'">رفتن به محتوای اصلی</a>
@@ -221,22 +221,13 @@
           </div>
         </article>
       </div>
-      <div class="learn-bar" aria-label="نمونهٔ وضعیت پیشرفت زبان‌آموز">
-        <div class="learn-metric learn-progress">
-          <span class="learn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="12" width="4" height="8" rx="1.2"/><rect x="10" y="8" width="4" height="12" rx="1.2"/><rect x="16" y="4" width="4" height="16" rx="1.2"/></svg></span>
-          <div class="learn-text"><span>پیشرفت شما</span><strong>۲۰٪</strong></div>
-          <div class="learn-track" role="progressbar" aria-label="پیشرفت نمونه" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><i></i></div>
-        </div>
-        <span class="learn-sep" aria-hidden="true"></span>
-        <div class="learn-metric">
-          <span class="learn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" data-stroke><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
-          <div class="learn-text"><span>زمان یادگیری</span><strong>۱۲ ساعت</strong></div>
-        </div>
-        <span class="learn-sep" aria-hidden="true"></span>
-        <div class="learn-metric">
-          <span class="learn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.9l6-.9z"/></svg></span>
-          <div class="learn-text"><span>امتیاز شما</span><strong>۳۵۰</strong></div>
-        </div>
+      <div class="learn-tools" aria-labelledby="learn-tools-title">
+        <h3 class="learn-tools-title" id="learn-tools-title">امکانات همراه یادگیری</h3>
+        <ul class="learn-tools-list">
+          <li><strong>میز کار تمرینی</strong><span>برای تمرین آموزش‌ها</span></li>
+          <li><strong>سیستم مرور VR</strong><span>برای مرور مطالب</span></li>
+          <li><strong>نمودار پیشرفت</strong><span>برای نمایش و ثبت روند یادگیری</span></li>
+        </ul>
       </div>
     </section>
     <div class="rule" aria-hidden="true"></div><section class="section plans wrap" id="plans" aria-labelledby="plans-title"><div class="plans-head"><h2 class="heading" id="plans-title">مسیرت یکیه؛ انتخاب با توئه.</h2></div><div class="plan-grid"><article class="plan"><span class="en">Free</span><div class="plan-price">رایگان<small>بدون پرداخت</small></div><h3>برای شروع</h3><p>بخشی از آموزش‌ها، بدون پلنر.</p><ul><li>بخشی از درس‌های مسیر</li><li>سه بار استفادهٔ رایگان از پلنر و مرور</li></ul><button class="button" data-start>شروع رایگان</button></article><article class="plan"><span class="en">Pro</span><div class="plan-price">۱٬۱۹۰٬۰۰۰<small>تومان / ماه</small></div><h3>برای مسیر کامل</h3><p>همهٔ آموزش‌ها، با پلنر و مرور.</p><ul><li>همهٔ آموزش‌های شش مرحله</li><li>پلنر زبان و سیستم مرور</li><li>تمرین نوشتاری و ویدیوی تلفظ</li></ul><button class="button" data-start>شروع رایگان</button></article></div></section>
@@ -372,7 +363,7 @@
   <script>
     /* اگر مرورگر نسخهٔ کش‌شدهٔ قدیمی صفحه را نشان دهد، خودش نسخهٔ تازه را باز می‌کند */
     (function () {
-      var v = '221';
+      var v = '222';
       fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) {

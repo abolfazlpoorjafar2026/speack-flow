@@ -2248,3 +2248,76 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
   body:not(.in-app) #path .vstation-num,body:not(.in-app) #path .vstation-label,
   body:not(.in-app) #path .stage-panel-cta .button{transition:none!important}
 }
+
+/* کارت «امکانات همراه یادگیری» — جایگزین کارت پیشرفت، همان شیشهٔ آبی نوار امکانات ما */
+body:not(.in-app) #path .learn-tools{
+  max-width:960px;
+  margin:36px auto 0;
+  padding:24px 30px 26px;
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px -36px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  backdrop-filter:blur(22px) saturate(1.5)
+}
+body:not(.in-app) #path .learn-tools-title{
+  margin:0 0 18px;
+  text-align:center;
+  font-size:clamp(21px,2vw,26px);
+  font-weight:800;
+  line-height:1.6;
+  color:#fff
+}
+body:not(.in-app) #path .learn-tools-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px
+}
+body:not(.in-app) #path .learn-tools-list li{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:14px 34px 14px 16px;
+  border-radius:14px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08)
+}
+body:not(.in-app) #path .learn-tools-list li:before{
+  content:'';
+  position:absolute;
+  right:14px;
+  top:24px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--sf-accent);
+  box-shadow:0 0 10px rgba(244,197,66,.55)
+}
+body:not(.in-app) #path .learn-tools-list strong{
+  font-size:18px;
+  font-weight:800;
+  line-height:1.7;
+  color:#fff
+}
+body:not(.in-app) #path .learn-tools-list span{
+  font-size:16px;
+  font-weight:500;
+  line-height:1.85;
+  color:#C6D7EB
+}
+@media(max-width:760px){
+  body:not(.in-app) #path .learn-tools{margin-top:30px;padding:20px 16px 18px;border-radius:22px}
+  body:not(.in-app) #path .learn-tools-title{margin-bottom:14px}
+  body:not(.in-app) #path .learn-tools-list{grid-template-columns:1fr;gap:10px}
+  body:not(.in-app) #path .learn-tools-list li{padding:12px 32px 12px 14px}
+  body:not(.in-app) #path .learn-tools-list li:before{top:22px;right:13px}
+  body:not(.in-app) #path .learn-tools-list strong{font-size:17px}
+  body:not(.in-app) #path .learn-tools-list span{font-size:15px}
+}
