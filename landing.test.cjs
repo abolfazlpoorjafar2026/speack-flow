@@ -749,6 +749,12 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   assert.ok(footer.includes('href="mailto:abolfazlpoorjafar2026@gmail.com"') && footer.includes('href="tel:+989012535688"'), 'email and phone stay in the footer');
 });
 
+function scriptData(html) {
+  const a = html.indexOf('var STAGES = ');
+  const line = html.slice(a).split(/\r?\n/)[0];
+  return JSON.parse(line.slice('var STAGES = '.length).replace(/;\s*$/, ''));
+}
+
 test('learning path shows the winding six-stage roadmap with an interactive panel and the companion tools card', () => {
   const path = html.slice(html.indexOf('id="path"'), html.indexOf('id="story"'));
   const stages = ['گرامر پایه', 'لغات', 'زمان‌ها', 'اصطلاحات', 'مکالمه', 'فیلم و سریال'];
@@ -780,7 +786,8 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   for (const gone of ['stage-panel-link', 'stage-panel-cols', 'stage-panel-note', 'vroad-progress', 'vroad-base', 'data-side=', 'path-sub', 'class="button" data-start>شروع این مرحله']) assert.ok(!path.includes(gone), 'lean panel: ' + gone);
   for (const extra of ['سرفصل‌ها', 'مهارت‌هایی که به دست می‌آوری', 'تمرین و تثبیت', 'data-stage-topics', 'data-stage-skills', 'data-stage-practice']) assert.ok(!path.includes(extra), 'panel text is trimmed: ' + extra);
   const desc = path.match(/class="stage-panel-desc" data-stage-desc>([^<]+)</)[1];
-  assert.ok(desc.length < 130, 'the stage description stays short');
+  assert.ok(desc.length > 220, 'the stage description explains the stage in full');
+  for (const st of scriptData(html)) assert.ok(st[1].length > 220, 'long description for ' + st[0]);
   assert.match(path, /class="learn-tools"/, 'the companion card sits under the roadmap');
   assert.ok(path.includes('<h3 class="learn-tools-title" id="learn-tools-title">امکانات همراه یادگیری</h3>'), 'the previous companion card is restored');
   for (const label of ['میز کار تمرینی', 'برای تمرین آموزش‌ها', 'سیستم مرور VR', 'برای مرور مطالب', 'نمودار پیشرفت', 'برای نمایش و ثبت روند یادگیری']) assert.ok(path.includes(label), label);
@@ -814,6 +821,8 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(theme, /#path \.learn-tools\{\s*max-width:960px;\s*margin:68px auto 0;/, 'the gap between the roadmap and the card matches the previous version');
   assert.match(theme, /@media\(max-width:960px\)\{[\s\S]*?#path \.path-stage\{grid-template-columns:1fr;gap:34px\}/, 'mobile stacks the panel under the road');
   assert.match(theme, /#path \.stage-panel-inner\{[^}]*text-align:center/, 'panel descriptions are centered');
+  assert.match(theme, /#path \.stage-panel-desc\{[^}]*font-size:18\.5px;font-weight:600/, 'the description is larger and bolder');
+  assert.match(theme, /@media\(max-width:760px\)\{[\s\S]*?#path \.stage-panel-desc\{font-size:17px/, 'mobile description grows with it');
   assert.match(theme, /@media\(prefers-reduced-motion:reduce\)\{[\s\S]*?#path \.vroad-dash/, 'motion is reduced when asked');
 });
 
