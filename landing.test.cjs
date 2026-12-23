@@ -773,7 +773,7 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(path, /class="vroad-line"/, 'the winding route sits behind the stations');
   assert.match(path, /class="vroad-glow"/, 'the route has a glow layer');
   assert.match(path, /class="vroad-dash"/, 'and a flowing dashed line');
-  assert.equal((path.match(/class="vroad-spark/g) || []).length, 2, 'sparks twinkle along the road');
+  assert.equal((path.match(/class="vroad-spark/g) || []).length, 4, 'sparks twinkle along the road');
   assert.match(path, /data-status="current"/, 'the first stage is in progress by default');
   assert.match(path, /aria-label="مرحلهٔ ۱: گرامر پایه، در حال یادگیری"/);
   assert.match(path, /aria-pressed="false"[^>]*aria-controls="stage-panel"/, 'stage one is not hover-pressed until engaged');
@@ -819,6 +819,17 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(theme, /#path \.stage-panel-art\{[^}]*width:170px/, 'the panel carries a large stage illustration');
   assert.match(theme, /#path \.stage-panel\{[\s\S]*?radial-gradient\(120% 100% at 50% -20%,rgba\(70,132,202,\.4\)/, 'the panel uses the same blue as the features and problem cards');
   assert.match(theme, /#path \.learn-tools\{\s*max-width:960px;\s*margin:68px auto 0;/, 'the gap between the roadmap and the card matches the previous version');
+  assert.match(theme, /#path \.vroad\{grid-column:2;grid-row:1;position:relative;height:800px\}/, 'the road is taller');
+  assert.match(theme, /#path \.vstation\{height:114px/, 'stations spread along the taller road');
+  assert.match(theme, /#path \.vstation-platform\{[^}]*flex:0 0 118px;width:118px;height:108px/, 'platforms are larger');
+  assert.match(theme, /#path \.vstation-glyph\{[^}]*width:62px;height:62px/, 'stage illustrations are larger');
+  assert.match(theme, /#path \.vstation-num\{[^}]*flex:0 0 44px;width:44px;height:44px/, 'markers are larger');
+  assert.match(theme, /#path \.vstation-label strong\{font-size:22px/, 'titles are larger');
+  assert.match(theme, /#path \.vroad:before,body:not\(\.in-app\) #path \.vroad:after\{[^}]*clip-path/, 'extra stars twinkle on the road');
+  assert.match(theme, /#path \.vstation-btn\.is-selected \.vstation-platform:before\{animation:sfPlatPulse/, 'the selected platform pulses');
+  assert.match(theme, /#path \.vstation-btn\.is-selected \.vstation-glyph\{animation:sfGlyphBob/, 'the selected illustration bobs');
+  assert.match(theme, /#path \.stage-panel-desc\{[^}]*min-height:10em/, 'the card keeps a fixed height on desktop');
+  assert.match(theme, /@media\(max-width:760px\)\{[\s\S]*?#path \.stage-panel-desc\{font-size:17px;min-height:10em/, 'the card keeps a fixed height on mobile');
   assert.match(theme, /@media\(max-width:960px\)\{[\s\S]*?#path \.path-stage\{grid-template-columns:1fr;gap:34px\}/, 'mobile stacks the panel under the road');
   assert.match(theme, /#path \.stage-panel-inner\{[^}]*text-align:center/, 'panel descriptions are centered');
   assert.match(theme, /#path \.stage-panel-desc\{[^}]*font-size:18\.5px;font-weight:600/, 'the description is larger and bolder');

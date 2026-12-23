@@ -2016,72 +2016,79 @@ body:not(.in-app) #path .path-stage{
   align-items:center;
   margin-top:16px
 }
-body:not(.in-app) #path .vroad{grid-column:2;grid-row:1;position:relative;height:648px}
+body:not(.in-app) #path .vroad{grid-column:2;grid-row:1;position:relative;height:800px}
 body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:1}
 
 /* خط نوری پیچ‌درپیچ بین سکوها */
 body:not(.in-app) #path .vroad-line{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
-body:not(.in-app) #path .vroad-glow{fill:none;stroke:rgba(244,197,66,.5);stroke-width:12;stroke-linecap:round;filter:blur(5px)}
-body:not(.in-app) #path .vroad-dash{fill:none;stroke:#F4C542;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 14;animation:sfRoadFlow 2.2s linear infinite}
-@keyframes sfRoadFlow{to{stroke-dashoffset:-15}}
+body:not(.in-app) #path .vroad-glow{fill:none;stroke:rgba(244,197,66,.55);stroke-width:15;stroke-linecap:round;filter:blur(6px)}
+body:not(.in-app) #path .vroad-dash{fill:none;stroke:#F4C542;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 16;animation:sfRoadFlow 2s linear infinite}
+@keyframes sfRoadFlow{to{stroke-dashoffset:-17}}
 body:not(.in-app) #path .vroad-spark{
-  position:absolute;width:12px;height:12px;background:var(--sf-accent);opacity:.55;z-index:0;pointer-events:none;
+  position:absolute;width:15px;height:15px;background:var(--sf-accent);opacity:.6;z-index:0;pointer-events:none;
   clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
   animation:sfTwinkle 3.2s ease-in-out infinite
 }
-body:not(.in-app) #path .vroad-spark.s1{left:40%;top:9%}
+body:not(.in-app) #path .vroad-spark.s1{left:40%;top:7%}
 body:not(.in-app) #path .vroad-spark.s2{left:5%;top:50%;animation-delay:1.3s}
+body:not(.in-app) #path .vroad-spark.s3{left:88%;top:30%;animation-delay:.6s}
+body:not(.in-app) #path .vroad-spark.s4{left:30%;top:77%;animation-delay:2s}
+body:not(.in-app) #path .vroad:before,body:not(.in-app) #path .vroad:after{content:'';position:absolute;width:11px;height:11px;background:var(--sf-accent);opacity:.45;z-index:0;pointer-events:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:sfTwinkle 3.8s ease-in-out infinite}
+body:not(.in-app) #path .vroad:before{left:19%;top:22%;animation-delay:.9s}
+body:not(.in-app) #path .vroad:after{left:73%;top:66%;animation-delay:2.2s}
 @keyframes sfTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.85;transform:scale(1.1)}}
 
 /* سکوهای بازی */
 body:not(.in-app) #path .vstations{list-style:none;margin:0;padding:0;position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between}
-body:not(.in-app) #path .vstation{height:92px;display:flex;align-items:center}
-body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{margin-left:2%}
-body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{margin-left:29%}
+body:not(.in-app) #path .vstation{height:114px;display:flex;align-items:center}
+body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{margin-left:1%}
+body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{margin-left:24%}
 body:not(.in-app) #path .vstation .vstation-btn{margin-right:auto}
 body:not(.in-app) #path .vstation-btn{
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:12px;
   padding:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;
-  cursor:pointer;border-radius:20px;direction:ltr
+  cursor:pointer;border-radius:20px;direction:ltr;
+  transition:transform .3s cubic-bezier(.22,.9,.28,1)
 }
+body:not(.in-app) #path .vstation-btn:hover{transform:translateY(-4px)}
 body:not(.in-app) #path .vstation-btn:focus-visible{outline:none}
 body:not(.in-app) #path .vstation-btn:focus-visible .vstation-label{box-shadow:0 0 0 3px rgba(244,197,66,.55)}
-body:not(.in-app) #path .vstation-platform{position:relative;flex:0 0 100px;width:100px;height:92px;display:grid;place-items:center;transition:transform .3s cubic-bezier(.22,.9,.28,1)}
+body:not(.in-app) #path .vstation-platform{position:relative;flex:0 0 118px;width:118px;height:108px;display:grid;place-items:center;transition:transform .3s cubic-bezier(.22,.9,.28,1)}
 body:not(.in-app) #path .vstation-platform:after{
-  content:'';position:absolute;left:5px;right:5px;bottom:-6px;height:32px;border-radius:50%;z-index:0;
+  content:'';position:absolute;left:6px;right:6px;bottom:-8px;height:38px;border-radius:50%;z-index:0;
   background:linear-gradient(180deg,#123a6b,#08203f);
   box-shadow:0 14px 22px -10px rgba(0,0,0,.8)
 }
 body:not(.in-app) #path .vstation-platform:before{
-  content:'';position:absolute;left:1px;right:1px;bottom:0;height:34px;border-radius:50%;z-index:1;
+  content:'';position:absolute;left:1px;right:1px;bottom:0;height:40px;border-radius:50%;z-index:1;
   background:radial-gradient(65% 90% at 50% 25%,rgba(70,132,202,.7),rgba(15,54,102,.95) 70%),#0F3666;
   border:1.5px solid rgba(244,197,66,.65);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 0 16px -4px rgba(244,197,66,.4);
   transition:box-shadow .3s,border-color .3s
 }
 body:not(.in-app) #path .vstation-glyph{
-  position:relative;z-index:2;width:52px;height:52px;transform:translateY(-14px);
+  position:relative;z-index:2;width:62px;height:62px;--glyph-y:-16px;transform:translateY(var(--glyph-y));
   filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));
   transition:transform .3s cubic-bezier(.22,.9,.28,1)
 }
 body:not(.in-app) #path .vstation-glyph svg{display:block;width:100%;height:100%}
 body:not(.in-app) #path .vstation-num{
-  flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   box-sizing:border-box;
   background:rgba(15,54,102,.85);color:#DCE7F3;border:2px solid rgba(255,255,255,.22);
-  font-family:Peyda,sans-serif;font-size:19px;font-weight:900;line-height:1;
+  font-family:Peyda,sans-serif;font-size:22px;font-weight:900;line-height:1;
   box-shadow:0 6px 14px -6px rgba(0,0,0,.7);
   transition:transform .3s,box-shadow .3s,background .3s,color .3s,border-color .3s
 }
 body:not(.in-app) #path .vstation-label{
   display:flex;flex-direction:column;align-items:flex-start;gap:0;direction:rtl;
-  padding:8px 18px 9px;border-radius:18px;
+  padding:10px 22px 11px;border-radius:20px;
   background:rgba(9,40,78,.55);border:1px solid rgba(255,255,255,.13);
   backdrop-filter:blur(8px);
   transition:border-color .3s,background .3s,box-shadow .3s
 }
-body:not(.in-app) #path .vstation-label strong{font-size:20px;font-weight:800;line-height:1.55;color:#fff;white-space:nowrap}
-body:not(.in-app) #path .vstation-label small{font-size:12px;font-weight:600;line-height:1.5;color:#9FB8D6}
+body:not(.in-app) #path .vstation-label strong{font-size:22px;font-weight:800;line-height:1.55;color:#fff;white-space:nowrap}
+body:not(.in-app) #path .vstation-label small{font-size:13px;font-weight:600;line-height:1.5;color:#9FB8D6}
 
 /* وضعیت مراحل: قفل‌شده / در حال یادگیری / تکمیل‌شده */
 body:not(.in-app) #path .vstation[data-status="locked"] .vstation-platform{filter:saturate(.85) brightness(.86)}
@@ -2091,14 +2098,14 @@ body:not(.in-app) #path .vstation[data-status="done"] .vstation-num{background:v
 
 /* هاور و انتخاب */
 body:not(.in-app) #path .vstation-btn:hover .vstation-platform,
-body:not(.in-app) #path .vstation-btn.is-active .vstation-platform{transform:scale(1.07)}
+body:not(.in-app) #path .vstation-btn.is-active .vstation-platform{transform:translateY(-6px) scale(1.12)}
 body:not(.in-app) #path .vstation-btn:hover .vstation-platform:before,
 body:not(.in-app) #path .vstation-btn.is-active .vstation-platform:before{
   border-color:rgba(244,197,66,.95);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 0 28px 2px rgba(244,197,66,.6)
 }
 body:not(.in-app) #path .vstation-btn:hover .vstation-glyph,
-body:not(.in-app) #path .vstation-btn.is-active .vstation-glyph{transform:translateY(-15px) scale(1.05)}
+body:not(.in-app) #path .vstation-btn.is-active .vstation-glyph{transform:translateY(calc(var(--glyph-y) - 4px)) scale(1.1)}
 body:not(.in-app) #path .vstation-btn.is-active .vstation-num{
   background:var(--sf-accent);color:#0F3666;border-color:transparent;transform:scale(1.1);
   box-shadow:0 0 0 4px rgba(244,197,66,.25),0 0 20px rgba(244,197,66,.55)
@@ -2109,6 +2116,14 @@ body:not(.in-app) #path .vstation-btn.is-selected .vstation-num{animation:sfNumP
   0%,100%{box-shadow:0 0 0 4px rgba(244,197,66,.22),0 0 16px rgba(244,197,66,.4)}
   50%{box-shadow:0 0 0 7px rgba(244,197,66,.1),0 0 26px rgba(244,197,66,.75)}
 }
+body:not(.in-app) #path .vstation-btn.is-selected .vstation-platform:before{animation:sfPlatPulse 2.6s ease-in-out infinite}
+@keyframes sfPlatPulse{
+  0%,100%{box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 0 16px -4px rgba(244,197,66,.4)}
+  50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 0 32px 6px rgba(244,197,66,.8)}
+}
+body:not(.in-app) #path .vstation-btn.is-selected .vstation-glyph{animation:sfGlyphBob 3s ease-in-out infinite}
+@keyframes sfGlyphBob{0%,100%{transform:translateY(var(--glyph-y))}50%{transform:translateY(calc(var(--glyph-y) - 5px))}}
+body:not(.in-app) #path .vstation-btn.is-selected .vstation-label{background:rgba(15,54,102,.86);border-color:rgba(244,197,66,.55);box-shadow:0 0 0 1px rgba(244,197,66,.22),0 12px 28px -14px rgba(0,0,0,.8)}
 
 /* پنل جزئیات مرحله */
 body:not(.in-app) #path .stage-panel{
@@ -2136,7 +2151,7 @@ body:not(.in-app) #path .stage-panel-badge{
 }
 body:not(.in-app) #path .stage-panel-badge b{font-weight:900}
 body:not(.in-app) #path .stage-panel h3{margin:12px 0 8px;font-size:clamp(26px,2.6vw,34px);font-weight:900;letter-spacing:-.5px;line-height:1.4;color:#fff;min-height:1.4em}
-body:not(.in-app) #path .stage-panel-desc{margin:0 auto;max-width:56ch;font-size:18.5px;font-weight:600;line-height:2;color:#DCE7F3;min-height:3.4em}
+body:not(.in-app) #path .stage-panel-desc{margin:0 auto;max-width:56ch;font-size:18.5px;font-weight:600;line-height:2;color:#DCE7F3;min-height:10em}
 body:not(.in-app) #path .stage-panel-body{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;width:100%;margin-top:18px}
 body:not(.in-app) #path .stage-panel-list{grid-column:1;list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:right}
 body:not(.in-app) #path .stage-panel-list li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;line-height:1.7;color:#fff}
@@ -2195,11 +2210,20 @@ body:not(.in-app) #path .learn-track i{display:block;height:100%;width:20%;borde
 body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background:rgba(255,255,255,.14)}
 
 /* تبلت و کوچک‌تر: رودمپ وسط، پنل زیرش */
+@media(max-width:1200px) and (min-width:961px){
+  body:not(.in-app) #path .stage-panel-desc{font-size:17px;min-height:14em}
+  body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{margin-left:18%}
+  body:not(.in-app) #path .vstation-platform{flex-basis:104px;width:104px;height:96px}
+  body:not(.in-app) #path .vstation-glyph{width:56px;height:56px}
+  body:not(.in-app) #path .vstation-num{flex-basis:40px;width:40px;height:40px;font-size:20px}
+  body:not(.in-app) #path .vstation-label{padding:8px 16px 9px}
+  body:not(.in-app) #path .vstation-label strong{font-size:20px}
+}
 @media(max-width:960px){
   body:not(.in-app) #path .path-stage{grid-template-columns:1fr;gap:34px}
   body:not(.in-app) #path .vroad,body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:auto}
   body:not(.in-app) #path .vroad{height:auto;padding:10px 0}
-  body:not(.in-app) #path .vroad-spark{display:none}
+  body:not(.in-app) #path .vroad-spark,body:not(.in-app) #path .vroad:before,body:not(.in-app) #path .vroad:after{display:none}
   body:not(.in-app) #path .vstations{height:auto;align-items:center;justify-content:flex-start;gap:16px}
   body:not(.in-app) #path .vstation{height:auto;width:100%;justify-content:center}
   body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{margin-left:0;transform:translateX(-16px)}
@@ -2214,16 +2238,16 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
   body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{transform:translateX(-10px)}
   body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{transform:translateX(10px)}
   body:not(.in-app) #path .vstation-btn{gap:8px}
-  body:not(.in-app) #path .vstation-platform{flex-basis:74px;width:74px;height:70px}
-  body:not(.in-app) #path .vstation-platform:before{height:28px}
-  body:not(.in-app) #path .vstation-platform:after{height:26px;bottom:-5px}
-  body:not(.in-app) #path .vstation-glyph{width:40px;height:40px;transform:translateY(-10px)}
-  body:not(.in-app) #path .vstation-num{flex-basis:30px;width:30px;height:30px;font-size:15px}
-  body:not(.in-app) #path .vstation-label{padding:6px 12px 7px;border-radius:14px}
-  body:not(.in-app) #path .vstation-label strong{font-size:16px}
+  body:not(.in-app) #path .vstation-platform{flex-basis:84px;width:84px;height:80px}
+  body:not(.in-app) #path .vstation-platform:before{height:32px}
+  body:not(.in-app) #path .vstation-platform:after{height:30px;bottom:-6px}
+  body:not(.in-app) #path .vstation-glyph{width:46px;height:46px;--glyph-y:-12px;transform:translateY(var(--glyph-y))}
+  body:not(.in-app) #path .vstation-num{flex-basis:34px;width:34px;height:34px;font-size:17px}
+  body:not(.in-app) #path .vstation-label{padding:7px 14px 8px;border-radius:16px}
+  body:not(.in-app) #path .vstation-label strong{font-size:17px}
   body:not(.in-app) #path .stage-panel{min-height:0;padding:24px 18px;border-radius:24px}
   body:not(.in-app) #path .stage-panel h3{font-size:25px;min-height:0}
-  body:not(.in-app) #path .stage-panel-desc{font-size:17px;min-height:0}
+  body:not(.in-app) #path .stage-panel-desc{font-size:17px;min-height:10em}
   body:not(.in-app) #path .stage-panel-body{grid-template-columns:1fr;gap:14px;margin-top:14px}
   body:not(.in-app) #path .stage-panel-art{grid-column:1;width:100%;height:130px}
   body:not(.in-app) #path .stage-panel-art svg{width:104px;height:104px}
@@ -2238,7 +2262,10 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
 }
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) #path .vroad-dash,body:not(.in-app) #path .vroad-spark,
+  body:not(.in-app) #path .vroad:before,body:not(.in-app) #path .vroad:after,
   body:not(.in-app) #path .vstation-btn.is-selected .vstation-num,
+  body:not(.in-app) #path .vstation-btn.is-selected .vstation-platform:before,
+  body:not(.in-app) #path .vstation-btn.is-selected .vstation-glyph,
   body:not(.in-app) #path .stage-panel-inner.is-in{animation:none!important}
   body:not(.in-app) #path .vstation-platform,body:not(.in-app) #path .vstation-glyph,
   body:not(.in-app) #path .vstation-num,body:not(.in-app) #path .vstation-label,
@@ -2316,6 +2343,12 @@ body:not(.in-app) #path .learn-tools-list span{
   body:not(.in-app) #path .learn-tools-list li:before{top:22px;right:13px}
   body:not(.in-app) #path .learn-tools-list strong{font-size:17px}
   body:not(.in-app) #path .learn-tools-list span{font-size:15px}
+}
+@media(max-width:440px){
+  body:not(.in-app) #path .stage-panel-desc{min-height:16em}
+}
+@media(max-width:380px){
+  body:not(.in-app) #path .stage-panel-desc{min-height:18em}
 }
 
 /* ============================================================
