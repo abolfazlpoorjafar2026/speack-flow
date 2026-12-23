@@ -124,14 +124,12 @@
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
-          <span class="auth-kicker">تأیید شماره</span>
-          <h1 class="app-page-title" tabindex="-1">کد تأیید را وارد کنید</h1>
-          <p>${who}کد شش‌رقمی به شمارهٔ <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> ارسال شد.</p>
+          <h1 class="app-page-title auth-hero-title" tabindex="-1">کد تأیید را وارد کنید</h1>
+          <p class="auth-verify-sub">${who}کد شش‌رقمی به شمارهٔ <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> ارسال شد.</p>
         </div>
         <form id="verify-form" class="auth-form" novalidate>
-          <label class="auth-field auth-code-field"><span>کد تأیید</span>
-            <input id="auth-code" name="code" type="text" inputmode="numeric" dir="ltr" lang="en" autocomplete="one-time-code" maxlength="6" required placeholder="- - - - - -">
-            <small>در این نسخهٔ نمایشی پیامکی ارسال نمی‌شود؛ برای ادامه، دکمهٔ تأیید نمایشی را بزنید.</small>
+          <label class="auth-field auth-code-field"><span class="sr-only">کد تأیید</span>
+            <input id="auth-code" name="code" type="text" inputmode="numeric" dir="ltr" lang="en" autocomplete="one-time-code" maxlength="6" required placeholder=" ">
           </label>
           <div id="verify-status" role="status">${authStatus ? `<div class="auth-error">${esc(authStatus)}</div>` : ''}</div>
           <button class="button auth-submit" type="submit">تأیید و ورود</button>

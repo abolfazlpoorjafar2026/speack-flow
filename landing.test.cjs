@@ -142,6 +142,20 @@ test('login page has no side panel, consent box or demo login and sits centered'
   assert.doesNotMatch(out, /پیامک می‌شود\. در این نسخه/);
 });
 
+test('verify page is clean: one big title, no kicker, no field label, no hint and a six-line code box', () => {
+  const a = setup(); a.route('login');
+  const login = a.elements.get('#login-form');
+  login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
+  login.fire('submit', { target: login });
+  a.route('verify');
+  const out = a.output();
+  assert.match(out, /class="app-page-title auth-hero-title" tabindex="-1">کد تأیید را وارد کنید</);
+  assert.doesNotMatch(out, /auth-kicker|auth-code-field"><span>کد تأیید|پیامکی ارسال نمی‌شود/);
+  assert.match(out, /class="auth-field auth-code-field"><span class="sr-only">کد تأیید<\/span>/);
+  const themeCss = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
+  assert.ok(themeCss.includes('.auth-code-field input') && themeCss.includes('background-size:100% 24px'), 'code box draws six evenly spaced lines');
+});
+
 test('verify rejects a short code and shows the signed-in account name', () => {
   const a = setup(); a.route('login');
   const login = a.elements.get('#login-form');
@@ -365,7 +379,7 @@ test('every product page has its own visual identity and accessible heading', ()
     a.route(route);
     if (route === 'login' || route === 'verify') {
       assert.match(a.output(), /class="auth-page/);
-      assert.match(a.output(), /class="app-page-title" tabindex="-1"/);
+      assert.match(a.output(), /class="app-page-title[^"]*" tabindex="-1"/);
       assert.doesNotMatch(a.output(), /undefined|null/);
       continue;
     }

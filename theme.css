@@ -2749,3 +2749,19 @@ body.in-app .auth-page .auth-fullname-field{display:none}
   body.in-app .auth-page .auth-row{display:none}
   body.in-app .auth-page .auth-fullname-field{display:grid}
 }
+
+/* صفحهٔ کد تأیید: تیتر بزرگ بالا، نوشته‌های درشت‌تر و باکس با شش خط مساوی */
+body.in-app .auth-page .auth-panel-head h1.auth-hero-title{font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-.8px;line-height:1.5;margin:0 0 10px}
+body.in-app .auth-page .auth-verify-sub{font-size:16.5px;font-weight:600;line-height:2;color:#C9DAEC;margin:0 0 26px}
+body.in-app .auth-page .auth-verify-sub b{font-weight:800;color:#fff}
+body.in-app .auth-page .auth-switch{font-size:15px}
+body.in-app .auth-page .auth-code-field input{
+  padding:0 16px;text-align:center;letter-spacing:0;height:54px;
+  font-size:24px;font-weight:700;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 24' preserveAspectRatio='none'%3E%3Cg stroke='%239FB8D6' stroke-width='3' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M21 12h18'/%3E%3Cpath d='M81 12h18'/%3E%3Cpath d='M141 12h18'/%3E%3Cpath d='M201 12h18'/%3E%3Cpath d='M261 12h18'/%3E%3Cpath d='M321 12h18'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:100% 24px!important
+}
+body.in-app .auth-page .auth-code-field input::placeholder{color:transparent!important}
+body.in-app .auth-page .auth-code-field input:not(:placeholder-shown){background-image:none!important}
