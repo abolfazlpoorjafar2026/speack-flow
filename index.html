@@ -31,7 +31,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
   <link rel="stylesheet" href="app.css?v=41">
-  <link rel="stylesheet" href="theme.css?v=305">
+  <link rel="stylesheet" href="theme.css?v=306">
 </head>
 <body>
   <a href="#main" class="skip-link" style="position:absolute;inset-inline-start:16px;top:-70px;z-index:100;background:white;color:#0f3666;padding:10px" onfocus="this.style.top='10px'" onblur="this.style.top='-70px'">رفتن به محتوای اصلی</a>
@@ -156,7 +156,7 @@
       </div>
     </section>
     
-    <div class="rule" aria-hidden="true"></div>                        <section class="section wrap" id="path" aria-labelledby="path-title">
+    <div class="rule" aria-hidden="true"></div>                            <section class="section wrap" id="path" aria-labelledby="path-title">
       <div class="path-head">
         <h2 class="heading" id="path-title">مسیر یادگیری</h2>
         <p class="path-sub">قدم به قدم، از ساختار جمله تا مکالمهٔ واقعی؛ شش مرحله، هر مرحله یک مهارت.</p>
@@ -201,15 +201,11 @@
         </article>
       </div>
       <div class="learn-tools" aria-labelledby="learn-tools-title">
-        <div class="learn-tools-head">
-          <h3 class="learn-tools-title" id="learn-tools-title">یادگیری فقط به آموزش محدود نمی‌شود</h3>
-          <p class="learn-tools-sub">در تمام شش مرحله، این چهار ابزار همراهت هستند تا آموخته‌ها تمرین و تثبیت شوند.</p>
-        </div>
+        <h3 class="learn-tools-title" id="learn-tools-title">امکانات همراه یادگیری</h3>
         <ul class="learn-tools-list">
-          <li><strong>میز کار تمرینی</strong><span>تمرین‌های هماهنگ با هر درس؛ همان‌جا آنچه خواندی را می‌نویسی و تثبیت می‌کنی.</span></li>
-          <li><strong>سیستم مرور VR</strong><span>مرور هوشمند در فاصله‌های زمانی مشخص تا مطالب در ذهن بمانند و فراموش نشوند.</span></li>
-          <li><strong>پلنر زبان</strong><span>برنامه‌ریزی، تعیین هدف، ثبت آموخته‌ها و زمان مطالعه در یک جای واحد.</span></li>
-          <li><strong>نمودار پیشرفت</strong><span>روند یادگیری، میزان فعالیت و پیشرفتت را در طول مسیر می‌بینی.</span></li>
+          <li><strong>میز کار تمرینی</strong><span>برای تمرین آموزش‌ها</span></li>
+          <li><strong>سیستم مرور VR</strong><span>برای مرور مطالب</span></li>
+          <li><strong>نمودار پیشرفت</strong><span>برای نمایش و ثبت روند یادگیری</span></li>
         </ul>
       </div>
     </section>
@@ -513,7 +509,7 @@
   <script>
     /* اگر مرورگر نسخهٔ کش‌شدهٔ قدیمی صفحه را نشان دهد، خودش نسخهٔ تازه را باز می‌کند */
     (function () {
-      var v = '305';
+      var v = '306';
       fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) {

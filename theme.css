@@ -1841,13 +1841,13 @@ body:not(.in-app) #path .vroad-dot{fill:#F4C542}
 
 /* ایستگاه‌ها: نشانگر شماره‌دار روی مسیر و عنوان کنار آن */
 body:not(.in-app) #path .vstations{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:40px}
-body:not(.in-app) #path .vstation{position:relative;display:flex;min-height:74px;align-items:flex-start}
-body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{margin-right:1%}
-body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{margin-right:22%}
+body:not(.in-app) #path .vstation{position:relative;display:flex;min-height:74px;align-items:flex-start;justify-content:center}
+body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{transform:translateX(44px)}
+body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{transform:translateX(-44px)}
 body:not(.in-app) #path .vstation-btn{
   display:flex;align-items:center;gap:14px;
-  margin-left:auto;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:right;
-  cursor:pointer;border-radius:999px;outline:none
+  padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;
+  cursor:pointer;border-radius:999px;outline:none;transition:transform .35s cubic-bezier(.22,.8,.24,1)
 }
 body:not(.in-app) #path .vstation-btn:focus-visible .vstation-label{box-shadow:0 0 0 3px rgba(244,197,66,.55)}
 body:not(.in-app) #path .vstation-num{
@@ -1859,7 +1859,7 @@ body:not(.in-app) #path .vstation-num{
   transition:background .25s,border-color .25s,color .25s,box-shadow .25s,transform .25s
 }
 body:not(.in-app) #path .vstation-label{
-  display:flex;flex-direction:column;gap:3px;text-align:right;
+  display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
   padding:11px 16px 12px;border-radius:16px;
   border:1px solid transparent;background:transparent;
   transition:background .25s,border-color .25s,box-shadow .25s
@@ -1906,33 +1906,33 @@ body:not(.in-app) #path .stage-panel-link{
   transform:translateY(-50%);transition:top .42s cubic-bezier(.22,.8,.24,1);pointer-events:none
 }
 body:not(.in-app) #path .stage-panel-link:after{content:'';position:absolute;left:-3px;top:50%;width:8px;height:8px;border-radius:50%;background:#F4C542;transform:translateY(-50%)}
-body:not(.in-app) #path .stage-panel-inner{width:100%;display:flex;flex-direction:column;align-items:stretch;text-align:right}
+body:not(.in-app) #path .stage-panel-inner{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
 body:not(.in-app) #path .stage-panel-inner.is-in{animation:sfPanelIn .3s cubic-bezier(.22,.9,.28,1)}
 @keyframes sfPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 body:not(.in-app) #path .stage-panel-badge{
-  align-self:flex-start;
+  align-self:center;
   display:inline-flex;align-items:center;gap:6px;
   padding:7px 14px;border-radius:999px;
   background:rgba(244,197,66,.14);border:1px solid rgba(244,197,66,.42);
   color:#F4C542;font-size:13px;font-weight:800;line-height:1.6
 }
 body:not(.in-app) #path .stage-panel-badge b{font-weight:900;color:#fff}
-body:not(.in-app) #path .stage-panel h3{margin:14px 0 8px;font-size:clamp(26px,2.5vw,34px);font-weight:900;letter-spacing:-.5px;line-height:1.5;color:#fff}
-body:not(.in-app) #path .stage-panel-desc{margin:0;font-size:15.5px;line-height:2.05;color:#C6D7EB;min-height:64px}
-body:not(.in-app) #path .stage-panel-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+body:not(.in-app) #path .stage-panel h3{margin:14px 0 8px;font-size:clamp(26px,2.5vw,34px);font-weight:900;letter-spacing:-.5px;line-height:1.5;color:#fff;text-align:center}
+body:not(.in-app) #path .stage-panel-desc{margin:0 auto;max-width:62ch;font-size:15.5px;line-height:2.05;color:#C6D7EB;min-height:64px;text-align:center}
+body:not(.in-app) #path .stage-panel-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;text-align:center}
 body:not(.in-app) #path .stage-panel-block{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
-body:not(.in-app) #path .stage-panel-block h4{margin:0 0 10px;font-size:13px;font-weight:800;color:#F4C542;line-height:1.6}
+body:not(.in-app) #path .stage-panel-block h4{margin:0 0 10px;font-size:13px;font-weight:800;color:#F4C542;line-height:1.6;text-align:center}
 body:not(.in-app) #path .stage-panel-topics,
 body:not(.in-app) #path .stage-panel-skills{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 body:not(.in-app) #path .stage-panel-topics li,
-body:not(.in-app) #path .stage-panel-skills li{position:relative;padding-right:20px;font-size:14.5px;font-weight:600;line-height:1.85;color:#E4EEF8}
+body:not(.in-app) #path .stage-panel-skills li{position:relative;padding-right:0;font-size:14.5px;font-weight:600;line-height:1.85;color:#E4EEF8;text-align:center}
 body:not(.in-app) #path .stage-panel-topics li:before,
 body:not(.in-app) #path .stage-panel-skills li:before{
-  content:'';position:absolute;right:2px;top:10px;width:8px;height:8px;border-radius:50%;
+  content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-left:8px;border-radius:50%;
   background:#F4C542;box-shadow:0 0 0 3px rgba(244,197,66,.16)
 }
-body:not(.in-app) #path .stage-panel-practice{margin:0;font-size:14.5px;line-height:2.05;color:#C6D7EB}
-body:not(.in-app) #path .stage-panel-cta{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+body:not(.in-app) #path .stage-panel-practice{margin:0;font-size:14.5px;line-height:2.05;color:#C6D7EB;text-align:center}
+body:not(.in-app) #path .stage-panel-cta{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
 body:not(.in-app) #path .stage-panel-cta .button{
   min-height:54px;padding:0 34px;border-radius:14px;
   font-size:18px;font-weight:900;
@@ -1943,25 +1943,69 @@ body:not(.in-app) #path .stage-panel-cta .button{
 body:not(.in-app) #path .stage-panel-cta .button:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.28),0 20px 36px -14px rgba(244,197,66,.75)!important}
 body:not(.in-app) #path .stage-panel-note{font-size:13px;font-weight:500;line-height:1.85;color:#9FB8D6}
 
-/* «یادگیری فقط به آموزش محدود نمی‌شود»: همان آبی پنل، هماهنگ با رودمپ */
+/* کارت «امکانات همراه یادگیری» — همان شیشهٔ آبی نوار امکانات ما */
 body:not(.in-app) #path .learn-tools{
-  margin-top:44px;padding:30px 30px 28px;border-radius:28px;position:relative;
+  max-width:960px;
+  margin:68px auto 0;
+  padding:14px 30px 15px;
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.13)!important;
   background:
     radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
     linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
-  border:1px solid rgba(255,255,255,.13)!important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    0 22px 44px -26px rgba(0,0,0,.9),
-    0 3px 0 rgba(0,0,0,.22)!important
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px -36px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  backdrop-filter:blur(22px) saturate(1.5)
 }
-body:not(.in-app) #path .learn-tools-head{text-align:center;max-width:680px;margin:0 auto 22px}
-body:not(.in-app) #path .learn-tools-title{margin:0 0 8px;font-size:clamp(20px,2.1vw,27px);font-weight:900;letter-spacing:-.3px;line-height:1.6;color:#fff}
-body:not(.in-app) #path .learn-tools-sub{margin:0;font-size:15px;line-height:1.95;color:#C6D7EB}
-body:not(.in-app) #path .learn-tools-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-body:not(.in-app) #path .learn-tools-list li{padding:18px 18px 16px;border-radius:18px;background:rgba(15,54,102,.36);border:1px solid rgba(255,255,255,.1);text-align:right}
-body:not(.in-app) #path .learn-tools-list strong{display:block;font-size:16.5px;font-weight:800;line-height:1.6;color:#fff;margin-bottom:6px}
-body:not(.in-app) #path .learn-tools-list span{display:block;font-size:13.5px;line-height:1.95;color:#B6C8DD}
+body:not(.in-app) #path .learn-tools-title{
+  margin:0 0 10px;
+  text-align:center;
+  font-size:clamp(21px,2vw,26px);
+  font-weight:800;
+  line-height:1.6;
+  color:#fff
+}
+body:not(.in-app) #path .learn-tools-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px
+}
+body:not(.in-app) #path .learn-tools-list li{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:7px 34px 7px 16px;
+  border-radius:14px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08)
+}
+body:not(.in-app) #path .learn-tools-list li:before{
+  content:'';
+  position:absolute;
+  right:14px;
+  top:17px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--sf-accent);
+  box-shadow:0 0 10px rgba(244,197,66,.55)
+}
+body:not(.in-app) #path .learn-tools-list strong{
+  font-size:18px;
+  font-weight:800;
+  line-height:1.7;
+  color:#fff
+}
+body:not(.in-app) #path .learn-tools-list span{
+  font-size:16px;
+  font-weight:500;
+  line-height:1.85;
+  color:#C6D7EB
+}
 
 /* تبلت: رودمپ تک‌ستونه و پنل کنار همان مرحله */
 @media(max-width:960px){
@@ -1970,22 +2014,23 @@ body:not(.in-app) #path .learn-tools-list span{display:block;font-size:13.5px;li
   body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:auto}
   body:not(.in-app) #path .stage-panel{transform:none!important;margin:14px 0 6px;padding:26px 24px 24px}
   body:not(.in-app) #path .stage-panel-link{display:none}
-  body:not(.in-app) #path .vstation{flex-direction:column;align-items:stretch}
-  body:not(.in-app) #path .vstation-btn{width:auto;margin-left:0;align-self:stretch}
+  body:not(.in-app) #path .vstation{flex-direction:column;align-items:center}
+  body:not(.in-app) #path .stage-panel{width:100%}
+  body:not(.in-app) #path .vstation-btn{width:auto;max-width:100%;align-self:center}
   body:not(.in-app) #path .vstations{gap:18px}
-  body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{margin-right:0}
-  body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{margin-right:12%}
+  body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{transform:translateX(14px)}
+  body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{transform:translateX(-14px)}
   body:not(.in-app) #path .vstation-label strong,
   body:not(.in-app) #path .vstation-label small{white-space:normal}
-  body:not(.in-app) #path .learn-tools{margin-top:34px;padding:26px 22px 24px;border-radius:24px}
-  body:not(.in-app) #path .learn-tools-list{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   body:not(.in-app) #path .path-head{margin-bottom:22px}
   body:not(.in-app) #path .path-sub{font-size:14.5px;margin-top:8px}
   body:not(.in-app) #path .vstations{gap:14px}
   body:not(.in-app) #path .vstation{min-height:0}
-  body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{margin-right:8%}
+  body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{transform:translateX(10px)}
+  body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{transform:translateX(-10px)}
+  body:not(.in-app) #path .vstation-label{padding-left:10px;padding-right:10px}
   body:not(.in-app) #path .vstation-btn{gap:10px}
   body:not(.in-app) #path .vstation-num{flex-basis:40px;width:40px;height:40px;font-size:16px}
   body:not(.in-app) #path .vstation-label{padding:8px 12px 9px;border-radius:14px}
@@ -2001,11 +2046,13 @@ body:not(.in-app) #path .learn-tools-list span{display:block;font-size:13.5px;li
   body:not(.in-app) #path .stage-panel-practice{font-size:14px}
   body:not(.in-app) #path .stage-panel-cta{margin-top:18px;gap:10px}
   body:not(.in-app) #path .stage-panel-cta .button{width:100%;justify-content:center;font-size:18px;min-height:52px}
-  body:not(.in-app) #path .learn-tools{margin-top:26px;padding:22px 16px 18px;border-radius:22px}
+  body:not(.in-app) #path .learn-tools{margin-top:30px;padding:20px 16px 18px;border-radius:22px}
+  body:not(.in-app) #path .learn-tools-title{margin-bottom:14px}
   body:not(.in-app) #path .learn-tools-list{grid-template-columns:1fr;gap:10px}
-  body:not(.in-app) #path .learn-tools-list li{padding:15px 16px 14px}
-  body:not(.in-app) #path .learn-tools-list strong{font-size:16px}
-  body:not(.in-app) #path .learn-tools-list span{font-size:13px}
+  body:not(.in-app) #path .learn-tools-list li{padding:12px 32px 12px 14px}
+  body:not(.in-app) #path .learn-tools-list li:before{top:22px;right:13px}
+  body:not(.in-app) #path .learn-tools-list strong{font-size:17px}
+  body:not(.in-app) #path .learn-tools-list span{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
   body:not(.in-app) #path .vroad-progress,

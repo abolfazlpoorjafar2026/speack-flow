@@ -773,10 +773,12 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(path, /<button class="button" data-start>شروع رایگان/, 'the panel carries the free start button');
   assert.doesNotMatch(path, /شروع این مرحله/, 'the per-stage button was not requested');
   assert.match(path, /class="learn-tools"/, 'the companion card sits under the roadmap');
-  assert.ok(path.includes('یادگیری فقط به آموزش محدود نمی‌شود'), 'the companion title is the requested one');
-  for (const label of ['میز کار تمرینی', 'سیستم مرور VR', 'پلنر زبان', 'نمودار پیشرفت', 'مرور هوشمند در فاصله‌های زمانی مشخص', 'برنامه‌ریزی، تعیین هدف، ثبت آموخته‌ها و زمان مطالعه', 'روند یادگیری، میزان فعالیت و پیشرفتت']) assert.ok(path.includes(label), label);
+  assert.ok(path.includes('<h3 class="learn-tools-title" id="learn-tools-title">امکانات همراه یادگیری</h3>'), 'the previous companion card is restored');
+  for (const label of ['میز کار تمرینی', 'برای تمرین آموزش‌ها', 'سیستم مرور VR', 'برای مرور مطالب', 'نمودار پیشرفت', 'برای نمایش و ثبت روند یادگیری']) assert.ok(path.includes(label), label);
   const toolsList = path.match(/class="learn-tools-list"[\s\S]*?<\/ul>/)[0];
-  assert.equal((toolsList.match(/<li>/g) || []).length, 4, 'the four companion tools');
+  assert.equal((toolsList.match(/<li>/g) || []).length, 3, 'the three companion tools of the previous card');
+  assert.ok(!toolsList.includes('پلنر زبان'), 'the four-tool card is replaced');
+  assert.doesNotMatch(path, /یادگیری فقط به آموزش محدود نمی‌شود/);
   for (const old of ['class="companion"', 'class="progress-chart"', 'class="path-cta"', 'class="learn-bar"', 'class="stage-sprite"', 'class="stage-panel-art"', 'class="vstation-platform"', 'class="vstation-glyph"']) assert.ok(!path.includes(old), 'old markup is replaced: ' + old);
   const script = html.slice(html.indexOf('/* مسیر یادگیری: نقشهٔ راه تعاملی'), html.indexOf('</script>', html.indexOf('/* مسیر یادگیری: نقشهٔ راه تعاملی')));
   assert.match(script, /addEventListener\('mouseenter'/, 'hover changes the stage');
@@ -795,6 +797,10 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(theme, /#path \.stage-panel-link\{/, 'connector between panel and stage');
   assert.match(theme, /#path \.stage-panel\{[\s\S]*?radial-gradient\(120% 100% at 50% -20%,rgba\(70,132,202,\.4\)/, 'the panel uses the same blue as the features and problem cards');
   assert.match(theme, /@media\(max-width:960px\)\{[\s\S]*?#path \.vstation\{flex-direction:column/, 'mobile stacks the panel under the selected stage');
+  assert.match(theme, /#path \.vstation{[^}]*justify-content:center/, 'stations are centered');
+  assert.match(theme, /#path \.vstation-label{[^}]*text-align:center/, 'station labels are centered');
+  assert.match(theme, /#path \.stage-panel-inner{[^}]*text-align:center/, 'panel descriptions are centered');
+  assert.match(theme, /#path \.stage-panel-cta{[^}]*justify-content:center/, 'panel actions are centered');
   const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="faq"'));
   assert.match(plans, /class="plan-num" dir="ltr">۱ ٬ ۲۹۰ ٬ ۰۰۰</, 'Pro price is the monthly one and is spaced from its separators');
   assert.doesNotMatch(plans, /<h3|<p[\s>]/, 'the two lines under the price are removed in both plans');
