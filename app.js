@@ -157,6 +157,21 @@
     };
     tickPoll();
   }
+  function updateLandingStart() {
+    const label = signedIn ? 'ورود به پنل' : 'شروع رایگان';
+    document.querySelectorAll('[data-start]').forEach(button => {
+      if (button.__sfLabel === label) return;
+      const arrow = button.querySelector ? button.querySelector('.arrow') : null;
+      if (arrow && typeof document.createTextNode === 'function') {
+        const textNode = Array.from(button.childNodes || []).find(node => node.nodeType === 3 && node.textContent.trim());
+        if (textNode) textNode.textContent = label;
+        else button.insertBefore(document.createTextNode(label + ' '), arrow);
+      } else {
+        button.textContent = label;
+      }
+      button.__sfLabel = label;
+    });
+  }
   const otpRequest = (path, payload) => apiSend('POST', path, payload);
   const saveAuthToken = token => { authToken = token || ''; try { if (authToken) localStorage.setItem('speakflow-auth-token', authToken); else localStorage.removeItem('speakflow-auth-token'); } catch (_) {} };
   const money = value => value.toLocaleString('fa-IR');
@@ -735,7 +750,7 @@
     stopResendTimer();
     stopBalePolling();
     let route = location.hash.startsWith('#/') ? location.hash.slice(2).split('?')[0] : '';
-    if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.body.classList.remove('auth-screen'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
+    if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.body.classList.remove('auth-screen'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; updateLandingStart(); return; }
     if (route === 'onboarding') { if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login'); return; }
     if (route === 'password' && !passwordPending) { go(signedIn ? 'dashboard' : 'login'); return; }
     if (route !== 'password' && route !== 'verify') passwordPending = false;

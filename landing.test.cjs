@@ -1454,6 +1454,18 @@ test('Bale wallet payment: order, webhook invoice, pre-checkout, confirmation an
   }
 });
 
+test('landing CTAs switch to «ورود به پنل» once the user is signed in', () => {
+  const a = setup();
+  a.route('');
+  assert.ok(a.starts.length >= 5);
+  assert.ok(a.starts.every(b => b.textContent === 'شروع رایگان'), 'visitors see the free-start label');
+  a.signIn();
+  a.route('');
+  assert.ok(a.starts.every(b => b.textContent === 'ورود به پنل'), 'signed-in users see the panel label on every CTA');
+  a.starts[0].fire('click');
+  assert.equal(a.location.hash, '/dashboard');
+});
+
 test('page version stays in sync so cached HTML refreshes itself', () => {
   const inline = html.match(/var v = '(\d+)'/);
   const css = html.match(/theme\.css\?v=(\d+)/);
