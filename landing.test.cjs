@@ -203,6 +203,8 @@ test('password page after the code matches the auth cards: brand, title, two pas
   assert.equal([...out.matchAll(/type="password"/g)].length, 2);
   assert.match(out, /placeholder="رمز عبور"/);
   assert.match(out, /placeholder="تکرار رمز عبور"/);
+  assert.equal([...out.matchAll(/class="auth-eye"/g)].length, 2);
+  assert.match(out, /class="auth-eye" data-eye="auth-password-confirm" aria-label="نمایش رمز عبور" aria-pressed="false"/);
   assert.match(out, /class="button auth-submit" type="submit">ثبت رمز عبور</);
   assert.doesNotMatch(out, /auth-switch|verify-links|verify-timer|otp-box|app-kicker|<small/);
   const form = a.elements.get('#password-form');

@@ -178,8 +178,8 @@
           <p class="auth-verify-sub">یه رمز عبور برای حسابت انتخاب کن.</p>
         </div>
         <form id="password-form" class="auth-form" novalidate>
-          <label class="auth-field auth-pass-field"><span class="sr-only">رمز عبور</span><input id="auth-password" name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="رمز عبور"></label>
-          <label class="auth-field auth-pass-field"><span class="sr-only">تکرار رمز عبور</span><input id="auth-password-confirm" name="confirm" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="تکرار رمز عبور"></label>
+          <label class="auth-field auth-pass-field"><span class="sr-only">رمز عبور</span><input id="auth-password" name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="رمز عبور"><button type="button" class="auth-eye" data-eye="auth-password" aria-label="نمایش رمز عبور" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></label>
+          <label class="auth-field auth-pass-field"><span class="sr-only">تکرار رمز عبور</span><input id="auth-password-confirm" name="confirm" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="تکرار رمز عبور"><button type="button" class="auth-eye" data-eye="auth-password-confirm" aria-label="نمایش رمز عبور" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></label>
           <div id="password-error" class="auth-error" role="status" hidden></div>
           <button class="button auth-submit" type="submit">ثبت رمز عبور</button>
         </form>
@@ -647,6 +647,16 @@
       if (error) error.hidden = true;
       passwordPending = false;
       go(destination);
+    });
+    Array.from(document.querySelectorAll('#password-form .auth-eye')).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = $('#' + btn.getAttribute('data-eye'));
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(show));
+        btn.setAttribute('aria-label', show ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور');
+      });
     });
     const otpBoxes = Array.from(document.querySelectorAll('#verify-form .otp-box'));
     if (otpBoxes.length) {
