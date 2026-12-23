@@ -18,7 +18,7 @@
   let privacyConfirm = false;
   let viewStage = state.stage;
   let screen = 'dashboard';
-  let resendLeft = 120;
+  let resendLeft = 60;
   let resendTimer = null;
   const iconPaths = {
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
@@ -76,7 +76,11 @@
       if (resendLeft > 0) resendLeft--;
       var el = $('#verify-timer');
       if (el) el.textContent = fmtLeft(resendLeft);
-      if (resendLeft <= 0) stopResendTimer();
+      if (resendLeft <= 0) {
+        stopResendTimer();
+        var wrap = $('.verify-timer-wrap'); if (wrap) wrap.hidden = true;
+        var btn = $('.verify-resend'); if (btn) btn.disabled = false;
+      }
     }, 1000);
   }
   const money = value => value.toLocaleString('fa-IR');
@@ -134,28 +138,28 @@
     </div>`;
   }
   function verify() {
+    const boxes = [0, 1, 2, 3, 4, 5].map(i => `<input class="otp-box" type="text" inputmode="numeric" autocomplete="${i === 0 ? 'one-time-code' : 'off'}" maxlength="1" aria-label="رقم ${faDigits(i + 1)}">`).join('');
     return `<div class="auth-page auth-page-single">
-      <div class="auth-panel">
+      <div class="auth-panel verify-panel">
         <div class="auth-panel-head">
-          <span class="auth-brand auth-brand-sm en">Speak<span>Flow</span></span>
-          <h1 class="app-page-title auth-hero-title" tabindex="-1">کد تأیید را وارد کنید</h1>
-          <p class="auth-verify-sub">کد تأیید به شماره <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> ارسال شد.</p>
+          <span class="auth-brand en">Speak<span>Flow</span></span>
+          <h1 class="app-page-title auth-hero-title" tabindex="-1">کد <span class="hl">تأیید</span> رو وارد کن</h1>
+          <p class="auth-verify-sub">کد ارسال‌شده به شماره <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> رو وارد کنید.</p>
         </div>
-        <form id="verify-form" class="auth-form" novalidate>
-          <label class="auth-field auth-code-field"><span class="sr-only">کد تأیید</span>
-            <input id="auth-code" name="code" type="text" inputmode="numeric" dir="ltr" lang="en" autocomplete="one-time-code" maxlength="6" required placeholder=" ">
-          </label>
+        <form id="verify-form" class="auth-form verify-form" novalidate>
+          <div class="otp-row" dir="ltr" role="group" aria-label="کد تأیید">${boxes}</div>
+          <input type="hidden" id="auth-code" name="code" value="">
           <div id="verify-status" role="status">${authStatus ? `<div class="auth-error">${esc(authStatus)}</div>` : ''}</div>
-          <div class="verify-options">
-            <button type="button" class="auth-link verify-opt" data-action="edit-phone">تغییر شماره</button>
-            <div class="verify-resend">
-              <span class="verify-timer" id="verify-timer">${fmtLeft(resendLeft)}</span>
-              <button type="button" class="auth-link verify-opt" data-action="code-resend">ارسال مجدد</button>
-            </div>
+          <div class="verify-timer-wrap"${resendLeft <= 0 ? ' hidden' : ''}>
+            <span class="verify-timer"><svg class="verify-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>تا ارسال مجدد</span><b id="verify-timer">${fmtLeft(resendLeft)}</b></span>
           </div>
-          <button class="button auth-submit" type="submit">تأیید و ورود</button>
+          <button class="button auth-submit" type="submit">تأیید کد</button>
         </form>
-        <details class="app-demo-controls"><summary>نمایش حالت‌های خطای کد (نمایشی)</summary>${action('کد اشتباه', 'code-wrong', 'outline')}${action('کد منقضی', 'code-expired', 'outline')}</details>
+        <p class="verify-links">
+          <span class="verify-pair"><span>کد رو دریافت نکردید؟</span><button type="button" class="auth-link verify-resend" data-action="code-resend"${resendLeft > 0 ? ' disabled' : ''}>ارسال مجدد</button></span>
+          <i class="verify-bar" aria-hidden="true"></i>
+          <span class="verify-pair"><span>شماره اشتباهه؟</span><button type="button" class="auth-link" data-action="edit-phone">تغییر شماره</button></span>
+        </p>
       </div>
     </div>`;
   }
@@ -598,16 +602,48 @@
       if (error) error.hidden = true;
       authProfile = { name: authMode === 'login' ? '' : `${first} ${last}`.trim(), phone };
       authStatus = '';
-      resendLeft = 120;
+      resendLeft = 60;
       go('verify');
     });
     const verifyForm = $('#verify-form');
     verifyForm?.addEventListener('submit', event => {
       event.preventDefault();
       const code = String(new FormData(event.target).get('code') || '').replace(/[^0-9]/g, '');
-      if (code && code.length !== 6) { authStatus = 'کد باید شش رقم باشد.'; render(); return; }
+      if (code.length !== 6) { authStatus = 'کد باید شش رقم باشد.'; render(); return; }
       signedIn = true; save(); go(destination);
     });
+    const otpBoxes = Array.from(document.querySelectorAll('#verify-form .otp-box'));
+    if (otpBoxes.length) {
+      const codeField = $('#auth-code');
+      const syncCode = () => { if (codeField) codeField.value = otpBoxes.map(b => b.value).join(''); };
+      const enDigits = v => String(v)
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[^0-9]/g, '');
+      const focusAt = n => { const b = otpBoxes[Math.max(0, Math.min(otpBoxes.length - 1, n))]; if (b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } } };
+      otpBoxes.forEach((box, i) => {
+        box.addEventListener('input', () => {
+          box.value = enDigits(box.value).slice(-1);
+          syncCode();
+          if (box.value && i < otpBoxes.length - 1) focusAt(i + 1);
+        });
+        box.addEventListener('keydown', e => {
+          if (e.key === 'Backspace' && !box.value && i > 0) { e.preventDefault(); otpBoxes[i - 1].value = ''; syncCode(); focusAt(i - 1); }
+          else if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); focusAt(i - 1); }
+          else if (e.key === 'ArrowRight' && i < otpBoxes.length - 1) { e.preventDefault(); focusAt(i + 1); }
+        });
+        box.addEventListener('paste', e => {
+          e.preventDefault();
+          const data = e.clipboardData || window.clipboardData;
+          const digits = enDigits(data && data.getData ? data.getData('text') : '').slice(0, otpBoxes.length - i);
+          if (!digits) return;
+          digits.split('').forEach((d, k) => { if (otpBoxes[i + k]) otpBoxes[i + k].value = d; });
+          syncCode();
+          focusAt(i + digits.length);
+        });
+      });
+      focusAt(0);
+    }
     $('#settings-form')?.addEventListener('submit', event => { event.preventDefault(); const d = new FormData(event.target); for (const key of ['goal', 'interest', 'minutes']) state.preferences[key] = d.get(key); state.preferences.reminder = d.has('reminder'); save(); $('#settings-feedback').innerHTML = note('ترجیح‌هات در همین مرورگر ذخیره شد.', 'success'); });
     $('#support-form')?.addEventListener('submit', event => { event.preventDefault(); supportDraft = true; $('#support-feedback').innerHTML = note('پیش‌نمایش درخواست آماده شد؛ ارسال واقعی انجام نشده. برای اتصال پشتیبانی به سرویس نیاز داریم.', 'success'); });
     $('#recall-form')?.addEventListener('submit', event => {
@@ -668,7 +704,7 @@
     'edit-phone': () => { authStatus = ''; go('login'); },
     'code-wrong': () => { authStatus = 'کد واردشده درست نیست. در نسخهٔ واقعی، می‌تونی اصلاحش کنی یا بعد از مهلت دوباره درخواست بدی.'; render(); },
     'code-expired': () => { authStatus = 'مهلت کد تموم شده؛ کد تازه درخواست کن.'; render(); },
-    'code-resend': () => { authStatus = 'حالت ارسال مجدد نمایش داده شد؛ هیچ پیامکی ارسال نشده.'; resendLeft = 120; render(); },
+    'code-resend': () => { authStatus = 'حالت ارسال مجدد نمایش داده شد؛ هیچ پیامکی ارسال نشده.'; resendLeft = 60; render(); },
     start: el => { const stage = Number(el.dataset.stage); if (C.start(state, stage, el.dataset.lesson)) { save(); go('lesson'); } else if (!C.canAccessStage(state, stage)) { go('subscription'); } else { go('roadmap'); } },
     resume: () => { if (!state.session) { go('roadmap'); return; } if (state.session.step === 'practice') { plannerTab = 'practice'; plannerPinned = false; go('planner'); } else go('lesson'); },
     'open-practice': () => { plannerTab = 'practice'; plannerPinned = false; plannerMessage = ''; go('planner'); },

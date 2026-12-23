@@ -123,7 +123,7 @@ test('login validates names and phone before requesting a code', () => {
   bf.fire('submit', { target: bf });
   assert.equal(b.location.hash, '/verify');
   b.route('verify');
-  assert.match(b.output(), /کد تأیید به شماره <bdi>۰۹۱۲۱۲۳۴۵۶۷<\/bdi> ارسال شد/);
+  assert.match(b.output(), /کد ارسال‌شده به شماره <bdi>۰۹۱۲۱۲۳۴۵۶۷<\/bdi> رو وارد کنید\./);
 });
 
 test('login page has no side panel, consent box or demo login and sits centered', () => {
@@ -142,22 +142,26 @@ test('login page has no side panel, consent box or demo login and sits centered'
   assert.doesNotMatch(out, /پیامک می‌شود\. در این نسخه/);
 });
 
-test('verify page is clean: one big title, no kicker, no field label, no hint and a six-line code box', () => {
+test('verify page follows the OTP design: brand, title with yellow word, six code boxes, timer, resend and change number', () => {
   const a = setup(); a.route('login');
   const login = a.elements.get('#login-form');
   login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
   login.fire('submit', { target: login });
   a.route('verify');
   const out = a.output();
-  assert.match(out, /class="app-page-title auth-hero-title" tabindex="-1">کد تأیید را وارد کنید</);
-  assert.doesNotMatch(out, /auth-kicker|auth-code-field"><span>کد تأیید|پیامکی ارسال نمی‌شود/);
-  assert.match(out, /class="auth-field auth-code-field"><span class="sr-only">کد تأیید<\/span>/);
-  assert.match(out, /class="auth-brand auth-brand-sm en">Speak<span>Flow<\/span>/);
+  assert.match(out, /class="auth-brand en">Speak<span>Flow<\/span>/);
+  assert.match(out, /class="app-page-title auth-hero-title" tabindex="-1">کد <span class="hl">تأیید<\/span> رو وارد کن</);
+  assert.match(out, /کد ارسال‌شده به شماره <bdi>۰۹۳۵۱۱۱۲۲۳۳<\/bdi> رو وارد کنید\./);
+  assert.equal([...out.matchAll(/class="otp-box"/g)].length, 6);
+  assert.match(out, /<input type="hidden" id="auth-code" name="code"/);
   assert.match(out, /id="verify-timer"/);
-  assert.doesNotMatch(out, /auth-switch/);
-  assert.ok(out.indexOf('verify-options') < out.indexOf('auth-submit'), 'options sit above the submit button');
-  const themeCss = fs.readFileSync(`${__dirname}/theme.css`, 'utf8');
-  assert.ok(themeCss.includes('.auth-code-field input') && themeCss.includes('background-size:100% 24px'), 'code box draws six evenly spaced lines');
+  assert.match(out, /data-action="code-resend" disabled>ارسال مجدد</);
+  assert.match(out, /data-action="edit-phone">تغییر شماره</);
+  assert.match(out, /auth-submit" type="submit">تأیید کد</);
+  assert.doesNotMatch(out, /auth-kicker|auth-switch|app-demo-controls/);
+  assert.ok(out.indexOf('otp-row') < out.indexOf('verify-timer'));
+  assert.ok(out.indexOf('verify-timer') < out.indexOf('auth-submit'), 'timer sits above the submit button');
+  assert.ok(out.indexOf('auth-submit') < out.indexOf('verify-links'), 'links sit below the submit button');
 });
 
 test('verify rejects a short code and shows the phone number without the name', () => {
@@ -167,7 +171,7 @@ test('verify rejects a short code and shows the phone number without the name', 
   login.fire('submit', { target: login });
   a.route('verify');
   assert.doesNotMatch(a.output(), /سارا احمدی/);
-  assert.match(a.output(), /کد تأیید به شماره <bdi>۰۹۳۵۱۱۱۲۲۳۳<\/bdi> ارسال شد/);
+  assert.match(a.output(), /کد ارسال‌شده به شماره <bdi>۰۹۳۵۱۱۱۲۲۳۳<\/bdi> رو وارد کنید\./);
   const verify = a.elements.get('#verify-form');
   verify.values = { code: '12' };
   verify.fire('submit', { target: verify });
