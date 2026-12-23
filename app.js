@@ -582,6 +582,7 @@
     const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap'];
     if (!signedIn && !publicPages.includes(route)) { destination = route; authMode = 'login'; go('login'); return; }
     landing.hidden = true; shell.hidden = false; document.body.classList.add('in-app');
+    const prevScreen = screen;
     screen = route;
     shell.setAttribute('data-screen', route);
     document.title = labels[route] + ' | SpeakFlow';
@@ -589,7 +590,15 @@
     const authLayout = route === 'login' || route === 'verify' || route === 'password';
     if (authLayout) document.body.classList.add('auth-screen'); else document.body.classList.remove('auth-screen');
     const content = pageContent.includes('app-page-title') ? pageContent : head(labels[route], 'قدم بعدی رو از همین‌جا انتخاب کن.') + pageContent;
-    if (authLayout) { shell.innerHTML = `<div class="auth-shell">${pageContent}</div>`; if (route === 'verify') startResendTimer(); window.scrollTo(0, 0); bindForms(); return; }
+    if (authLayout) {
+      const order = ['login', 'verify', 'password'];
+      const dir = prevScreen === route ? 'none' : (order.indexOf(prevScreen) > order.indexOf(route) && order.includes(prevScreen)) ? 'back' : 'fwd';
+      shell.innerHTML = `<div class="auth-shell" data-auth-dir="${dir}">${pageContent}</div>`;
+      if (route === 'verify') startResendTimer();
+      window.scrollTo(0, 0);
+      bindForms();
+      return;
+    }
     shell.innerHTML = `<div class="app-layout"><aside class="app-sidebar">${navItems.map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</aside><main class="app-workspace" id="app-main">${content}</main></div><nav class="app-footer-nav" aria-label="منوی فضای یادگیری">${navItems.filter(([r]) => ['dashboard', 'roadmap', 'planner', 'progress', 'settings'].includes(r)).map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</nav>`;
     shell.querySelector('.app-page-title')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);

@@ -2843,3 +2843,18 @@ body.in-app .app-sidebar{top:22px;min-height:calc(100dvh - 44px)}
 
 /* صفحهٔ تنظیم رمز عبور: آیکن قفل مثل آیکن‌های فیلدهای ورود */
 body.in-app .auth-page .auth-pass-field input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB8D6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")!important}
+
+/* جابه‌جایی بین سه صفحهٔ ورود، کد تأیید و رمز عبور: کارت جدید از جهت جلو/عقب وارد می‌شود */
+@keyframes sfAuthInFwd{
+  from{opacity:0;transform:translateX(-46px) scale(.975)}
+  to{opacity:1;transform:none}
+}
+@keyframes sfAuthInBack{
+  from{opacity:0;transform:translateX(46px) scale(.975)}
+  to{opacity:1;transform:none}
+}
+body.auth-screen .auth-shell[data-auth-dir=fwd] .auth-page{animation:sfAuthInFwd .46s cubic-bezier(.22,.8,.24,1) both}
+body.auth-screen .auth-shell[data-auth-dir=back] .auth-page{animation:sfAuthInBack .46s cubic-bezier(.22,.8,.24,1) both}
+@media(prefers-reduced-motion:reduce){
+  body.auth-screen .auth-shell .auth-page{animation:none!important}
+}

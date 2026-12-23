@@ -225,6 +225,23 @@ test('password page is only reachable right after the code is confirmed', () => 
   assert.equal(b.location.hash, '/dashboard');
 });
 
+test('auth pages animate between signup, code and password with direction', () => {
+  const a = setup(); a.route('login');
+  assert.match(a.output(), /data-auth-dir="fwd"/);
+  const login = a.elements.get('#login-form');
+  login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
+  login.fire('submit', { target: login });
+  a.route('verify');
+  assert.match(a.output(), /data-auth-dir="fwd"/);
+  a.route('verify');
+  assert.match(a.output(), /data-auth-dir="none"/);
+  const v = a.elements.get('#verify-form'); v.values = { code: '123456' }; v.fire('submit', { target: v });
+  a.route('password');
+  assert.match(a.output(), /data-auth-dir="fwd"/);
+  a.route('login');
+  assert.match(a.output(), /data-auth-dir="back"/);
+});
+
 test('login page switches between signup and sign-in copy', () => {
   const a = setup(); a.route('login');
   assert.match(a.output(), /app-page-title" tabindex="-1">ثبت نام</);
