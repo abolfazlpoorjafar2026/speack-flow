@@ -52,7 +52,7 @@ function complete(s, stage, topic, now = 1000) { assert.equal(C.start(s, stage, 
 
 test('landing retains brand, slogan and real internal anchors; obsolete dialog removed', () => {
   assert.match(html, /<html lang="fa" dir="rtl">/);
-  assert.match(html, /<p>با SpeakFlow آموزش ببین، تمرین کن و انگلیسی رو<br>برای استفاده تو دنیای واقعی یاد بگیر\.<\/p>/);
+  assert.match(html, /<p><span class="hero-sub-d">با SpeakFlow آموزش ببین، تمرین کن و انگلیسی رو<br>برای استفاده تو دنیای واقعی یاد بگیر\.<\/span><span class="hero-sub-m">مکالمه واقعی رو با SpeakFlow یادبگیر<\/span><\/p>/);
   assert.doesNotMatch(html, /<dialog|دوره‌ها|اساتید/);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(ids.length, new Set(ids).size);
@@ -717,7 +717,7 @@ test('hero keeps one message, one CTA and a live practice dashboard', () => {
   const hero = html.slice(heroStart, heroEnd);
   assert.match(hero, /id="hero-title"/);
   assert.match(hero, /id="hero-title">همراه تو در<br>مسیر <span>مکالمه انگلیسی<\/span><\/h1>/);
-  assert.match(hero, /<p>با SpeakFlow آموزش ببین، تمرین کن و انگلیسی رو<br>برای استفاده تو دنیای واقعی یاد بگیر\.<\/p>/);
+  assert.match(hero, /<p><span class="hero-sub-d">با SpeakFlow آموزش ببین، تمرین کن و انگلیسی رو<br>برای استفاده تو دنیای واقعی یاد بگیر\.<\/span><span class="hero-sub-m">مکالمه واقعی رو با SpeakFlow یادبگیر<\/span><\/p>/);
   assert.match(hero, /<button class="button" data-start>شروع رایگان<span class="arrow" aria-hidden="true">←<\/span><\/button>/);
   assert.doesNotMatch(hero, /class="eyebrow"/);
   assert.match(hero, /class="hero-actions"|<button class="button" data-start>شروع رایگان/);
