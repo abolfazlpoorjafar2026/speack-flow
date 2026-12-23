@@ -2780,3 +2780,9 @@ body.in-app .auth-page .verify-timer{
   color:#fff;font-family:'DM Sans',Peyda,sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;
   font-variant-numeric:tabular-nums
 }
+
+/* صفحهٔ کد تأیید: لوگوی SpeakFlow کوچک‌تر و همان بالا */
+body.in-app .auth-page .auth-brand.auth-brand-sm{font-size:24px;letter-spacing:-.8px;margin:0 0 6px}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-brand.auth-brand-sm{font-size:22px}
+}

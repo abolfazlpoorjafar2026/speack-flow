@@ -137,7 +137,7 @@
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
-          <span class="auth-brand en">Speak<span>Flow</span></span>
+          <span class="auth-brand auth-brand-sm en">Speak<span>Flow</span></span>
           <h1 class="app-page-title auth-hero-title" tabindex="-1">کد تأیید را وارد کنید</h1>
           <p class="auth-verify-sub">کد تأیید به شماره <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> ارسال شد.</p>
         </div>

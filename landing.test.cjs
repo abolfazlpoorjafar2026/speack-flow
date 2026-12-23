@@ -152,7 +152,7 @@ test('verify page is clean: one big title, no kicker, no field label, no hint an
   assert.match(out, /class="app-page-title auth-hero-title" tabindex="-1">کد تأیید را وارد کنید</);
   assert.doesNotMatch(out, /auth-kicker|auth-code-field"><span>کد تأیید|پیامکی ارسال نمی‌شود/);
   assert.match(out, /class="auth-field auth-code-field"><span class="sr-only">کد تأیید<\/span>/);
-  assert.match(out, /class="auth-brand en">Speak<span>Flow<\/span>/);
+  assert.match(out, /class="auth-brand auth-brand-sm en">Speak<span>Flow<\/span>/);
   assert.match(out, /id="verify-timer"/);
   assert.doesNotMatch(out, /auth-switch/);
   assert.ok(out.indexOf('verify-options') < out.indexOf('auth-submit'), 'options sit above the submit button');
