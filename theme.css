@@ -2734,3 +2734,11 @@ body.in-app .auth-page .auth-submit:hover{background:#f4c542!important;color:#0E
   body.in-app .auth-page .auth-brand{font-size:36px}
   body.in-app .auth-page .auth-panel-head h1{font-size:22px}
 }
+
+/* کارت ورود/ثبت‌نام: کمی بالاتر و کمی تیره‌تر */
+body.auth-screen .auth-page.auth-page-single{margin-bottom:44px}
+body.in-app .auth-page.auth-page-single{
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.07),rgba(70,132,202,0) 56%),
+    linear-gradient(168deg,#0a2445 0%,#061831 48%,#010914 100%)!important
+}
