@@ -116,8 +116,9 @@
     const orderStatuses = ['preview', 'success', 'failed', 'pending', 'cancelled'];
     const cleanPhone = v => (typeof v === 'string' && /^09[0-9]{9}$/.test(v)) ? v : '';
     const cleanName = v => (typeof v === 'string' ? v.trim().slice(0, 80) : '');
+    const cleanPayUrl = v => (typeof v === 'string' && /^https:\/\/ble\.ir\/[A-Za-z0-9_]+\?start=SF-[0-9]{1,8}$/.test(v)) ? v : '';
     const cleanOrder = o => (o && typeof o === 'object' && typeof o.id === 'string' && /^SF-[0-9]{1,8}$/.test(o.id) && planNames.includes(o.plan) && orderStatuses.includes(o.status))
-      ? { id: o.id, plan: o.plan, amount: prices[o.plan] || 0, status: o.status, createdAt: Number.isFinite(o.createdAt) ? o.createdAt : 0, name: cleanName(o.name), phone: cleanPhone(o.phone) }
+      ? { id: o.id, plan: o.plan, amount: prices[o.plan] || 0, status: o.status, createdAt: Number.isFinite(o.createdAt) ? o.createdAt : 0, name: cleanName(o.name), phone: cleanPhone(o.phone), payUrl: cleanPayUrl(o.payUrl) }
       : null;
     s.cart = [...new Set((Array.isArray(raw.cart) ? raw.cart : []).filter(p => planNames.includes(p) && prices[p] > 0))];
     if (raw.buyer && typeof raw.buyer === 'object') s.buyer = { name: cleanName(raw.buyer.name), phone: cleanPhone(raw.buyer.phone) };
@@ -129,7 +130,7 @@
     s.orderSeq = Math.max(s.orderSeq, ...s.orders.map(o => (Number(o.id.slice(3)) || 0) - 1000));
     if (raw.order && planNames.includes(raw.order.plan) && orderStatuses.includes(raw.order.status)) {
       const o = cleanOrder(raw.order);
-      s.order = o ? { plan: o.plan, status: o.status, id: o.id, amount: o.amount, createdAt: o.createdAt, name: o.name, phone: o.phone } : { plan: raw.order.plan, status: raw.order.status };
+      s.order = o ? { plan: o.plan, status: o.status, id: o.id, amount: o.amount, createdAt: o.createdAt, name: o.name, phone: o.phone, payUrl: o.payUrl } : { plan: raw.order.plan, status: raw.order.status };
     }
     return s;
   }

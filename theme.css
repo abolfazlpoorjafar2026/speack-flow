@@ -3017,3 +3017,13 @@ body:not(.in-app) .hero-sub-m{display:none}
   .rv-art{width:28px;height:28px}
   .rv-body p{font-size:11.5px;line-height:1.6}
 }
+/* ============================================================
+   صفحهٔ پرداخت با کیف پول بله: راهنمای سه‌مرحله‌ای و دکمهٔ اصلی
+   ============================================================ */
+.bale-steps{list-style:none;counter-reset:bale;display:grid;gap:8px;margin:16px 0 18px;padding:0}
+.bale-steps li{position:relative;counter-increment:bale;padding:10px 46px 10px 14px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.85;color:var(--sf-text-2)}
+.bale-steps li:before{content:counter(bale,persian);position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:#F4C542;color:#0F3666;font-family:'Peyda',sans-serif;font-weight:800;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+.bale-pay{text-decoration:none}
+@media(max-width:760px){
+  .bale-steps li{font-size:13.5px;padding:9px 42px 9px 12px}
+}

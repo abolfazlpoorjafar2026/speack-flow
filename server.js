@@ -5,6 +5,14 @@
 //   POST /api/otp/verify  { phone, code }  → verifies the code
 // The SMS.ir API key stays on the server: SMSIR_API_KEY, SMSIR_TEMPLATE_ID
 // (optional SMSIR_OTP_PARAM, default CODE) come from the environment.
+// Bale wallet payments (bot @speakflowbot, provider token from @botfather):
+//   POST /api/bale/order       Bearer <token> { name, phone } → pending order + payUrl (ble.ir/<bot>?start=SF-xxxx)
+//   GET  /api/bale/order/:id   Bearer <token> → order status + user plan
+//   POST /api/bale/webhook     Bale bot updates (/start, pre_checkout_query, successful_payment)
+//   Env: BALE_BOT_TOKEN, BALE_PROVIDER_TOKEN, BALE_BOT_USERNAME (default speakflowbot),
+//        BALE_WEBHOOK_SECRET (required in ?secret= or X-Telegram-Bot-Api-Secret-Token),
+//        BALE_API_BASE (default https://tapi.bale.ai), BALE_PRICE_RIAL (default 12900000).
+// Orders live in DATA_DIR/orders.json on the same persistent disk as the accounts.
 // Accounts (users, salted password hashes, sessions) live in DATA_DIR/accounts.json
 // on the persistent disk (liara.json mounts the disk at /data).
 //   POST /api/auth/complete-signup { firstName, lastName, phone, password, confirm }
@@ -222,8 +230,12 @@ function createAccountService({ env, now, root }) {
       console.error('accounts save failed:', error && error.message);
     }
   }
+  function activePlan(user) {
+    return user && user.plan === 'Pro' && Number(user.planUntil) > now() ? 'Pro' : 'Free';
+  }
   function publicUser(user) {
-    return { id: user.id, firstName: user.firstName, lastName: user.lastName, name: normalizeName(user.firstName + ' ' + user.lastName), phone: user.phone };
+    const plan = activePlan(user);
+    return { id: user.id, firstName: user.firstName, lastName: user.lastName, name: normalizeName(user.firstName + ' ' + user.lastName), phone: user.phone, plan, planUntil: plan === 'Pro' ? Number(user.planUntil) : 0 };
   }
   function newSession(user) {
     const token = crypto.randomBytes(32).toString('hex');
@@ -289,7 +301,206 @@ function createAccountService({ env, now, root }) {
     return { status: 200, body: { ok: true } };
   }
 
-  return { completeSignup, login, me, logout };
+  function resolve(rawToken) {
+    const token = String(rawToken || '').trim();
+    const db = load();
+    const session = token && db.sessions[token];
+    return (session && db.users.find(u => u.id === session.userId)) || null;
+  }
+
+  function activatePro(userId, days) {
+    const db = load();
+    const user = db.users.find(u => u.id === userId);
+    if (!user) return null;
+    const base = Math.max(now(), activePlan(user) === 'Pro' ? Number(user.planUntil) || 0 : 0);
+    user.plan = 'Pro';
+    user.planUntil = base + days * 24 * 60 * 60 * 1000;
+    save();
+    return user;
+  }
+
+  return { completeSignup, login, me, logout, resolve, activatePro, publicUser };
+}
+
+// پرداخت کیف پولی بله (بازو): سفارش‌ها در DATA_DIR/orders.json و فعال‌سازی Pro روی حساب کاربر.
+const BALE_PRICE_RIAL = 12900000;   // ۱٬۲۹۰٬۰۰۰ تومان، ماهانه
+const BALE_DURATION_DAYS = 30;
+
+function createBaleService({ env, fetchImpl, now, root, accounts }) {
+  const dir = env.DATA_DIR || path.join(root, 'data');
+  const file = path.join(dir, 'orders.json');
+  let data = null;
+
+  function load() {
+    if (data) return data;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data = {
+        seq: Number.isInteger(parsed.seq) && parsed.seq >= 0 ? parsed.seq : 0,
+        orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+      };
+    } catch {
+      data = { seq: 0, orders: [] };
+    }
+    return data;
+  }
+  function save() {
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      const tmp = file + '.' + process.pid + '.tmp';
+      fs.writeFileSync(tmp, JSON.stringify(data), 'utf8');
+      fs.renameSync(tmp, file);
+    } catch (error) {
+      console.error('orders save failed:', error && error.message);
+    }
+  }
+
+  const botToken = () => String(env.BALE_BOT_TOKEN || '').trim();
+  const providerToken = () => String(env.BALE_PROVIDER_TOKEN || '').trim();
+  const botUsername = () => String(env.BALE_BOT_USERNAME || 'speakflowbot').trim().replace(/^@/, '') || 'speakflowbot';
+  const priceRial = () => Number(env.BALE_PRICE_RIAL) || BALE_PRICE_RIAL;
+  const payLink = id => `https://ble.ir/${botUsername()}?start=${encodeURIComponent(id)}`;
+  const isConfigured = () => Boolean(botToken() && providerToken());
+  const findOrder = id => load().orders.find(o => o.id === id) || null;
+  const publicOrder = o => ({
+    id: o.id, plan: o.plan, amount: o.amount, amountToman: Math.round(o.amount / 10),
+    status: o.status, createdAt: o.createdAt, paidAt: o.paidAt || 0,
+    name: o.name || '', phone: o.phone || '', payUrl: payLink(o.id),
+  });
+
+  async function bale(method, payload) {
+    const token = botToken();
+    if (!token) return { ok: false };
+    const base = String(env.BALE_API_BASE || 'https://tapi.bale.ai').replace(/\/+$/, '');
+    try {
+      const response = await fetchImpl(`${base}/bot${token}/${method}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload || {}),
+      });
+      const result = await response.json().catch(() => ({}));
+      return result && typeof result === 'object' ? result : { ok: false };
+    } catch (error) {
+      console.error('Bale API error:', method, error && error.message);
+      return { ok: false };
+    }
+  }
+  const sendMessage = (chatId, text) => bale('sendMessage', { chat_id: chatId, text });
+
+  function createOrder(rawToken, raw) {
+    const user = accounts.resolve(rawToken);
+    if (!user) return { status: 401, body: { ok: false, error: 'نشست معتبر نیست؛ دوباره وارد حساب شو.' } };
+    if (!isConfigured()) return { status: 503, body: { ok: false, error: 'پرداخت با کیف پول بله هنوز فعال نشده.' } };
+    const body = raw || {};
+    const name = normalizeName(body.name || normalizeName(user.firstName + ' ' + user.lastName));
+    const phone = normalizePhone(body.phone || user.phone);
+    if (name.split(/\s+/).filter(part => part.length >= 2).length < 2) return { status: 400, body: { ok: false, error: 'نام و نام خانوادگی خریدار را کامل وارد کن.' } };
+    if (!phone) return { status: 400, body: { ok: false, error: 'شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.' } };
+    const db = load();
+    const t = now();
+    const existing = db.orders.slice().reverse().find(o => o.userId === user.id && o.plan === 'Pro' && o.status === 'pending' && t - o.createdAt < 24 * 60 * 60 * 1000);
+    if (existing) {
+      existing.name = name;
+      existing.phone = phone;
+      save();
+      return { status: 200, body: { ok: true, order: publicOrder(existing), payUrl: payLink(existing.id) } };
+    }
+    db.seq += 1;
+    const order = { id: 'SF-' + String(1000 + db.seq), userId: user.id, plan: 'Pro', amount: priceRial(), status: 'pending', createdAt: t, name, phone };
+    db.orders.push(order);
+    save();
+    return { status: 200, body: { ok: true, order: publicOrder(order), payUrl: payLink(order.id) } };
+  }
+
+  function getOrder(rawToken, id) {
+    const user = accounts.resolve(rawToken);
+    if (!user) return { status: 401, body: { ok: false, error: 'نشست معتبر نیست؛ دوباره وارد حساب شو.' } };
+    const order = findOrder(String(id || '').trim());
+    if (!order || order.userId !== user.id) return { status: 404, body: { ok: false, error: 'سفارش پیدا نشد.' } };
+    return { status: 200, body: { ok: true, order: publicOrder(order), user: accounts.publicUser(user) } };
+  }
+
+  async function webhook(rawUpdate, secretQuery, secretHeader) {
+    const expected = String(env.BALE_WEBHOOK_SECRET || '').trim();
+    if (expected) {
+      const given = String(secretQuery || secretHeader || '');
+      const a = Buffer.from(given);
+      const b = Buffer.from(expected);
+      if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return { status: 403, body: { ok: false } };
+    }
+    const update = rawUpdate;
+    if (!update || typeof update !== 'object') return { status: 400, body: { ok: false } };
+
+    const pq = update.pre_checkout_query;
+    if (pq && typeof pq === 'object') {
+      const order = findOrder(String(pq.invoice_payload || ''));
+      const valid = Boolean(order && order.status === 'pending' && Number(pq.total_amount) === order.amount && (!pq.currency || pq.currency === 'IRR'));
+      await bale('answerPreCheckoutQuery', valid
+        ? { pre_checkout_query_id: pq.id, ok: true }
+        : { pre_checkout_query_id: pq.id, ok: false, error_message: 'این سفارش معتبر نیست؛ از صفحهٔ پرداخت دوباره شروع کن.' });
+      return { status: 200, body: { ok: true } };
+    }
+
+    const message = update.message;
+    if (!message || typeof message !== 'object') return { status: 200, body: { ok: true } };
+    const chatId = message.chat && message.chat.id;
+
+    const sp = message.successful_payment;
+    if (sp && typeof sp === 'object') {
+      const order = findOrder(String(sp.invoice_payload || ''));
+      if (!order || order.status === 'paid') return { status: 200, body: { ok: true } };
+      if (Number(sp.total_amount) !== order.amount || (sp.currency && sp.currency !== 'IRR')) {
+        console.error('Bale payment mismatch:', order.id, sp.total_amount, sp.currency);
+        return { status: 200, body: { ok: true } };
+      }
+      order.status = 'paid';
+      order.paidAt = now();
+      order.chargeId = String(sp.telegram_payment_charge_id || '');
+      order.trackingCode = String(sp.provider_payment_charge_id || '');
+      if (chatId !== undefined) order.chatId = chatId;
+      save();
+      accounts.activatePro(order.userId, BALE_DURATION_DAYS);
+      if (chatId !== undefined) await sendMessage(chatId, 'پرداخت تأیید شد و اشتراک Pro برای یک ماه فعال شد. به SpeakFlow برگرد و یادگیریت رو ادامه بده.');
+      return { status: 200, body: { ok: true } };
+    }
+
+    const text = String(message.text || '').trim();
+    const start = text.match(/^\/start(?:@[A-Za-z0-9_]+)?(?:\s+(\S+))?$/);
+    if (start) {
+      const payload = start[1] || '';
+      if (!payload) {
+        await sendMessage(chatId, 'سلام! برای خرید اشتراک Pro، از صفحهٔ پرداخت SpeakFlow دکمهٔ «پرداخت با کیف پول بله» رو بزن.');
+        return { status: 200, body: { ok: true } };
+      }
+      const order = findOrder(payload);
+      if (!order) {
+        await sendMessage(chatId, 'این سفارش پیدا نشد. از صفحهٔ پرداخت SpeakFlow دوباره شروع کن.');
+        return { status: 200, body: { ok: true } };
+      }
+      if (order.status === 'paid') {
+        await sendMessage(chatId, 'این سفارش قبلاً پرداخت شده و اشتراک Pro فعاله.');
+        return { status: 200, body: { ok: true } };
+      }
+      if (order.status !== 'pending') {
+        await sendMessage(chatId, 'این سفارش فعال نیست. از صفحهٔ پرداخت SpeakFlow دوباره شروع کن.');
+        return { status: 200, body: { ok: true } };
+      }
+      order.chatId = chatId;
+      save();
+      await bale('sendInvoice', {
+        chat_id: chatId,
+        title: 'اشتراک SpeakFlow Pro — یک ماه',
+        description: 'دسترسی کامل به مسیر یادگیری، پلنر زبان، تمرین نوشتاری و مرور برای یک ماه',
+        payload: order.id,
+        provider_token: providerToken(),
+        prices: JSON.stringify([{ label: 'اشتراک Pro یک‌ماهه SpeakFlow', amount: order.amount }]),
+      });
+      return { status: 200, body: { ok: true } };
+    }
+    return { status: 200, body: { ok: true } };
+  }
+
+  return { createOrder, getOrder, webhook };
 }
 
 function createServer(options = {}) {
@@ -298,11 +509,18 @@ function createServer(options = {}) {
   const now = options.now || (() => Date.now());
   const otp = createOtpService({ env, fetchImpl, now });
   const accounts = createAccountService({ env, now, root });
+  const bale = createBaleService({ env, fetchImpl, now, root, accounts });
+  const bearerToken = req => {
+    const header = String(req.headers.authorization || '');
+    return header.startsWith('Bearer ') ? header.slice(7) : '';
+  };
 
   return http.createServer(async (req, res) => {
-    let pathname;
+    let pathname, searchParams;
     try {
-      pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+      const parsedUrl = new URL(req.url, 'http://localhost');
+      pathname = decodeURIComponent(parsedUrl.pathname);
+      searchParams = parsedUrl.searchParams;
     } catch {
       res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Bad request');
@@ -331,6 +549,25 @@ function createServer(options = {}) {
       const header = String(req.headers.authorization || '');
       const token = header.startsWith('Bearer ') ? header.slice(7) : '';
       const result = isMe ? accounts.me(token) : accounts.logout(token);
+      return json(res, result.status, result.body);
+    }
+    if (pathname === '/api/bale/order') {
+      if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'Method not allowed' }, { Allow: 'POST' });
+      const body = await readJson(req);
+      if (!body) return json(res, 400, { ok: false, error: 'درخواست نامعتبر است.' });
+      const result = bale.createOrder(bearerToken(req), body);
+      return json(res, result.status, result.body);
+    }
+    if (pathname.startsWith('/api/bale/order/')) {
+      if (req.method !== 'GET') return json(res, 405, { ok: false, error: 'Method not allowed' }, { Allow: 'GET' });
+      const result = bale.getOrder(bearerToken(req), pathname.slice('/api/bale/order/'.length));
+      return json(res, result.status, result.body);
+    }
+    if (pathname === '/api/bale/webhook') {
+      if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'Method not allowed' }, { Allow: 'POST' });
+      const body = await readJson(req, 65536);
+      if (!body) return json(res, 400, { ok: false });
+      const result = await bale.webhook(body, searchParams.get('secret'), req.headers['x-telegram-bot-api-secret-token']);
       return json(res, result.status, result.body);
     }
     if (pathname.startsWith('/api/')) return json(res, 404, { ok: false, error: 'Not found' });

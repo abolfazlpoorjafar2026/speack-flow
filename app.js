@@ -106,6 +106,57 @@
       return { ok: false, error: 'ارتباط با سرور برقرار نشد؛ اتصال اینترنت را چک کن و دوباره امتحان کن.' };
     }
   }
+  let baleTimer = null;
+  let baleTries = 0;
+  function stopBalePolling() { if (baleTimer && typeof clearTimeout === 'function') clearTimeout(baleTimer); baleTimer = null; baleTries = 0; }
+  function applyAccountPlan(user) {
+    if (!user || !user.plan) return;
+    state.plan = user.plan === 'Pro' ? 'Pro' : 'Free';
+    save();
+  }
+  async function checkBaleOrder(manual) {
+    const o = state.order;
+    if (!o || !o.id) return false;
+    const statusEl = $('#bale-status');
+    const res = await apiSend('GET', '/api/bale/order/' + encodeURIComponent(o.id));
+    const so = res.ok && res.data && res.data.order;
+    if (so && so.status === 'paid') {
+      stopBalePolling();
+      state.order.status = 'success';
+      state.order.paidAt = so.paidAt || Date.now();
+      const saved = (state.orders || []).find(x => x.id === o.id);
+      if (saved) saved.status = 'success';
+      C.payment(state, 'success');
+      applyAccountPlan(res.data.user);
+      save();
+      render();
+      return true;
+    }
+    if (so && (so.status === 'failed' || so.status === 'cancelled')) {
+      stopBalePolling();
+      C.payment(state, so.status);
+      save();
+      render();
+      return false;
+    }
+    if (statusEl && manual) statusEl.textContent = res.ok ? 'هنوز پرداختی ثبت نشده. بعد از پرداخت در بله، دوباره «بررسی پرداخت» رو بزن.' : (res.error || 'بررسی وضعیت ممکن نشد؛ کمی بعد دوباره امتحان کن.');
+    return false;
+  }
+  function startBalePolling() {
+    stopBalePolling();
+    if (typeof setTimeout !== 'function') return;
+    const tickPoll = () => {
+      baleTimer = setTimeout(async () => {
+        baleTimer = null;
+        const o = state.order;
+        if (!signedIn || !o || o.status !== 'pending' || !o.id || location.hash !== '#/payment') return;
+        baleTries += 1;
+        await checkBaleOrder(false);
+        if (state.order && state.order.status === 'pending' && baleTries < 18) tickPoll();
+      }, 5000);
+    };
+    tickPoll();
+  }
   const otpRequest = (path, payload) => apiSend('POST', path, payload);
   const saveAuthToken = token => { authToken = token || ''; try { if (authToken) localStorage.setItem('speakflow-auth-token', authToken); else localStorage.removeItem('speakflow-auth-token'); } catch (_) {} };
   const money = value => value.toLocaleString('fa-IR');
@@ -482,7 +533,7 @@
   function cart() {
     const items = state.cart.filter(p => p === 'Pro');
     const total = items.reduce((sum, p) => sum + C.prices[p], 0);
-    return `${head('سبد خرید', 'محصولی که انتخاب کردی این‌جاست؛ بعد از ثبت سفارش به درگاه پرداخت می‌ری.')}
+    return `${head('سبد خرید', 'محصولی که انتخاب کردی این‌جاست؛ بعد از ثبت سفارش، پرداخت رو با کیف پول بله انجام می‌دی.')}
       ${items.length ? `<div class="app-card cart-card">
         <ul class="cart-list">${items.map(p => `<li class="cart-item">
           <div><strong>اشتراک ${p} · یک ماه</strong><span>همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین نوشتاری و مرور.</span></div>
@@ -498,8 +549,8 @@
       </div>` : empty('سبد خریدت خالیه.', 'پلن Pro رو از صفحهٔ پلن‌ها انتخاب کن تا به سبد خرید اضافه بشه.', link('دیدن پلن‌ها', 'subscription'))}
       <section class="app-card cart-steps">
         <h2>مراحل خرید</h2>
-        <ol class="mini-steps"><li>انتخاب پلن Pro</li><li>افزودن به سبد خرید</li><li>ثبت‌نام و ثبت سفارش با نام و شماره</li><li>پرداخت از درگاه</li><li>فعال شدن دسترسی</li></ol>
-        <p class="checkout-fine">پرداخت در درگاه امن انجام می‌شه، اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه و تمدید خودکار نداریم.</p>
+        <ol class="mini-steps"><li>انتخاب پلن Pro</li><li>افزودن به سبد خرید</li><li>ثبت‌نام و ثبت سفارش با نام و شماره</li><li>پرداخت با کیف پول بله</li><li>فعال شدن دسترسی</li></ol>
+        <p class="checkout-fine">پرداخت با کیف پول بله انجام می‌شه، اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه و تمدید خودکار نداریم.</p>
       </section>`;
   }
   function about() {
@@ -556,7 +607,7 @@
           <div class="sub-total"><span>${isPro ? money(C.prices.Pro) : 'رایگان'}</span>${isPro ? ' تومان' : ''}</div>
           <p class="sub-help">${isPro ? 'برای یک ماه. تمدید خودکار نداریم.' : 'بدون پرداخت؛ بخشی از آموزش‌ها و سه بار استفادهٔ رایگان از پلنر زبان و مرور.'}</p>
           <dl class="app-summary sub-access"><div><dt>پلن فعلی</dt><dd class="en">${current}</dd></div></dl>
-          <ol class="mini-steps"><li>انتخاب پلن</li>${isPro ? '<li>افزودن به سبد خرید</li><li>ثبت سفارش</li><li>پرداخت از درگاه</li>' : ''}<li>فعال شدن دسترسی</li></ol>
+          <ol class="mini-steps"><li>انتخاب پلن</li>${isPro ? '<li>افزودن به سبد خرید</li><li>ثبت سفارش</li><li>پرداخت با کیف پول بله</li>' : ''}<li>فعال شدن دسترسی</li></ol>
           <a class="app-subtle-link" href="#/parent">والد پرداخت‌کننده است؟ راهنمای والد</a>
         </section>
         <section class="app-card sub-now">
@@ -588,9 +639,9 @@
     const pending = o && isPro && ['preview', 'pending'].includes(o.status);
     const buyerName = state.buyer.name || authProfile.name || '';
     const buyerPhone = state.buyer.phone || authProfile.phone || '';
-    return `<div class="app-narrow">${head('یه نگاه آخر، بعد پرداخت.', isPro ? 'اطلاعات خریدار رو وارد کن؛ بعد از ثبت سفارش به درگاه پرداخت می‌ری.' : 'پلن Free رایگانه؛ با یه تأیید فعال می‌شه.')}
+    return `<div class="app-narrow">${head('یه نگاه آخر، بعد پرداخت.', isPro ? 'اطلاعات خریدار رو وارد کن؛ بعد از ثبت سفارش، پرداخت رو در بله با کیف پول انجام می‌دی.' : 'پلن Free رایگانه؛ با یه تأیید فعال می‌شه.')}
       <div class="app-card">
-        <ol class="mini-steps is-flow"><li class="is-done">انتخاب پلن</li><li class="${paid || pending ? 'is-done' : 'is-current'}">${isPro ? 'ثبت سفارش' : 'فعال‌سازی پلن رایگان'}</li>${isPro ? `<li class="${paid || (o && o.status === 'pending') ? 'is-done' : (o && o.status === 'preview') ? 'is-current' : ''}">پرداخت از درگاه</li><li class="${paid ? 'is-done' : ''}">فعال شدن دسترسی</li>` : ''}</ol>
+        <ol class="mini-steps is-flow"><li class="is-done">انتخاب پلن</li><li class="${paid || pending ? 'is-done' : 'is-current'}">${isPro ? 'ثبت سفارش' : 'فعال‌سازی پلن رایگان'}</li>${isPro ? `<li class="${paid || (o && o.status === 'pending') ? 'is-done' : (o && o.status === 'preview') ? 'is-current' : ''}">پرداخت با کیف پول بله</li><li class="${paid ? 'is-done' : ''}">فعال شدن دسترسی</li>` : ''}</ol>
         <dl class="app-summary">
           ${pending && o.id ? `<div><dt>شماره سفارش</dt><dd class="en">${esc(o.id)}</dd></div>` : ''}
           <div><dt>پلن</dt><dd class="en">${plan}</dd></div>
@@ -599,13 +650,13 @@
           <div><dt>تمدید خودکار</dt><dd>ندارد</dd></div>
         </dl>
         ${paid ? note('این سفارش قبلاً پرداخت شده و دسترسی‌اش فعاله.', 'success') : ''}
-        ${paid || pending ? `<div class="app-actions">${paid ? action('ادامهٔ مسیر یادگیری', 'after-purchase') : action('رفتن به درگاه پرداخت', 'pay-gateway')}${link('بازگشت به سبد خرید', 'cart', 'outline')}</div>` : isPro ? `<form id="order-form" class="auth-form order-form" novalidate>
+        ${paid || pending ? `<div class="app-actions">${paid ? action('ادامهٔ مسیر یادگیری', 'after-purchase') : link('رفتن به صفحهٔ پرداخت', 'payment', '')}${link('بازگشت به سبد خرید', 'cart', 'outline')}</div>` : isPro ? `<form id="order-form" class="auth-form order-form" novalidate>
             <label class="app-field">نام و نام خانوادگی خریدار<input name="name" maxlength="80" required autocomplete="name" value="${esc(buyerName)}" placeholder="نام و نام خانوادگی"></label>
             <label class="app-field">شماره موبایل<input name="phone" dir="ltr" inputmode="numeric" maxlength="11" required autocomplete="tel" value="${esc(buyerPhone)}" placeholder="۰۹…"></label>
             <div id="order-error" class="auth-error" role="status" hidden></div>
             <div class="app-actions">${action('ثبت سفارش و پرداخت', 'submit-order')}${link('بازگشت به سبد خرید', 'cart', 'outline')}</div>
           </form>` : `<div class="app-actions">${action('فعال‌سازی پلن رایگان', 'activate-free')}${link('تغییر پلن', 'subscription', 'outline')}</div>`}
-        <p class="checkout-fine">${isPro ? 'مبلغ برای یک ماه اشتراک Pro است. تمدید خودکار نداریم و دسترسی بعد از تأیید پرداخت فعال می‌شه. بازگشت وجه تا ۷ روز از صفحهٔ بازگشت وجه در دسترسه.' : 'پلن Free رایگان است و بدون پرداخت فعال می‌شه.'}</p>
+        <p class="checkout-fine">${isPro ? 'مبلغ برای یک ماه اشتراک Pro است. تمدید خودکار نداریم و پرداخت با کیف پول بله انجام می‌شه؛ دسترسی بعد از تأیید پرداخت فعال می‌شه. بازگشت وجه تا ۷ روز از صفحهٔ بازگشت وجه در دسترسه.' : 'پلن Free رایگان است و بدون پرداخت فعال می‌شه.'}</p>
       </div>
     </div>`;
   }
@@ -614,37 +665,45 @@
     if (!o) return empty('هنوز سفارشی نساختی.', 'اول پلن Pro رو به سبد خرید اضافه کن و سفارشت رو ثبت کن.', link('انتخاب پلن', 'subscription'));
     const isPro = o.plan === 'Pro';
     const stepOf = o.status === 'success' ? (isPro ? 4 : 2) : isPro ? 2 : 1;
-    const flows = isPro ? ['انتخاب پلن', 'ثبت سفارش', 'پرداخت از درگاه', 'فعال شدن دسترسی'] : ['انتخاب پلن', 'فعال شدن دسترسی'];
+    const flows = isPro ? ['انتخاب پلن', 'ثبت سفارش', 'پرداخت با کیف پول بله', 'فعال شدن دسترسی'] : ['انتخاب پلن', 'فعال شدن دسترسی'];
     const flowsHtml = `<ol class="mini-steps is-flow">${flows.map((t, i) => `<li class="${i < stepOf ? 'is-done' : i === stepOf ? 'is-current' : ''}">${t}</li>`).join('')}</ol>`;
     const orderRow = o.id ? `<div><dt>شماره سفارش</dt><dd class="en">${esc(o.id)}</dd></div>` : '';
     const buyerRow = o.name ? `<div><dt>خریدار</dt><dd>${esc(o.name)}${o.phone ? ` · <bdi dir="ltr">${esc(faDigits(o.phone))}</bdi>` : ''}</dd></div>` : '';
-    if (o.status === 'preview') {
-      return `<div class="app-narrow">${head('در حال انتقال به درگاه پرداخت.', 'صفحهٔ امن درگاه پرداخت باز می‌شه؛ بعد از پرداخت نتیجه رو همین‌جا می‌بینی.')}
+    const summary = `${orderRow}${buyerRow}<div><dt>پلن</dt><dd class="en">${o.plan}</dd></div><div><dt>مدت</dt><dd>${isPro ? 'یک ماه' : '—'}</dd></div><div><dt>مبلغ</dt><dd>${isPro ? money(C.prices.Pro) + ' تومان' : 'رایگان'}</dd></div><div><dt>تمدید خودکار</dt><dd>ندارد</dd></div>`;
+    if (isPro && (o.status === 'pending' || o.status === 'preview')) {
+      const payUrl = o.payUrl || '';
+      return `<div class="app-narrow">${head('پرداخت با کیف پول بله.', 'مبلغ رو از کیف پول بله پرداخت کن؛ بعد از پرداخت، دسترسی Pro خودکار فعال می‌شه.')}
         <div class="app-card">
           ${flowsHtml}
-          <dl class="app-summary">${orderRow}${buyerRow}<div><dt>پلن</dt><dd class="en">${o.plan}</dd></div><div><dt>مدت</dt><dd>یک ماه</dd></div><div><dt>مبلغ</dt><dd>${money(C.prices.Pro)} تومان</dd></div></dl>
-          <p class="gateway-line">پرداخت در صفحهٔ امن درگاه انجام می‌شه و اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه. بعد از پرداخت، نتیجه رو همین‌جا می‌بینی.</p>
-          <div class="app-actions">${action('رفتن به درگاه', 'payment-state', '', 'data-status="pending"')}${link('لغو و برگشت به سفارش', 'checkout', 'outline')}</div>
+          <dl class="app-summary">${summary}</dl>
+          <ol class="bale-steps">
+            <li>دکمهٔ «پرداخت با کیف پول بله» رو بزن تا بات در بله باز بشه.</li>
+            <li>در گفتگوی بات، صورتحساب همین سفارش رو ببین و با کیف پول بله پرداخت کن.</li>
+            <li>به این صفحه برگرد؛ نتیجه خودکار بررسی میشه و دسترسی فعال میشه.</li>
+          </ol>
+          ${payUrl
+            ? `<div class="app-actions"><a class="button bale-pay" href="${esc(payUrl)}" target="_blank" rel="noopener">پرداخت با کیف پول بله</a>${action('بررسی پرداخت', 'check-bale-payment', 'outline')}</div>`
+            : `<div class="app-actions">${action('بررسی پرداخت', 'check-bale-payment', 'outline')}${action('ثبت دوبارهٔ سفارش', 'retry-payment', 'outline')}</div>`}
+          <p id="bale-status" class="checkout-fine" role="status" aria-live="polite">بعد از پرداخت در بله، همین صفحه وضعیت رو خودکار بررسی می‌کنه. می‌تونی «بررسی پرداخت» رو هم بزنی.</p>
+          <div class="app-actions">${link('لغو و برگشت به سفارش', 'checkout', 'outline')}</div>
         </div>
       </div>`;
     }
     const statuses = {
-      pending: ['در حال تأیید پرداخت', 'نتیجه از درگاه گرفته می‌شه. چند لحظه صبر کن و دوباره پرداخت نکن.'],
+      pending: ['در حال تأیید پرداخت', 'وضعیت پرداخت از بله گرفته می‌شه. چند لحظه صبر کن و دوباره پرداخت نکن.'],
       success: isPro ? ['پرداخت تأیید شد.', 'دسترسی Pro برای یک ماه فعال شد؛ رسید و شماره سفارش همین‌جاست.'] : ['پلن Free فعال شد.', 'بخشی از آموزش‌ها و سه بار استفادهٔ رایگان از پلنر زبان و مرور در دسترس‌اند.'],
-      failed: ['پرداخت تأیید نشد.', 'مبلغی کم نشده. می‌تونی دوباره از درگاه پرداخت کنی یا سفارش رو بازبینی کنی.'],
+      failed: ['پرداخت تأیید نشد.', 'مبلغی از کیف پولت کم نشده. می‌تونی دوباره از بله پرداخت کنی یا سفارش رو بازبینی کنی.'],
       cancelled: ['پرداخت لغو شد.', 'سابقهٔ یادگیری سر جاشه؛ هر وقت خواستی دوباره پرداخت کن.']
     };
     const [title, text] = statuses[o.status] || statuses.pending;
     return `<div class="app-narrow">${head(title, text)}
       <div class="app-card">
         ${flowsHtml}
-        <dl class="app-summary">${orderRow}${buyerRow}<div><dt>پلن</dt><dd class="en">${o.plan}</dd></div><div><dt>مدت</dt><dd>${isPro ? 'یک ماه' : '—'}</dd></div><div><dt>مبلغ</dt><dd>${isPro ? money(C.prices.Pro) + ' تومان' : 'رایگان'}</dd></div><div><dt>تمدید خودکار</dt><dd>ندارد</dd></div></dl>
+        <dl class="app-summary">${summary}</dl>
         ${o.status === 'success'
           ? `<div class="app-actions">${action('ادامهٔ مسیر یادگیری', 'after-purchase')}${link('مدیریت اشتراک', 'subscription', 'outline')}${link('سفارش‌های من', 'profile', 'outline')}</div>`
-          : o.status === 'pending'
-            ? `<div class="app-actions">${action('بررسی نتیجه', 'payment-state', '', 'data-status="success"')}${link('برگشت به سفارش', 'checkout', 'outline')}</div>`
-            : `<div class="app-actions">${action('پرداخت دوباره', 'retry-payment')}${link('بازبینی سفارش', 'checkout', 'outline')}</div>`}
-        <p class="checkout-fine">پرداخت در درگاه امن انجام می‌شه و اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه. برای لغو و بازگشت وجه صفحهٔ بازگشت وجه رو ببین.</p>
+          : `<div class="app-actions">${action('پرداخت دوباره', 'retry-payment')}${link('بازبینی سفارش', 'checkout', 'outline')}</div>`}
+        <p class="checkout-fine">پرداخت با کیف پول بله انجام می‌شه و اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه. برای لغو و بازگشت وجه صفحهٔ بازگشت وجه رو ببین.</p>
       </div>
     </div>`;
   }
@@ -674,6 +733,7 @@
 
   function render() {
     stopResendTimer();
+    stopBalePolling();
     let route = location.hash.startsWith('#/') ? location.hash.slice(2).split('?')[0] : '';
     if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.body.classList.remove('auth-screen'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
     if (route === 'onboarding') { if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login'); return; }
@@ -704,6 +764,7 @@
     shell.querySelector('.app-page-title')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     bindForms();
+    if (route === 'payment' && signedIn && state.order && state.order.id && (state.order.status === 'pending' || state.order.status === 'preview')) startBalePolling();
   }
   function normalize(text) { return String(text).trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[.,!?]/g, '').replace(/\s+/g, ' '); }
 
@@ -734,6 +795,7 @@
         saveAuthToken(signed.data.token);
         const loginUser = signed.data.user || { name, phone: '' };
         authProfile = { name: loginUser.name || name, phone: loginUser.phone || '' };
+        applyAccountPlan(signed.data.user);
         authStatus = '';
         signedIn = true; save(); go(destination);
         return;
@@ -782,12 +844,13 @@
       saveAuthToken(created.data.token);
       const user = created.data.user || { name: authProfile.name, phone: authProfile.phone };
       authProfile = { name: user.name || authProfile.name, phone: user.phone || authProfile.phone };
+      applyAccountPlan(created.data.user);
       passwordPending = false;
       signedIn = true; save();
       go(destination);
     });
     const orderForm = $('#order-form');
-    orderForm?.addEventListener('submit', event => {
+    orderForm?.addEventListener('submit', async event => {
       event.preventDefault();
       const data = new FormData(event.target);
       const name = String(data.get('name') || '').trim();
@@ -797,13 +860,20 @@
       if (name.split(/\s+/).filter(part => part.length >= 2).length < 2) return show('نام و نام خانوادگی خریدار را کامل وارد کن.');
       if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
       if (error) error.hidden = true;
-      const seq = (state.orderSeq || 0) + 1;
-      const now = Date.now();
-      const order = { id: 'SF-' + String(1000 + seq), plan: 'Pro', amount: C.prices.Pro, status: 'preview', createdAt: now, name, phone };
-      state.orderSeq = seq;
+      const submitBtn = event.target.querySelector ? event.target.querySelector('button[type="submit"]') : null;
+      const submitLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'در حال ثبت سفارش…'; }
+      const created = await apiSend('POST', '/api/bale/order', { name, phone });
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+      if (!created.ok) return show(created.error || 'ثبت سفارش ممکن نشد؛ کمی بعد دوباره امتحان کن.');
+      const so = created.data && created.data.order ? created.data.order : {};
+      if (!so.id) return show('ثبت سفارش ممکن نشد؛ کمی بعد دوباره امتحان کن.');
+      const createdAt = so.createdAt || Date.now();
+      const order = { id: so.id, plan: 'Pro', amount: C.prices.Pro, status: 'pending', createdAt, name, phone };
+      state.orderSeq = Math.max(state.orderSeq || 0, (Number(so.id.slice(3)) || 0) - 1000);
       state.buyer = { name, phone };
       state.orders = [...(state.orders || []).slice(-49), order];
-      state.order = { plan: order.plan, status: order.status, id: order.id, amount: order.amount, createdAt: now, name, phone };
+      state.order = { plan: order.plan, status: order.status, id: order.id, amount: order.amount, createdAt, name, phone, payUrl: created.data.payUrl || so.payUrl || '' };
       state.cart = [];
       save();
       go('payment');
@@ -932,10 +1002,9 @@
     'add-to-cart': el => { const plan = el.dataset.plan; if (C.planNames.includes(plan) && C.prices[plan] > 0) { if (!state.cart.includes(plan)) state.cart = [...state.cart, plan]; state.selectedPlan = plan; save(); go('cart'); } },
     'remove-cart': el => { state.cart = state.cart.filter(p => p !== el.dataset.plan); save(); render(); },
     'cart-checkout': () => { if (!state.cart.length) return; state.selectedPlan = 'Pro'; save(); go('checkout'); },
-    'pay-gateway': () => { state.order = { plan: 'Pro', status: 'preview' }; save(); go('payment'); },
     'activate-free': () => { state.order = { plan: 'Free', status: 'success' }; state.plan = 'Free'; save(); go('payment'); },
-    'retry-payment': () => { if (state.order && state.order.status !== 'success') { state.order.status = 'preview'; save(); go('payment'); } },
-    'payment-state': el => { C.payment(state, el.dataset.status); save(); render(); },
+    'retry-payment': () => { if (!state.order || state.order.status === 'success') return; if (state.order.id && state.order.status === 'pending') { save(); go('payment'); } else { state.order = null; save(); go('checkout'); } },
+    'check-bale-payment': () => { checkBaleOrder(true); },
     'after-purchase': () => { if (state.assessment?.passed && C.levelOf(state.stage) < 2 && state.plan === 'Pro') C.advance(state); viewStage = state.stage; save(); go('roadmap'); },
     'expire-access': () => { state.plan = 'Free'; save(); render(); },
     'assessment-choice': el => { assessmentChoice = el.dataset.choice; render(); },
@@ -986,6 +1055,7 @@
       if (restored.ok && restored.data.user) {
         signedIn = true;
         authProfile = { name: restored.data.user.name || '', phone: restored.data.user.phone || '' };
+        applyAccountPlan(restored.data.user);
         const hash = location.hash || '';
         if (hash.startsWith('#/login') || hash.startsWith('#/verify') || hash.startsWith('#/password')) go(destination);
         else render();

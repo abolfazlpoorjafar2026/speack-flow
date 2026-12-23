@@ -296,9 +296,16 @@ test('login card with name and password enters the app directly and validates bo
   assert.deepEqual(a.fetchCalls[0].body, { name: 'سارا احمدی', password: 'SI_SECRET_PASSWORD_KT0E9A0E' });
 });
 
-test('cart and order flow: add Pro to the cart, register the order with buyer name and phone, pay and activate access', () => {
+test('cart and order flow: add Pro to the cart, register the order with buyer name and phone, pay with the Bale wallet and activate access', async () => {
   const price = C.prices.Pro.toLocaleString('fa-IR');
-  const a = setup(); a.signIn(); a.route('subscription');
+  const calls = [];
+  const a = setup(null, { fetch: async (url, init) => {
+    calls.push({ url, body: init && init.body ? JSON.parse(init.body) : null });
+    if (url === '/api/bale/order') return { ok: true, status: 200, json: async () => ({ ok: true, order: { id: 'SF-1001', plan: 'Pro', amount: 12900000, status: 'pending', createdAt: 1700000000000 }, payUrl: 'https://ble.ir/speakflowbot?start=SF-1001' }) };
+    if (url === '/api/bale/order/SF-1001') return { ok: true, status: 200, json: async () => ({ ok: true, order: { id: 'SF-1001', status: 'paid', paidAt: 1700000005000 }, user: { name: 'سارا احمدی', phone: '09361234567', plan: 'Pro', planUntil: 1702592005000 } }) };
+    return { ok: true, status: 200, json: async () => ({ ok: true }) };
+  } });
+  a.signIn(); a.route('subscription');
   a.click('add-to-cart', { plan: 'Pro' });
   assert.deepEqual([...a.state().cart], ['Pro']);
   assert.equal(a.location.hash, '/cart');
@@ -315,19 +322,27 @@ test('cart and order flow: add Pro to the cart, register the order with buyer na
   form.fire('submit', { target: form });
   assert.match(a.elements.get('#order-error').textContent, /۰۹/);
   assert.equal(a.location.hash, '#/checkout');
+  assert.equal(calls.length, 0, 'invalid forms never hit the server');
   form.values = { name: 'سارا احمدی', phone: '09361234567' };
   form.fire('submit', { target: form });
+  await tick();
   assert.equal(a.location.hash, '/payment');
   const o = a.state().order;
-  assert.equal(o.status, 'preview'); assert.equal(o.plan, 'Pro'); assert.equal(o.amount, C.prices.Pro);
+  assert.equal(o.status, 'pending'); assert.equal(o.plan, 'Pro'); assert.equal(o.amount, C.prices.Pro);
   assert.equal(o.name, 'سارا احمدی'); assert.equal(o.phone, '09361234567');
-  assert.match(o.id, /^SF-[0-9]+$/);
+  assert.equal(o.id, 'SF-1001');
+  assert.equal(o.payUrl, 'https://ble.ir/speakflowbot?start=SF-1001');
   assert.equal(a.state().orders.length, 1);
   assert.deepEqual([...a.state().cart], []);
+  assert.deepEqual(calls[calls.length - 1], { url: '/api/bale/order', body: { name: 'سارا احمدی', phone: '09361234567' } });
   a.route('payment');
   assert.match(a.output(), /شماره سفارش/);
   assert.ok(a.output().includes(o.id));
-  a.click('payment-state', { status: 'success' }); a.route('payment');
+  assert.match(a.output(), /پرداخت با کیف پول بله/);
+  assert.ok(a.output().includes('href="https://ble.ir/speakflowbot?start=SF-1001"'));
+  assert.equal(a.state().plan, 'Free', 'access is not unlocked before Bale confirms the payment');
+  a.click('check-bale-payment');
+  await tick(); await tick();
   assert.equal(a.state().plan, 'Pro');
   assert.equal(a.state().order.status, 'success');
   assert.equal(a.state().orders[0].status, 'success');
@@ -456,19 +471,33 @@ test('payment failure/pending/cancellation do not unlock; repeated success is id
   assert.equal(C.payment(s, 'nonsense'), false);
 });
 
-test('purchase walks plan, gateway, confirmation and access activation in order', () => {
-  const a = setup(); a.signIn(); a.route('subscription');
+test('purchase walks plan, order, Bale wallet payment and access activation in order', async () => {
+  let paid = false;
+  const a = setup(null, { fetch: async url => {
+    if (url === '/api/bale/order') return { ok: true, status: 200, json: async () => ({ ok: true, order: { id: 'SF-1001', plan: 'Pro', amount: 12900000, status: 'pending', createdAt: 1700000000000 }, payUrl: 'https://ble.ir/speakflowbot?start=SF-1001' }) };
+    if (url === '/api/bale/order/SF-1001') return { ok: true, status: 200, json: async () => ({ ok: true, order: { id: 'SF-1001', status: paid ? 'paid' : 'pending', paidAt: paid ? 1700000005000 : 0 }, user: { name: 'سارا احمدی', phone: '09361234567', plan: paid ? 'Pro' : 'Free', planUntil: paid ? 1702592005000 : 0 } }) };
+    return { ok: true, status: 200, json: async () => ({ ok: true }) };
+  } });
+  a.signIn(); a.route('subscription');
   a.click('choose-plan', { plan: 'Pro' }); a.route('checkout');
-  assert.match(a.output(), /پرداخت از درگاه/);
+  assert.match(a.output(), /پرداخت با کیف پول بله/);
   assert.match(a.output(), /یک ماه/);
   assert.equal(a.state().order, null);
-  a.click('pay-gateway'); a.route('payment');
-  assert.equal(a.state().order.status, 'preview');
-  assert.match(a.output(), /در حال انتقال به درگاه پرداخت/);
-  a.click('payment-state', { status: 'pending' }); a.route('payment');
+  const form = a.elements.get('#order-form');
+  form.values = { name: 'سارا احمدی', phone: '09361234567' };
+  form.fire('submit', { target: form });
+  await tick();
+  assert.equal(a.location.hash, '/payment');
   assert.equal(a.state().order.status, 'pending');
-  assert.match(a.output(), /در حال تأیید پرداخت/);
-  a.click('payment-state', { status: 'success' }); a.route('payment');
+  a.route('payment');
+  assert.match(a.output(), /class="bale-steps"/);
+  assert.match(a.output(), /پرداخت با کیف پول بله/);
+  assert.equal(a.state().plan, 'Free');
+  a.click('check-bale-payment'); await tick(); await tick();
+  assert.equal(a.state().plan, 'Free', 'still pending before Bale confirms');
+  assert.match(a.elements.get('#bale-status').textContent, /هنوز پرداختی ثبت نشده/);
+  paid = true;
+  a.click('check-bale-payment'); await tick(); await tick();
   assert.equal(a.state().order.status, 'success');
   assert.equal(a.state().plan, 'Pro');
   assert.match(a.output(), /پرداخت تأیید شد/);
@@ -552,14 +581,27 @@ test('hero sample tabs still switch lesson previews and the mobile menu opens an
   assert.doesNotMatch(html, /partner-line|پارتنر/);
 });
 
-test('choosing an upgrade does not change active plan before payment', () => {
-  const a = setup(); a.signIn(); a.route('subscription');
+test('choosing an upgrade does not change active plan before payment', async () => {
+  let paid = false;
+  const a = setup(null, { fetch: async url => {
+    if (url === '/api/bale/order') return { ok: true, status: 200, json: async () => ({ ok: true, order: { id: 'SF-1001', plan: 'Pro', amount: 12900000, status: 'pending', createdAt: 1700000000000 }, payUrl: 'https://ble.ir/speakflowbot?start=SF-1001' }) };
+    if (url === '/api/bale/order/SF-1001') return { ok: true, status: 200, json: async () => ({ ok: true, order: { id: 'SF-1001', status: paid ? 'paid' : 'pending', paidAt: 0 }, user: { plan: paid ? 'Pro' : 'Free', planUntil: 0 } }) };
+    return { ok: true, status: 200, json: async () => ({ ok: true }) };
+  } });
+  a.signIn(); a.route('subscription');
   a.click('choose-plan', { plan: 'Pro' });
   assert.equal(a.state().plan, 'Free');
   assert.equal(a.state().selectedPlan, 'Pro');
-  a.route('checkout'); a.click('pay-gateway'); a.route('payment');
-  a.click('payment-state', { status: 'failed' }); assert.equal(a.state().plan, 'Free');
-  a.click('payment-state', { status: 'success' }); assert.equal(a.state().plan, 'Pro');
+  a.route('checkout');
+  const form = a.elements.get('#order-form');
+  form.values = { name: 'سارا احمدی', phone: '09361234567' };
+  form.fire('submit', { target: form }); await tick();
+  assert.equal(a.state().plan, 'Free');
+  a.click('check-bale-payment'); await tick(); await tick();
+  assert.equal(a.state().plan, 'Free');
+  paid = true;
+  a.click('check-bale-payment'); await tick(); await tick();
+  assert.equal(a.state().plan, 'Pro');
 });
 
 test('Pro later stages cannot skip Silver and an unfinished practice cannot end the lesson', () => {
@@ -1255,6 +1297,142 @@ test('account API stores users on disk with hashed passwords and verifies login 
     } finally {
       again.close();
     }
+  } finally {
+    server.close();
+  }
+});
+
+test('restored orders keep the Bale payment link so the pending page still has the pay button', () => {
+  const s = C.initial();
+  s.orders = [{ id: 'SF-1001', plan: 'Pro', amount: C.prices.Pro, status: 'pending', createdAt: 1700000000000, name: 'سارا احمدی', phone: '09361234567', payUrl: 'https://ble.ir/speakflowbot?start=SF-1001' }];
+  s.order = { id: 'SF-1001', plan: 'Pro', status: 'pending', amount: C.prices.Pro, createdAt: 1700000000000, name: 'سارا احمدی', phone: '09361234567', payUrl: 'https://ble.ir/speakflowbot?start=SF-1001' };
+  const r = C.restore(JSON.parse(JSON.stringify(s)));
+  assert.equal(r.order.payUrl, 'https://ble.ir/speakflowbot?start=SF-1001');
+  assert.equal(r.orders[0].payUrl, 'https://ble.ir/speakflowbot?start=SF-1001');
+  s.order.payUrl = 'https://evil.example/pay';
+  assert.equal(C.restore(JSON.parse(JSON.stringify(s))).order.payUrl, '', 'only Bale pay links are restored');
+});
+
+test('Bale wallet payment: order, webhook invoice, pre-checkout, confirmation and Pro activation', async () => {
+  const os = require('node:os');
+  const path = require('node:path');
+  const { createServer } = require('./server.js');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-bale-'));
+  const baleCalls = [];
+  let clock = 1700000000000;
+  const baleFetch = async (url, init) => {
+    baleCalls.push({ url, body: init && init.body ? JSON.parse(init.body) : null });
+    return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 1 } }) };
+  };
+  const env = { DATA_DIR: dir, BALE_BOT_TOKEN: '123456:test-bot-token', BALE_PROVIDER_TOKEN: 'SI_SECRET_TOKEN_TEST01', BALE_BOT_USERNAME: 'speakflowbot', BALE_WEBHOOK_SECRET: 'SI_SECRET_WEBHOOK_TEST01' };
+  const server = createServer({ env, fetch: baleFetch, now: () => clock });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const post = async (route, body, token) => {
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = 'Bearer ' + token;
+    const res = await fetch(base + route, { method: 'POST', headers, body: JSON.stringify(body || {}) });
+    return { status: res.status, data: await res.json() };
+  };
+  const get = async (route, token) => {
+    const res = await fetch(base + route, { headers: token ? { Authorization: 'Bearer ' + token } : {} });
+    return { status: res.status, data: await res.json() };
+  };
+  const hook = async (update, secret = env.BALE_WEBHOOK_SECRET) => {
+    const res = await fetch(base + '/api/bale/webhook' + (secret ? '?secret=' + secret : ''), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(update) });
+    return { status: res.status, data: await res.json() };
+  };
+  try {
+    let r = await post('/api/auth/complete-signup', { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233', password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' });
+    assert.equal(r.status, 200);
+    const token = r.data.token;
+    assert.equal(r.data.user.plan, 'Free');
+
+    r = await post('/api/bale/order', { name: 'سارا احمدی', phone: '09351112233' });
+    assert.equal(r.status, 401, 'order needs a signed-in account');
+    r = await post('/api/bale/order', { name: 'سارا', phone: '09351112233' }, token);
+    assert.equal(r.status, 400, 'buyer full name is required');
+    r = await post('/api/bale/order', { name: 'سارا احمدی', phone: '09351112233' }, token);
+    assert.equal(r.status, 200);
+    assert.equal(r.data.order.id, 'SF-1001');
+    assert.equal(r.data.order.status, 'pending');
+    assert.equal(r.data.order.plan, 'Pro');
+    assert.equal(r.data.order.amount, 12900000, 'Pro is 12,900,000 rials (1,290,000 toman)');
+    assert.equal(r.data.payUrl, 'https://ble.ir/speakflowbot?start=SF-1001');
+    const again = await post('/api/bale/order', { name: 'سارا احمدی', phone: '09351112233' }, token);
+    assert.equal(again.data.order.id, 'SF-1001', 'a pending order is reused instead of creating duplicates');
+
+    r = await get('/api/bale/order/SF-1001', token);
+    assert.equal(r.status, 200);
+    assert.equal(r.data.order.status, 'pending');
+    assert.equal(r.data.user.plan, 'Free');
+    assert.equal((await get('/api/bale/order/SF-1001')).status, 401);
+    assert.equal((await get('/api/bale/order/SF-9999', token)).status, 404);
+
+    assert.equal((await hook({ message: { chat: { id: 555 }, text: '/start SF-1001' } }, '')).status, 403, 'webhook requires the secret');
+    assert.equal((await hook({ message: { chat: { id: 555 }, text: '/start SF-1001' } }, 'wrong')).status, 403);
+
+    r = await hook({ message: { chat: { id: 555 }, text: '/start SF-1001' } });
+    assert.equal(r.status, 200);
+    const invoice = baleCalls.find(c => c.url.endsWith('/sendInvoice'));
+    assert.ok(invoice, 'sendInvoice is called');
+    assert.equal(invoice.url, 'https://tapi.bale.ai/bot123456:test-bot-token/sendInvoice');
+    assert.equal(invoice.body.chat_id, 555);
+    assert.equal(invoice.body.payload, 'SF-1001');
+    assert.equal(invoice.body.provider_token, env.BALE_PROVIDER_TOKEN);
+    assert.equal(JSON.parse(invoice.body.prices)[0].amount, 12900000);
+    assert.ok(invoice.body.title.length <= 32 && invoice.body.description.length <= 255);
+
+    await hook({ message: { chat: { id: 556 }, text: '/start SF-9999' } });
+    await hook({ message: { chat: { id: 557 }, text: '/start' } });
+    assert.equal(baleCalls.filter(c => c.url.endsWith('/sendInvoice')).length, 1, 'only a real pending order gets an invoice');
+
+    await hook({ pre_checkout_query: { id: 'pcq-1', invoice_payload: 'SF-1001', total_amount: 100, currency: 'IRR' } });
+    let answer = baleCalls.filter(c => c.url.endsWith('/answerPreCheckoutQuery')).pop();
+    assert.equal(answer.body.pre_checkout_query_id, 'pcq-1');
+    assert.equal(answer.body.ok, false, 'wrong amount is rejected');
+    await hook({ pre_checkout_query: { id: 'pcq-2', invoice_payload: 'SF-1001', total_amount: 12900000, currency: 'IRR' } });
+    answer = baleCalls.filter(c => c.url.endsWith('/answerPreCheckoutQuery')).pop();
+    assert.equal(answer.body.pre_checkout_query_id, 'pcq-2');
+    assert.equal(answer.body.ok, true);
+
+    const payment = { invoice_payload: 'SF-1001', currency: 'IRR', total_amount: 12900000, telegram_payment_charge_id: 'charge-1', provider_payment_charge_id: 'track-1' };
+    await hook({ message: { chat: { id: 555 }, successful_payment: { ...payment, total_amount: 5 } } });
+    assert.equal((await get('/api/bale/order/SF-1001', token)).data.order.status, 'pending', 'a mismatched amount never marks the order paid');
+
+    clock += 60000;
+    r = await hook({ message: { chat: { id: 555 }, successful_payment: payment } });
+    assert.equal(r.status, 200);
+    r = await get('/api/bale/order/SF-1001', token);
+    assert.equal(r.data.order.status, 'paid');
+    assert.equal(r.data.order.paidAt, clock);
+    assert.equal(r.data.user.plan, 'Pro');
+    const planUntil = r.data.user.planUntil;
+    assert.equal(planUntil, clock + 30 * 24 * 60 * 60 * 1000, 'Pro is active for 30 days');
+    const confirm = baleCalls.filter(c => c.url.endsWith('/sendMessage')).pop();
+    assert.equal(confirm.body.chat_id, 555);
+    assert.match(confirm.body.text, /پرداخت تأیید شد/);
+
+    const before = baleCalls.filter(c => c.url.endsWith('/sendMessage')).length;
+    clock += 60000;
+    await hook({ message: { chat: { id: 555 }, successful_payment: payment } });
+    assert.equal((await get('/api/bale/order/SF-1001', token)).data.user.planUntil, planUntil, 'a repeated confirmation does not extend the plan');
+    assert.equal(baleCalls.filter(c => c.url.endsWith('/sendMessage')).length, before, 'a repeated confirmation sends no second message');
+
+    r = await post('/api/auth/login', { name: 'سارا احمدی', password: 'SECRET_PS_4R8HZX9G' });
+    assert.equal(r.status, 200);
+    assert.equal(r.data.user.plan, 'Pro', 'login reports the active Pro plan');
+    const me = await get('/api/auth/me', r.data.token);
+    assert.equal(me.data.user.plan, 'Pro');
+    clock += 31 * 24 * 60 * 60 * 1000;
+    assert.equal((await get('/api/auth/me', r.data.token)).data.user.plan, 'Free', 'Pro ends after 30 days without auto-renewal');
+
+    const orders = JSON.parse(fs.readFileSync(path.join(dir, 'orders.json'), 'utf8'));
+    assert.equal(orders.orders[0].status, 'paid');
+    assert.equal(orders.orders[0].trackingCode, 'track-1');
+    const stored = fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8');
+    assert.ok(!stored.includes(env.BALE_PROVIDER_TOKEN), 'the payment token is never stored with accounts');
+    assert.equal((await fetch(base + '/data/orders.json')).status, 404, 'orders are never served statically');
   } finally {
     server.close();
   }
