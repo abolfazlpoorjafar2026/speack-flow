@@ -78,18 +78,8 @@ test('all CTAs enter signup and protected deep links retain destination', () => 
   a.route('planner'); assert.equal(a.location.hash, '/login');
   a.route('login');
   const login = a.elements.get('#login-form');
-  login.values = { phone: '09121234567' };
+  login.values = { fullName: 'سارا احمدی', password: 'SI_SECRET_PASSWORD_7BD7Q3VC' };
   login.fire('submit', { target: login });
-  assert.equal(a.location.hash, '/verify');
-  a.route('verify');
-  const verify = a.elements.get('#verify-form');
-  verify.values = { code: '123456' };
-  verify.fire('submit', { target: verify });
-  assert.equal(a.location.hash, '/password');
-  a.route('password');
-  const pw = a.elements.get('#password-form');
-  pw.values = { password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' };
-  pw.fire('submit', { target: pw });
   assert.equal(a.location.hash, '/planner');
 });
 
@@ -248,9 +238,33 @@ test('login page switches between signup and sign-in copy', () => {
   const a = setup(); a.route('login');
   assert.match(a.output(), /app-page-title" tabindex="-1">ثبت نام</);
   assert.match(a.output(), /نام خانوادگی/);
+  assert.match(a.output(), /دریافت کد/);
   a.click('toggle-auth'); a.route('login');
-  assert.match(a.output(), /app-page-title" tabindex="-1">ورود</);
-  assert.doesNotMatch(a.output(), /نام خانوادگی/);
+  const out = a.output();
+  assert.match(out, /app-page-title" tabindex="-1">ورود</);
+  assert.match(out, /name="fullName"[^>]*placeholder="نام و نام خانوادگی"/);
+  assert.match(out, /name="password" type="password"[^>]*placeholder="رمز عبور"/);
+  assert.match(out, /data-action="forgot-password">رمز را فراموش کردم\.</);
+  assert.match(out, /<button class="button auth-submit" type="submit">ورود به حساب<\/button>/);
+  assert.doesNotMatch(out, /شماره موبایل|auth-phone-field|با شمارهٔ موبایل و کد پیامکی|دریافت کد/);
+  assert.match(out, /<span>حساب ندارید؟<\/span><button type="button" class="auth-link" data-action="toggle-auth">ثبت نام<\/button>/);
+  a.click('forgot-password'); a.route('login');
+  assert.match(a.output(), /app-page-title" tabindex="-1">ثبت نام</);
+  assert.match(a.output(), /دریافت کد/);
+});
+
+test('login card with name and password enters the app directly and validates both fields', () => {
+  const a = setup(); a.route('login'); a.click('toggle-auth'); a.route('login');
+  const form = a.elements.get('#login-form');
+  const submit = values => { form.values = values; form.fire('submit', { target: form }); };
+  submit({ fullName: '', password: 'SI_SECRET_PASSWORD_D5C9VF6N' });
+  assert.match(a.elements.get('#login-error').textContent, /نام و نام خانوادگی/);
+  assert.equal(a.location.hash, '#/login');
+  submit({ fullName: 'سارا احمدی', password: '' });
+  assert.match(a.elements.get('#login-error').textContent, /رمز عبور/);
+  assert.equal(a.location.hash, '#/login');
+  submit({ fullName: 'سارا احمدی', password: 'SI_SECRET_PASSWORD_KT0E9A0E' });
+  assert.equal(a.location.hash, '/dashboard');
 });
 
 test('lesson walks learn, recall and written practice without any microphone or partner', () => {

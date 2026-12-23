@@ -115,29 +115,33 @@
 
   /* ---------- auth ---------- */
   function login() {
-    const nameBlock = authMode === 'login'
-      ? `<p class="auth-hint">با شمارهٔ موبایل و کد پیامکی وارد حساب خود شوید.</p>`
+    const isLogin = authMode === 'login';
+    const nameBlock = isLogin
+      ? `<label class="auth-field auth-name-field auth-login-name"><span class="sr-only">نام و نام خانوادگی</span><input name="fullName" required maxlength="80" autocomplete="name" placeholder="نام و نام خانوادگی"></label>
+         <label class="auth-field auth-pass-field"><span class="sr-only">رمز عبور</span><input id="login-password" name="password" type="password" dir="ltr" autocomplete="current-password" maxlength="64" required placeholder="رمز عبور"></label>
+         <button type="button" class="auth-link auth-forgot" data-action="forgot-password">رمز را فراموش کردم.</button>`
       : `<div class="auth-row">
            <label class="auth-field auth-name-field"><span class="sr-only">نام</span><input name="firstName" required maxlength="40" autocomplete="given-name" placeholder="نام"></label>
            <label class="auth-field auth-name-field"><span class="sr-only">نام خانوادگی</span><input name="lastName" required maxlength="40" autocomplete="family-name" placeholder="نام خانوادگی"></label>
          </div>
          <label class="auth-field auth-name-field auth-fullname-field"><span class="sr-only">نام و نام خانوادگی</span><input name="fullName" maxlength="80" autocomplete="name" placeholder="نام و نام خانوادگی"></label>`;
+    const phoneField = isLogin ? '' : `<label class="auth-field auth-phone-field"><span class="sr-only">شمارهٔ موبایل</span>
+            <input id="auth-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" lang="en" autocomplete="tel-national" maxlength="11" required placeholder="شماره موبایل">
+          </label>`;
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
           <span class="auth-brand en">Speak<span>Flow</span></span>
-          <h1 class="app-page-title" tabindex="-1">${authMode === 'login' ? 'ورود' : 'ثبت نام'}</h1>
-          <p>${authMode === 'login' ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'برای ساخت حساب کاربری اطلاعات زیر را وارد کنید.'}</p>
+          <h1 class="app-page-title" tabindex="-1">${isLogin ? 'ورود' : 'ثبت نام'}</h1>
+          <p>${isLogin ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'برای ساخت حساب کاربری اطلاعات زیر را وارد کنید.'}</p>
         </div>
         <form id="login-form" class="auth-form" novalidate>
           ${nameBlock}
-          <label class="auth-field auth-phone-field"><span class="sr-only">شمارهٔ موبایل</span>
-            <input id="auth-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" lang="en" autocomplete="tel-national" maxlength="11" required placeholder="شماره موبایل">
-          </label>
+          ${phoneField}
           <div id="login-error" class="auth-error" role="status" hidden></div>
-          <button class="button auth-submit" type="submit">دریافت کد</button>
+          <button class="button auth-submit" type="submit">${isLogin ? 'ورود به حساب' : 'دریافت کد'}</button>
         </form>
-        <p class="auth-switch">${authMode === 'login' ? '<span>حساب ندارید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ثبت نام</button>' : '<span>قبلاً ثبت‌نام کرده‌اید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ورود</button>'}</p>
+        <p class="auth-switch">${isLogin ? '<span>حساب ندارید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ثبت نام</button>' : '<span>قبلاً ثبت‌نام کرده‌اید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ورود</button>'}</p>
       </div>
     </div>`;
   }
@@ -618,6 +622,17 @@
       const phone = String(data.get('phone') || '').replace(/[^0-9]/g, '');
       const error = $('#login-error');
       const show = message => { if (error) { error.textContent = message; error.hidden = false; error.focus?.(); } };
+      if (authMode === 'login') {
+        const name = String(data.get('fullName') || '').trim();
+        const password = String(data.get('password') || '');
+        if (!name) return show('نام و نام خانوادگی را وارد کنید.');
+        if (!password) return show('رمز عبور را وارد کنید.');
+        if (error) error.hidden = true;
+        authProfile = { name, phone: '' };
+        authStatus = '';
+        signedIn = true; save(); go(destination);
+        return;
+      }
       if (authMode !== 'login' && (!first || !last)) return show('نام و نام خانوادگی را کامل وارد کنید.');
       if (authMode !== 'login' && (first.length < 2 || last.length < 2)) return show('نام و نام خانوادگی باید دست‌کم دو حرف باشند.');
       if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
@@ -747,6 +762,7 @@
     'submit-settings': () => {}, 'submit-recall': () => {}, 'submit-support': () => {},
     'submit-entry': () => {}, 'submit-practice': () => {}, 'submit-review': () => {}, 'submit-day': () => {},
     'toggle-auth': () => { authMode = authMode === 'login' ? 'signup' : 'login'; authStatus = ''; render(); },
+    'forgot-password': () => { authMode = 'signup'; authStatus = ''; render(); },
     'edit-phone': () => { authStatus = ''; go('login'); },
     'code-wrong': () => { authStatus = 'کد واردشده درست نیست. در نسخهٔ واقعی، می‌تونی اصلاحش کنی یا بعد از مهلت دوباره درخواست بدی.'; render(); },
     'code-expired': () => { authStatus = 'مهلت کد تموم شده؛ کد تازه درخواست کن.'; render(); },

@@ -2875,3 +2875,12 @@ body.in-app .auth-page .auth-eye .eye-off{display:none}
 body.in-app .auth-page .auth-eye[aria-pressed=true] .eye-on{display:none}
 body.in-app .auth-page .auth-eye[aria-pressed=true] .eye-off{display:block}
 body.in-app .auth-page .auth-eye[aria-pressed=true]{color:#F4C542}
+
+/* کارت ورود: لینک ریز «رمز را فراموش کردم» زیر فیلد رمز */
+body.in-app .auth-page .auth-forgot{
+  display:block;width:auto;margin:-8px 4px 4px auto;padding:2px 0;
+  border:0;background:none;font-family:inherit;font-size:13px;font-weight:700;
+  color:#F4C542;text-align:right;text-decoration:none;cursor:pointer
+}
+body.in-app .auth-page .auth-forgot:hover{text-decoration:underline;text-underline-offset:4px}
+body.in-app .auth-page .auth-forgot:focus-visible{outline:2px solid rgba(244,197,66,.8);outline-offset:3px;border-radius:6px}
