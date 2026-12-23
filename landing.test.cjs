@@ -747,6 +747,8 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   assert.ok(footer.includes('<a href="#/privacy">حریم خصوصی</a><a href="#/terms">قوانین و مقررات</a><a href="#/refund">بازگشت وجه</a>'), 'privacy, terms and refund sit on the left of the bottom row');
   assert.ok(footer.includes('<a class="footer-contact" href="#/about">دربارهٔ ما و تماس با ما</a>'), 'the contact column links to the about page');
   assert.ok(footer.includes('href="mailto:abolfazlpoorjafar2026@gmail.com"') && footer.includes('href="tel:+989012535688"'), 'email and phone stay in the footer');
+  assert.match(footer, /<a class="footer-enamad" referrerpolicy='origin' target='_blank' rel='noopener' href='https:\/\/trustseal\.enamad\.ir\/\?id=9438330&Code=MZy1gFekb5opjxtFcy96I248b1OhoGfz'>/, 'the eNAMAD trust link sits in the footer');
+  assert.match(footer, /<img referrerpolicy='origin' src='https:\/\/trustseal\.enamad\.ir\/logo\.aspx\?id=9438330&Code=MZy1gFekb5opjxtFcy96I248b1OhoGfz' alt='نماد اعتماد الکترونیکی' code='MZy1gFekb5opjxtFcy96I248b1OhoGfz'>/, 'the eNAMAD logo carries its code');
 });
 
 function scriptData(html) {
