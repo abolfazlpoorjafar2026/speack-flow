@@ -2024,19 +2024,6 @@ body:not(.in-app) #path .vroad-line{position:absolute;inset:0;width:100%;height:
 body:not(.in-app) #path .vroad-glow{fill:none;stroke:rgba(244,197,66,.55);stroke-width:15;stroke-linecap:round;filter:blur(6px)}
 body:not(.in-app) #path .vroad-dash{fill:none;stroke:#F4C542;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 16;animation:sfRoadFlow 2s linear infinite}
 @keyframes sfRoadFlow{to{stroke-dashoffset:-17}}
-body:not(.in-app) #path .vroad-spark{
-  position:absolute;width:15px;height:15px;background:var(--sf-accent);opacity:.6;z-index:0;pointer-events:none;
-  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
-  animation:sfTwinkle 3.2s ease-in-out infinite
-}
-body:not(.in-app) #path .vroad-spark.s1{left:40%;top:7%}
-body:not(.in-app) #path .vroad-spark.s2{left:5%;top:50%;animation-delay:1.3s}
-body:not(.in-app) #path .vroad-spark.s3{left:88%;top:30%;animation-delay:.6s}
-body:not(.in-app) #path .vroad-spark.s4{left:30%;top:77%;animation-delay:2s}
-body:not(.in-app) #path .vroad:before,body:not(.in-app) #path .vroad:after{content:'';position:absolute;width:11px;height:11px;background:var(--sf-accent);opacity:.45;z-index:0;pointer-events:none;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:sfTwinkle 3.8s ease-in-out infinite}
-body:not(.in-app) #path .vroad:before{left:19%;top:22%;animation-delay:.9s}
-body:not(.in-app) #path .vroad:after{left:73%;top:66%;animation-delay:2.2s}
-@keyframes sfTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.85;transform:scale(1.1)}}
 
 /* سکوهای بازی */
 body:not(.in-app) #path .vstations{list-style:none;margin:0;padding:0;position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between}
@@ -2161,10 +2148,8 @@ body:not(.in-app) #path .stage-panel-list li:before{
   box-shadow:0 4px 10px -4px rgba(0,0,0,.6)
 }
 body:not(.in-app) #path .stage-panel-art{
-  grid-column:2;display:grid;place-items:center;width:170px;height:160px;border-radius:22px;position:relative;
-  background:radial-gradient(circle at 50% 45%,rgba(70,132,202,.35),rgba(70,132,202,0) 70%)
+  grid-column:2;display:grid;place-items:center;width:170px;height:160px;border-radius:22px;position:relative
 }
-body:not(.in-app) #path .stage-panel-art:before{content:'';position:absolute;left:22px;right:22px;bottom:12px;height:26px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(244,197,66,.35),rgba(244,197,66,0) 70%)}
 body:not(.in-app) #path .stage-panel-art svg{position:relative;width:124px;height:124px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 body:not(.in-app) #path .stage-panel-cta{margin-top:22px;width:100%;display:flex;justify-content:center}
 body:not(.in-app) #path .stage-panel-cta .button{
@@ -2223,7 +2208,6 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
   body:not(.in-app) #path .path-stage{grid-template-columns:1fr;gap:34px}
   body:not(.in-app) #path .vroad,body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:auto}
   body:not(.in-app) #path .vroad{height:auto;padding:10px 0}
-  body:not(.in-app) #path .vroad-spark,body:not(.in-app) #path .vroad:before,body:not(.in-app) #path .vroad:after{display:none}
   body:not(.in-app) #path .vstations{height:auto;align-items:center;justify-content:flex-start;gap:16px}
   body:not(.in-app) #path .vstation{height:auto;width:100%;justify-content:center}
   body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{margin-left:0;transform:translateX(-16px)}
@@ -2261,8 +2245,7 @@ body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background
   body:not(.in-app) #path .learn-sep{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  body:not(.in-app) #path .vroad-dash,body:not(.in-app) #path .vroad-spark,
-  body:not(.in-app) #path .vroad:before,body:not(.in-app) #path .vroad:after,
+  body:not(.in-app) #path .vroad-dash,
   body:not(.in-app) #path .vstation-btn.is-selected .vstation-num,
   body:not(.in-app) #path .vstation-btn.is-selected .vstation-platform:before,
   body:not(.in-app) #path .vstation-btn.is-selected .vstation-glyph,

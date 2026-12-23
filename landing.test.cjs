@@ -773,7 +773,7 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(path, /class="vroad-line"/, 'the winding route sits behind the stations');
   assert.match(path, /class="vroad-glow"/, 'the route has a glow layer');
   assert.match(path, /class="vroad-dash"/, 'and a flowing dashed line');
-  assert.equal((path.match(/class="vroad-spark/g) || []).length, 4, 'sparks twinkle along the road');
+  assert.ok(!path.includes('vroad-spark'), 'twinkling stars are removed from the road');
   assert.match(path, /data-status="current"/, 'the first stage is in progress by default');
   assert.match(path, /aria-label="مرحلهٔ ۱: گرامر پایه، در حال یادگیری"/);
   assert.match(path, /aria-pressed="false"[^>]*aria-controls="stage-panel"/, 'stage one is not hover-pressed until engaged');
@@ -810,8 +810,7 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(theme, /#path \.vroad-glow\{[^}]*filter:blur/, 'the route glows');
   assert.match(theme, /#path \.vroad-dash\{[^}]*animation:sfRoadFlow/, 'the dashed line flows');
   assert.match(theme, /@keyframes sfRoadFlow/, 'flow animation');
-  assert.match(theme, /#path \.vroad-spark\{/, 'sparks along the road');
-  assert.match(theme, /@keyframes sfTwinkle/, 'spark twinkle');
+  assert.doesNotMatch(theme, /vroad-spark|sfTwinkle|#path \.vroad:before/, 'twinkling stars are removed from the styles');
   assert.match(theme, /#path \.vstation-platform:before\{/, 'the game platform');
   assert.match(theme, /#path \.vstation-platform:after\{/, 'the platform base');
   assert.match(theme, /#path \.vstation-btn:hover \.vstation-platform/, 'hover lifts the platform');
@@ -825,7 +824,8 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   assert.match(theme, /#path \.vstation-glyph\{[^}]*width:62px;height:62px/, 'stage illustrations are larger');
   assert.match(theme, /#path \.vstation-num\{[^}]*flex:0 0 44px;width:44px;height:44px/, 'markers are larger');
   assert.match(theme, /#path \.vstation-label strong\{font-size:22px/, 'titles are larger');
-  assert.match(theme, /#path \.vroad:before,body:not\(\.in-app\) #path \.vroad:after\{[^}]*clip-path/, 'extra stars twinkle on the road');
+  assert.doesNotMatch(theme, /#path \.stage-panel-art:before/, 'no glow under the panel illustration');
+  assert.ok(!/#path \.stage-panel-art\{[^}]*gradient/.test(theme), 'no gradient behind the panel illustration');
   assert.match(theme, /#path \.vstation-btn\.is-selected \.vstation-platform:before\{animation:sfPlatPulse/, 'the selected platform pulses');
   assert.match(theme, /#path \.vstation-btn\.is-selected \.vstation-glyph\{animation:sfGlyphBob/, 'the selected illustration bobs');
   assert.match(theme, /#path \.stage-panel-desc\{[^}]*min-height:10em/, 'the card keeps a fixed height on desktop');
