@@ -5,6 +5,8 @@
   let state = C.initial();
   try { state = C.restore(JSON.parse(localStorage.getItem('speakflow-preview-v1'))); } catch (_) {}
   let signedIn = false;
+  let authToken = '';
+  try { authToken = localStorage.getItem('speakflow-auth-token') || ''; } catch (_) {}
   let authMode = 'signup';
   let authStatus = '';
   let authProfile = { name: '', phone: '' };
@@ -90,10 +92,13 @@
       }
     }, 1000);
   }
-  async function otpRequest(path, payload) {
+  async function apiSend(method, path, payload) {
     if (typeof fetch !== 'function') return { ok: false, error: 'ارتباط با سرور برقرار نشد؛ صفحه را دوباره باز کن.' };
     try {
-      const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      const headers = { 'Accept': 'application/json' };
+      if (payload !== undefined) headers['Content-Type'] = 'application/json';
+      if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+      const response = await fetch(path, { method, headers, body: payload !== undefined ? JSON.stringify(payload) : undefined });
       const data = await response.json().catch(() => ({}));
       if (response.ok && data && data.ok) return { ok: true, data };
       return { ok: false, error: (data && data.error) || 'ارتباط با سرور برقرار نشد؛ کمی بعد دوباره امتحان کن.', retryAfter: data && data.retryAfter };
@@ -101,6 +106,8 @@
       return { ok: false, error: 'ارتباط با سرور برقرار نشد؛ اتصال اینترنت را چک کن و دوباره امتحان کن.' };
     }
   }
+  const otpRequest = (path, payload) => apiSend('POST', path, payload);
+  const saveAuthToken = token => { authToken = token || ''; try { if (authToken) localStorage.setItem('speakflow-auth-token', authToken); else localStorage.removeItem('speakflow-auth-token'); } catch (_) {} };
   const money = value => value.toLocaleString('fa-IR');
   const stageProgress = i => state.completed.filter(id => C.topics[id] && C.topics[id].stage === i).length;
   const levelProgress = l => { const stages = [l * 2, l * 2 + 1]; return stages.reduce((a, i) => a + stageProgress(i), 0); };
@@ -718,7 +725,15 @@
         if (!name) return show('نام و نام خانوادگی را وارد کنید.');
         if (!password) return show('رمز عبور را وارد کنید.');
         if (error) error.hidden = true;
-        authProfile = { name, phone: '' };
+        const submitBtn = event.target.querySelector ? event.target.querySelector('.auth-submit') : null;
+        const submitLabel = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'در حال ورود…'; }
+        const signed = await apiSend('POST', '/api/auth/login', { name, password });
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+        if (!signed.ok) return show(signed.error);
+        saveAuthToken(signed.data.token);
+        const loginUser = signed.data.user || { name, phone: '' };
+        authProfile = { name: loginUser.name || name, phone: loginUser.phone || '' };
         authStatus = '';
         signedIn = true; save(); go(destination);
         return;
@@ -728,9 +743,10 @@
       if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
       if (error) error.hidden = true;
       const submitBtn = event.target.querySelector ? event.target.querySelector('.auth-submit') : null;
+      const submitLabel = submitBtn ? submitBtn.textContent : '';
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'در حال ارسال…'; }
       const sent = await otpRequest('/api/otp/send', { phone });
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'دریافت کد'; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
       if (!sent.ok) return show(sent.error);
       authProfile = { name: `${first} ${last}`.trim(), phone };
       authStatus = '';
@@ -748,7 +764,7 @@
       signedIn = true; save(); passwordPending = true; go('password');
     });
     const passwordForm = $('#password-form');
-    passwordForm?.addEventListener('submit', event => {
+    passwordForm?.addEventListener('submit', async event => {
       event.preventDefault();
       const data = new FormData(event.target);
       const pass = String(data.get('password') || '');
@@ -758,7 +774,16 @@
       if (pass.length < 8) return show('رمز عبور باید دست‌کم ۸ کاراکتر باشد.');
       if (pass !== confirm) return show('تکرار رمز عبور با رمز عبور یکسان نیست.');
       if (error) error.hidden = true;
+      const parts = String(authProfile.name || '').trim().split(/\s+/);
+      const firstName = parts[0] || '';
+      const lastName = parts.slice(1).join(' ');
+      const created = await apiSend('POST', '/api/auth/complete-signup', { firstName, lastName, phone: authProfile.phone, password: pass, confirm });
+      if (!created.ok) return show(created.error);
+      saveAuthToken(created.data.token);
+      const user = created.data.user || { name: authProfile.name, phone: authProfile.phone };
+      authProfile = { name: user.name || authProfile.name, phone: user.phone || authProfile.phone };
       passwordPending = false;
+      signedIn = true; save();
       go(destination);
     });
     const orderForm = $('#order-form');
@@ -917,9 +942,9 @@
     'assessment-submit': () => { if (!assessmentChoice) { $('#assessment-feedback').innerHTML = note('اول یه پاسخ انتخاب کن.', 'warning'); return; } C.assess(state, assessmentChoice === 'correct'); save(); go('result'); },
     advance: () => { assessmentChoice = null; if (C.advance(state)) { viewStage = state.stage; save(); go('roadmap'); } else { save(); go('subscription'); } },
     remedial: () => { assessmentChoice = null; viewStage = state.stage; go('roadmap'); },
-    logout: () => { signedIn = false; passwordPending = false; destination = 'dashboard'; go('login'); },
+    logout: () => { if (authToken) apiSend('POST', '/api/auth/logout', {}); saveAuthToken(''); signedIn = false; passwordPending = false; destination = 'dashboard'; go('login'); },
     'request-delete': () => { privacyConfirm = true; render(); }, 'cancel-delete': () => { privacyConfirm = false; render(); },
-    'confirm-delete': () => { try { localStorage.removeItem('speakflow-preview-v1'); } catch (_) {} state = C.initial(); signedIn = false; privacyConfirm = false; plannerTab = 'entry'; plannerMessage = ''; reviewMessage = ''; assessmentChoice = null; viewStage = 0; authMode = 'signup'; destination = 'dashboard'; go('login'); }
+    'confirm-delete': () => { try { localStorage.removeItem('speakflow-preview-v1'); } catch (_) {} state = C.initial(); signedIn = false; saveAuthToken(''); privacyConfirm = false; plannerTab = 'entry'; plannerMessage = ''; reviewMessage = ''; assessmentChoice = null; viewStage = 0; authMode = 'signup'; destination = 'dashboard'; go('login'); }
   };
   shell.addEventListener('click', event => { const el = event.target.closest('[data-action]'); if (!el) return; const handler = handlers[el.dataset.action]; if (handler) handler(el); });
   document.querySelectorAll('[data-start]').forEach(button => button.addEventListener('click', () => {
@@ -956,5 +981,16 @@
   if (sheetStack) { sheetStack.addEventListener('mouseenter', () => clearInterval(sheetTimer)); sheetStack.addEventListener('mouseleave', startSheetTimer); }
   startSheetTimer();
   window.addEventListener('hashchange', () => { closeMenu(); render(); });
+  if (authToken) {
+    apiSend('GET', '/api/auth/me').then(restored => {
+      if (restored.ok && restored.data.user) {
+        signedIn = true;
+        authProfile = { name: restored.data.user.name || '', phone: restored.data.user.phone || '' };
+        const hash = location.hash || '';
+        if (hash.startsWith('#/login') || hash.startsWith('#/verify') || hash.startsWith('#/password')) go(destination);
+        else render();
+      } else saveAuthToken('');
+    });
+  }
   render();
 })();

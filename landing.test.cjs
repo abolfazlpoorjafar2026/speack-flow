@@ -76,7 +76,7 @@ test('all twenty-four product routes render; links, actions and IDs resolve', ()
   }
 });
 
-test('all CTAs enter signup and protected deep links retain destination', () => {
+test('all CTAs enter signup and protected deep links retain destination', async () => {
   const a = setup();
   for (const button of a.starts) { button.fire('click'); assert.equal(a.location.hash, '/login'); }
   a.route('login');
@@ -86,7 +86,11 @@ test('all CTAs enter signup and protected deep links retain destination', () => 
   const login = a.elements.get('#login-form');
   login.values = { fullName: 'سارا احمدی', password: 'SI_SECRET_PASSWORD_7BD7Q3VC' };
   login.fire('submit', { target: login });
+  await tick();
   assert.equal(a.location.hash, '/planner');
+  const loginCall = a.fetchCalls[a.fetchCalls.length - 1];
+  assert.equal(loginCall.url, '/api/auth/login');
+  assert.deepEqual(loginCall.body, { name: 'سارا احمدی', password: 'SI_SECRET_PASSWORD_7BD7Q3VC' });
 });
 
 test('the three-question onboarding screen is removed; start goes straight to signup', () => {
@@ -222,7 +226,11 @@ test('password page after the code matches the auth cards: brand, title, two pas
   assert.match(a.elements.get('#password-error').textContent, /یکسان نیست/);
   form.values = { password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' };
   form.fire('submit', { target: form });
+  await tick();
   assert.equal(a.location.hash, '/dashboard');
+  const signupCall = a.fetchCalls[a.fetchCalls.length - 1];
+  assert.equal(signupCall.url, '/api/auth/complete-signup');
+  assert.deepEqual(signupCall.body, { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233', password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' });
 });
 
 test('password page is only reachable right after the code is confirmed', () => {
@@ -270,7 +278,7 @@ test('login page switches between signup and sign-in copy', () => {
   assert.match(a.output(), /دریافت کد/);
 });
 
-test('login card with name and password enters the app directly and validates both fields', () => {
+test('login card with name and password enters the app directly and validates both fields', async () => {
   const a = setup(); a.route('login'); a.click('toggle-auth'); a.route('login');
   const form = a.elements.get('#login-form');
   const submit = values => { form.values = values; form.fire('submit', { target: form }); };
@@ -281,7 +289,11 @@ test('login card with name and password enters the app directly and validates bo
   assert.match(a.elements.get('#login-error').textContent, /رمز عبور/);
   assert.equal(a.location.hash, '#/login');
   submit({ fullName: 'سارا احمدی', password: 'SI_SECRET_PASSWORD_KT0E9A0E' });
+  await tick();
   assert.equal(a.location.hash, '/dashboard');
+  assert.equal(a.fetchCalls.length, 1, 'only the valid login goes to the server');
+  assert.equal(a.fetchCalls[0].url, '/api/auth/login');
+  assert.deepEqual(a.fetchCalls[0].body, { name: 'سارا احمدی', password: 'SI_SECRET_PASSWORD_KT0E9A0E' });
 });
 
 test('cart and order flow: add Pro to the cart, register the order with buyer name and phone, pay and activate access', () => {
@@ -1140,6 +1152,109 @@ test('OTP API reports a failed SMS.ir call without leaking details', async () =>
     assert.equal(res.status, 502);
     assert.equal(data.ok, false);
     assert.doesNotMatch(JSON.stringify(data), /credit|test-key/);
+  } finally {
+    server.close();
+  }
+});
+
+test('login shows the server error when the name or password is wrong', async () => {
+  const a = setup(null, { fetch: async () => ({ ok: false, status: 401, json: async () => ({ ok: false, error: 'نام یا رمز عبور درست نیست.' }) }) });
+  a.route('login'); a.click('toggle-auth'); a.route('login');
+  const form = a.elements.get('#login-form');
+  form.values = { fullName: 'سارا احمدی', password: 'WRONG_PASSWORD_123' };
+  form.fire('submit', { target: form });
+  await tick();
+  assert.match(a.elements.get('#login-error').textContent, /نام یا رمز عبور درست نیست/);
+  assert.equal(a.location.hash, '#/login');
+});
+
+test('signup shows the server error when the phone is already registered', async () => {
+  const a = setup(null, { fetch: async (url) => url === '/api/otp/send'
+    ? { ok: true, status: 200, json: async () => ({ ok: true, resendAfter: 60, expiresIn: 120 }) }
+    : url === '/api/otp/verify'
+      ? { ok: true, status: 200, json: async () => ({ ok: true }) }
+      : { ok: false, status: 409, json: async () => ({ ok: false, error: 'این شماره قبلاً ثبت‌نام کرده؛ از صفحهٔ ورود وارد شو.' }) } });
+  a.route('login');
+  const login = a.elements.get('#login-form');
+  login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
+  login.fire('submit', { target: login }); await tick();
+  a.route('verify');
+  const v = a.elements.get('#verify-form'); v.values = { code: '123456' };
+  v.fire('submit', { target: v }); await tick();
+  a.route('password');
+  const form = a.elements.get('#password-form');
+  form.values = { password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' };
+  form.fire('submit', { target: form }); await tick();
+  assert.match(a.elements.get('#password-error').textContent, /قبلاً ثبت‌نام کرده/);
+  assert.equal(a.location.hash, '#/password');
+});
+
+test('account API stores users on disk with hashed passwords and verifies login and sessions', async () => {
+  const { createServer } = require('./server.js');
+  const os = require('node:os');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-accounts-'));
+  const server = createServer({ env: { DATA_DIR: dir } });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const post = async (route, body, token) => {
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = 'Bearer ' + token;
+    const res = await fetch(base + route, { method: 'POST', headers, body: JSON.stringify(body || {}) });
+    return { status: res.status, data: await res.json() };
+  };
+  try {
+    let r = await post('/api/auth/complete-signup', { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233', password: 'short', confirm: 'short' });
+    assert.equal(r.status, 400, 'short password rejected on the server');
+    r = await post('/api/auth/complete-signup', { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233', password: 'SECRET_PS_4R8HZX9G', confirm: 'other-pass' });
+    assert.equal(r.status, 400, 'mismatched confirmation rejected');
+    r = await post('/api/auth/complete-signup', { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233', password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' });
+    assert.equal(r.status, 200);
+    assert.equal(r.data.ok, true);
+    assert.equal(r.data.user.name, 'سارا احمدی');
+    assert.equal(r.data.user.phone, '09351112233');
+    assert.match(r.data.token, /^[0-9a-f]{64}$/);
+    const token = r.data.token;
+
+    const stored = fs.readFileSync(path.join(dir, 'accounts.json'), 'utf8');
+    assert.ok(!stored.includes('SECRET_PS_4R8HZX9G'), 'the password is never stored in plain text');
+    const parsed = JSON.parse(stored);
+    assert.equal(parsed.users[0].hash.length, 64, 'a salted scrypt hash is stored');
+    assert.equal(parsed.users[0].salt.length, 32);
+
+    r = await post('/api/auth/complete-signup', { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233', password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' });
+    assert.equal(r.status, 409, 'duplicate phone rejected');
+
+    r = await post('/api/auth/login', { name: 'سارا احمدی', password: 'wrong-password' });
+    assert.equal(r.status, 401);
+    r = await post('/api/auth/login', { name: 'سارا احمدی', password: 'SECRET_PS_4R8HZX9G' });
+    assert.equal(r.status, 200);
+    assert.match(r.data.token, /^[0-9a-f]{64}$/);
+    r = await post('/api/auth/login', { phone: '۰۹۳۵۱۱۱۲۲۳۳', password: 'SECRET_PS_4R8HZX9G' });
+    assert.equal(r.status, 200, 'login also works with the phone number');
+
+    const meRes = await fetch(base + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } });
+    const me = await meRes.json();
+    assert.equal(meRes.status, 200);
+    assert.equal(me.user.name, 'سارا احمدی');
+    assert.equal((await fetch(base + '/api/auth/me')).status, 401, 'no token means no session');
+    assert.equal((await fetch(base + '/api/auth/me', { headers: { Authorization: 'Bearer nope' } })).status, 401);
+
+    r = await post('/api/auth/logout', {}, token);
+    assert.equal(r.status, 200);
+    assert.equal((await fetch(base + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })).status, 401, 'logout ends the session');
+
+    assert.equal((await fetch(base + '/data/accounts.json')).status, 404, 'the data folder is never served');
+
+    const again = createServer({ env: { DATA_DIR: dir } });
+    await new Promise(resolve => again.listen(0, '127.0.0.1', resolve));
+    const base2 = `http://127.0.0.1:${again.address().port}`;
+    try {
+      const res2 = await fetch(base2 + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'سارا احمدی', password: 'SECRET_PS_4R8HZX9G' }) });
+      assert.equal(res2.status, 200, 'accounts persist across restarts');
+    } finally {
+      again.close();
+    }
   } finally {
     server.close();
   }

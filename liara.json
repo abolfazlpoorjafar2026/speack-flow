@@ -4,5 +4,11 @@
   "platform": "node",
   "node": {
     "version": "22"
-  }
+  },
+  "disks": [
+    {
+      "name": "speakflow-data",
+      "mountTo": "/data"
+    }
+  ]
 }

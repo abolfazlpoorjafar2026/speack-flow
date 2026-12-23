@@ -5,6 +5,12 @@
 //   POST /api/otp/verify  { phone, code }  → verifies the code
 // The SMS.ir API key stays on the server: SMSIR_API_KEY, SMSIR_TEMPLATE_ID
 // (optional SMSIR_OTP_PARAM, default CODE) come from the environment.
+// Accounts (users, salted password hashes, sessions) live in DATA_DIR/accounts.json
+// on the persistent disk (liara.json mounts the disk at /data).
+//   POST /api/auth/complete-signup { firstName, lastName, phone, password, confirm }
+//   POST /api/auth/login           { name, password }  (or { phone, password })
+//   GET  /api/auth/me              Authorization: Bearer <token>
+//   POST /api/auth/logout          Authorization: Bearer <token>
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -32,7 +38,7 @@ const types = {
 };
 
 // Server-side files that must never be served to the browser.
-const blockedFiles = new Set(['server.js', 'deploy-liara.cjs', 'package.json', 'package-lock.json', 'landing.test.cjs', 'login-pages-code.txt']);
+const blockedFiles = new Set(['server.js', 'deploy-liara.cjs', 'package.json', 'package-lock.json', 'landing.test.cjs', 'login-pages-code.txt', 'liara.json']);
 
 const OTP_TTL_MS = 2 * 60 * 1000;          // کد تا ۲ دقیقه معتبر است
 const RESEND_MS = 60 * 1000;               // فاصلهٔ ارسال مجدد
@@ -180,11 +186,118 @@ function createOtpService({ env, fetchImpl, now }) {
   return { send, verify };
 }
 
+function normalizeName(value) {
+  return String(value || '').trim().replace(/\s+/g, ' ').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک');
+}
+
+function hashPassword(password, salt) {
+  return crypto.scryptSync(String(password), salt, 32).toString('hex');
+}
+
+function createAccountService({ env, now, root }) {
+  const dir = env.DATA_DIR || path.join(root, 'data');
+  const file = path.join(dir, 'accounts.json');
+  let data = null;
+
+  function load() {
+    if (data) return data;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+      data = {
+        users: Array.isArray(parsed.users) ? parsed.users : [],
+        sessions: parsed.sessions && typeof parsed.sessions === 'object' && !Array.isArray(parsed.sessions) ? parsed.sessions : {},
+      };
+    } catch {
+      data = { users: [], sessions: {} };
+    }
+    return data;
+  }
+  function save() {
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      const tmp = file + '.' + process.pid + '.tmp';
+      fs.writeFileSync(tmp, JSON.stringify(data), 'utf8');
+      fs.renameSync(tmp, file);
+    } catch (error) {
+      console.error('accounts save failed:', error && error.message);
+    }
+  }
+  function publicUser(user) {
+    return { id: user.id, firstName: user.firstName, lastName: user.lastName, name: normalizeName(user.firstName + ' ' + user.lastName), phone: user.phone };
+  }
+  function newSession(user) {
+    const token = crypto.randomBytes(32).toString('hex');
+    data.sessions[token] = { userId: user.id, createdAt: now() };
+    save();
+    return token;
+  }
+  function checkPassword(user, password) {
+    const expected = Buffer.from(String(user.hash || ''), 'hex');
+    const actual = Buffer.from(hashPassword(password, user.salt), 'hex');
+    return expected.length === actual.length && expected.length > 0 && crypto.timingSafeEqual(expected, actual);
+  }
+
+  function completeSignup(raw) {
+    const phone = normalizePhone(raw.phone);
+    const firstName = normalizeName(raw.firstName);
+    const lastName = normalizeName(raw.lastName);
+    const password = String(raw.password || '');
+    const confirm = raw.confirm === undefined ? password : String(raw.confirm || '');
+    if (!phone) return { status: 400, body: { ok: false, error: 'شمارهٔ موبایل معتبر نیست.' } };
+    if (firstName.length < 2 || lastName.length < 2) return { status: 400, body: { ok: false, error: 'نام و نام خانوادگی باید دست‌کم دو حرف باشند.' } };
+    if (password.length < 8) return { status: 400, body: { ok: false, error: 'رمز عبور باید دست‌کم ۸ کاراکتر باشد.' } };
+    if (password !== confirm) return { status: 400, body: { ok: false, error: 'تکرار رمز عبور با رمز عبور یکسان نیست.' } };
+    const db = load();
+    if (db.users.some(u => u.phone === phone)) return { status: 409, body: { ok: false, error: 'این شماره قبلاً ثبت‌نام کرده؛ از صفحهٔ ورود وارد شو.' } };
+    const salt = crypto.randomBytes(16).toString('hex');
+    const user = { id: crypto.randomUUID(), firstName, lastName, phone, salt, hash: hashPassword(password, salt), createdAt: now() };
+    db.users.push(user);
+    const token = newSession(user);
+    return { status: 200, body: { ok: true, user: publicUser(user), token } };
+  }
+
+  function login(raw) {
+    const password = String(raw.password || '');
+    const phone = raw.phone ? normalizePhone(raw.phone) : '';
+    const name = raw.name ? normalizeName(raw.name) : normalizeName((raw.firstName || '') + ' ' + (raw.lastName || ''));
+    if (!phone && !name) return { status: 400, body: { ok: false, error: 'نام و نام خانوادگی را وارد کنید.' } };
+    if (!password) return { status: 400, body: { ok: false, error: 'رمز عبور را وارد کنید.' } };
+    const db = load();
+    const candidates = phone ? db.users.filter(u => u.phone === phone) : db.users.filter(u => normalizeName(u.firstName + ' ' + u.lastName) === name);
+    const user = candidates.find(u => checkPassword(u, password));
+    if (!user) return { status: 401, body: { ok: false, error: 'نام یا رمز عبور درست نیست.' } };
+    const token = newSession(user);
+    return { status: 200, body: { ok: true, user: publicUser(user), token } };
+  }
+
+  function me(rawToken) {
+    const token = String(rawToken || '').trim();
+    const db = load();
+    const session = token && db.sessions[token];
+    const user = session && db.users.find(u => u.id === session.userId);
+    if (!user) return { status: 401, body: { ok: false, error: 'نشست معتبر نیست.' } };
+    return { status: 200, body: { ok: true, user: publicUser(user) } };
+  }
+
+  function logout(rawToken) {
+    const token = String(rawToken || '').trim();
+    const db = load();
+    if (token && db.sessions[token]) {
+      delete db.sessions[token];
+      save();
+    }
+    return { status: 200, body: { ok: true } };
+  }
+
+  return { completeSignup, login, me, logout };
+}
+
 function createServer(options = {}) {
   const env = options.env || process.env;
   const fetchImpl = options.fetch || global.fetch;
   const now = options.now || (() => Date.now());
   const otp = createOtpService({ env, fetchImpl, now });
+  const accounts = createAccountService({ env, now, root });
 
   return http.createServer(async (req, res) => {
     let pathname;
@@ -205,6 +318,21 @@ function createServer(options = {}) {
       const result = pathname === '/api/otp/send' ? await otp.send(body.phone, ip) : otp.verify(body.phone, body.code);
       return json(res, result.status, result.body);
     }
+    if (pathname === '/api/auth/complete-signup' || pathname === '/api/auth/login') {
+      if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'Method not allowed' }, { Allow: 'POST' });
+      const body = await readJson(req);
+      if (!body) return json(res, 400, { ok: false, error: 'درخواست نامعتبر است.' });
+      const result = pathname.endsWith('complete-signup') ? accounts.completeSignup(body) : accounts.login(body);
+      return json(res, result.status, result.body);
+    }
+    if (pathname === '/api/auth/me' || pathname === '/api/auth/logout') {
+      const isMe = pathname.endsWith('/me');
+      if (req.method !== (isMe ? 'GET' : 'POST')) return json(res, 405, { ok: false, error: 'Method not allowed' }, { Allow: isMe ? 'GET' : 'POST' });
+      const header = String(req.headers.authorization || '');
+      const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+      const result = isMe ? accounts.me(token) : accounts.logout(token);
+      return json(res, result.status, result.body);
+    }
     if (pathname.startsWith('/api/')) return json(res, 404, { ok: false, error: 'Not found' });
 
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -216,7 +344,7 @@ function createServer(options = {}) {
     if (pathname === '/') pathname = '/index.html';
 
     const segments = pathname.split('/').filter(Boolean);
-    const blocked = segments.some(s => s.startsWith('.') || s === 'node_modules' || blockedFiles.has(s.toLowerCase()));
+    const blocked = segments.some(s => s.startsWith('.') || s === 'node_modules' || s === 'data' || blockedFiles.has(s.toLowerCase()));
     const file = path.normalize(path.join(root, pathname));
     if (blocked || !file.startsWith(root + path.sep)) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
