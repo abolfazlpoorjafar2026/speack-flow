@@ -1797,10 +1797,202 @@ body:not(.in-app) .strip-ico{width:19px;height:19px;flex-basis:19px;padding:10px
 
 
 /* ============================================================
-   بخش «مسیر یادگیری» — نقشهٔ راه عمودی و پیچ‌درپیچ (۲۰۲۶)
-   رنگ‌ها: سرمه‌ای، همان آبیِ کارت‌های امکانات و دغدغه، زرد سازمانی
+   بخش «مسیر یادگیری» — رودمپ بازی‌گونهٔ شش‌ایستگاهی (دسامبر ۲۰۲۶)
+   شمارش ایستگاه‌ها از چپ به راست؛ رنگ کارت‌ها مثل کارت‌های دغدغه
    ============================================================ */
-body:not(.in-app) #path .path-head{max-width:none;margin:0 auto 36px;text-align:center}
+body:not(.in-app) #path{position:relative}
+body:not(.in-app) #path .path-head{max-width:none;margin:0 auto 38px;text-align:center}
+body:not(.in-app) #path .path-head .heading{
+  margin:0;
+  font-size:clamp(29px,3.5vw,46px);
+  font-weight:900;
+  letter-spacing:-.9px;
+  line-height:1.5;
+  color:#fff
+}
+body:not(.in-app) #path .path-sub{
+  margin:6px 0 0;
+  font-size:clamp(16px,1.6vw,21px);
+  font-weight:600;
+  line-height:1.8;
+  color:#B9CCE1
+}
+
+/* مسیر منحنی پشت ایستگاه‌ها */
+body:not(.in-app) #path .roadmap{position:relative;padding-top:28px}
+body:not(.in-app) #path .roadmap-line{
+  position:absolute;top:0;left:0;width:100%;height:60px;
+  z-index:0;pointer-events:none;overflow:visible
+}
+body:not(.in-app) #path .roadmap-line path{
+  fill:none;stroke:var(--sf-accent);stroke-width:3.5;stroke-linecap:round;
+  filter:drop-shadow(0 0 6px rgba(244,197,66,.35))
+}
+body:not(.in-app) #path .roadmap-line circle{fill:var(--sf-accent)}
+body:not(.in-app) #path .stations{
+  position:relative;z-index:1;
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;
+  direction:ltr
+}
+
+/* ایستگاه‌ها: کارت با رنگ و عمق کارت‌های دغدغه */
+body:not(.in-app) #path .station{
+  position:relative;direction:rtl;text-align:center;
+  padding:36px 12px 20px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 18px 36px -24px rgba(0,0,0,.9),
+    0 3px 0 rgba(0,0,0,.22)!important;
+  transition:transform .35s cubic-bezier(.22,.9,.28,1),border-color .3s,box-shadow .35s
+}
+body:not(.in-app) #path .station:hover{
+  transform:translateY(-6px);
+  border-color:rgba(244,197,66,.45)!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 26px 44px -24px rgba(0,0,0,.95),
+    0 0 0 1px rgba(244,197,66,.14),
+    0 16px 40px -24px rgba(244,197,66,.4)!important
+}
+body:not(.in-app) #path .station-num{
+  position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+  width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--sf-accent);color:#0f3666;
+  font-family:Peyda,sans-serif;font-size:20px;font-weight:900;line-height:1;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.75);
+  z-index:2
+}
+
+/* نشانهٔ بصری اختصاصی هر ایستگاه: نقش‌های هندسی، بدون آیکون */
+body:not(.in-app) #path .station-mark{
+  display:grid;place-items:center;width:38px;height:38px;
+  margin:0 auto 10px;border-radius:12px;
+  background:rgba(244,197,66,.12);border:1px solid rgba(244,197,66,.28)
+}
+body:not(.in-app) #path .station-mark:before{content:'';display:block;width:22px;height:22px}
+body:not(.in-app) #path .mark-1:before{ /* سه خط گرامر */
+  background:
+    linear-gradient(var(--sf-accent),var(--sf-accent)) 0 2px/22px 3px no-repeat,
+    linear-gradient(var(--sf-accent),var(--sf-accent)) 0 9.5px/15px 3px no-repeat,
+    linear-gradient(var(--sf-accent),var(--sf-accent)) 0 17px/19px 3px no-repeat;
+  border-radius:2px
+}
+body:not(.in-app) #path .mark-2:before{ /* چهار نقطهٔ لغات */
+  width:21px;height:21px;
+  background:radial-gradient(circle,var(--sf-accent) 2.6px,rgba(244,197,66,0) 3.2px) 0 0/10.5px 10.5px
+}
+body:not(.in-app) #path .mark-3:before{ /* حلقهٔ زمان‌ها */
+  width:19px;height:19px;border:3px solid var(--sf-accent);border-radius:50%
+}
+body:not(.in-app) #path .mark-4:before{ /* لوزی اصطلاحات */
+  width:15px;height:15px;background:var(--sf-accent);border-radius:3px;transform:rotate(45deg)
+}
+body:not(.in-app) #path .mark-5:before{ /* دو دایرهٔ هم‌پوشان مکالمه */
+  background:
+    radial-gradient(circle 6.5px at 36% 50%,var(--sf-accent) 96%,rgba(244,197,66,0) 100%) no-repeat,
+    radial-gradient(circle 6.5px at 64% 50%,var(--sf-accent) 96%,rgba(244,197,66,0) 100%) no-repeat
+}
+body:not(.in-app) #path .mark-6:before{ /* نوارهای مورب فیلم و سریال */
+  background:repeating-linear-gradient(115deg,var(--sf-accent) 0 3px,rgba(244,197,66,0) 3px 8px);
+  border-radius:2px
+}
+
+body:not(.in-app) #path .station h3{margin:0 0 6px;font-size:clamp(16px,1.4vw,19px);font-weight:800;line-height:1.5;color:#fff}
+body:not(.in-app) #path .station p{margin:0;font-size:14px;line-height:1.85;color:#C6D7EB}
+
+/* پنل مکمل: امکانات همراه یادگیری + نمودار پیشرفت */
+body:not(.in-app) #path .companion{
+  margin-top:46px;
+  padding:30px 30px;
+  border-radius:26px;
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 22px 44px -26px rgba(0,0,0,.9),
+    0 3px 0 rgba(0,0,0,.22)!important;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center
+}
+body:not(.in-app) #path .companion h3{margin:0 0 16px;font-size:clamp(20px,2vw,26px);font-weight:800;line-height:1.6;color:#fff}
+body:not(.in-app) #path .companion-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+body:not(.in-app) #path .companion-list li{
+  position:relative;
+  padding:13px 36px 13px 18px;
+  border-radius:14px;
+  background:rgba(255,255,255,.05);
+  font-size:16px;line-height:1.8;color:#C6D7EB
+}
+body:not(.in-app) #path .companion-list li:before{
+  content:'';position:absolute;right:15px;top:50%;transform:translateY(-50%);
+  width:8px;height:8px;border-radius:50%;background:var(--sf-accent)
+}
+body:not(.in-app) #path .companion-list strong{display:block;font-size:17px;font-weight:800;line-height:1.7;color:#fff}
+
+body:not(.in-app) #path .progress-chart{
+  border-radius:18px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  padding:16px 16px 8px
+}
+body:not(.in-app) #path .chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+body:not(.in-app) #path .chart-title{font-size:16px;font-weight:700;color:#fff}
+body:not(.in-app) #path .chart-sample{
+  font-size:13px;font-weight:700;line-height:1.6;color:#0f3666;
+  background:var(--sf-accent);border-radius:999px;padding:2px 10px
+}
+body:not(.in-app) #path .progress-chart svg{display:block;width:100%;height:auto}
+body:not(.in-app) #path .chart-grid line{stroke:rgba(255,255,255,.1);stroke-width:1}
+body:not(.in-app) #path .chart-area{fill:url(#sfChartFill)}
+body:not(.in-app) #path .chart-line{fill:none;stroke:var(--sf-accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+body:not(.in-app) #path .chart-dots circle{fill:var(--sf-accent);stroke:#0F3666;stroke-width:2.5}
+body:not(.in-app) #path .chart-labels text{fill:#A9BED6;font-family:Peyda,sans-serif;font-size:12px;text-anchor:middle}
+
+/* CTA پایان بخش */
+body:not(.in-app) #path .path-cta{margin-top:38px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+body:not(.in-app) #path .path-cta .button{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  min-height:56px;padding:0 44px;border-radius:999px;
+  font-size:20px;font-weight:800;
+  box-shadow:0 10px 28px -12px rgba(244,197,66,.55)!important;
+  transition:transform .2s,box-shadow .2s,background .2s
+}
+body:not(.in-app) #path .path-cta .button:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px rgba(244,197,66,.7)!important}
+body:not(.in-app) #path .path-cta .text-link{font-size:16px;color:var(--sf-accent);border-color:rgba(244,197,66,.4)}
+
+@media(max-width:1000px){
+  body:not(.in-app) #path .roadmap-line{display:none}
+  body:not(.in-app) #path .roadmap{padding-top:24px}
+  body:not(.in-app) #path .stations{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 14px}
+}
+@media(max-width:700px){
+  body:not(.in-app) #path .path-head{margin-bottom:30px}
+  body:not(.in-app) #path .stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}
+  body:not(.in-app) #path .station{padding:34px 10px 16px;border-radius:18px}
+  body:not(.in-app) #path .station-num{width:36px;height:36px;font-size:18px;top:-18px}
+  body:not(.in-app) #path .station h3{font-size:17px}
+  body:not(.in-app) #path .companion{grid-template-columns:1fr;padding:22px 18px;gap:22px;border-radius:22px}
+  body:not(.in-app) #path .path-cta .button{font-size:18px;min-height:50px;padding:0 30px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) #path .station,body:not(.in-app) #path .path-cta .button{transition:none}
+  body:not(.in-app) #path .station:hover,body:not(.in-app) #path .path-cta .button:hover{transform:none}
+}
+
+
+/* ============================================================
+   بخش «مسیر یادگیری» — رودمپ عمودی بازی‌گونه (دسامبر ۲۰۲۶)
+   رنگ‌ها: همان آبی و سفیدِ نوار امکانات ما و کارت‌های دغدغه
+   ============================================================ */
+body:not(.in-app) #path .path-head{max-width:none;margin:0 auto 12px;text-align:center}
 body:not(.in-app) #path .path-head .heading{
   margin:0;
   font-size:clamp(29px,3.5vw,46px);
@@ -1810,140 +2002,250 @@ body:not(.in-app) #path .path-head .heading{
   word-spacing:.1em;
   color:#fff;
   -webkit-text-stroke:.55px #fff;
-  paint-order:stroke fill
+  paint-order:stroke fill;
+  transform:translateY(-11px)
 }
-body:not(.in-app) #path .path-sub{
-  margin:12px auto 0;
-  max-width:62ch;
-  font-size:clamp(15px,1.35vw,17.5px);
-  font-weight:600;
-  line-height:1.95;
-  color:#B9CCE1
-}
+body:not(.in-app) #path .stage-sprite{position:absolute;width:0;height:0;overflow:hidden}
 
 /* چیدمان: رودمپ سمت چپ، پنل جزئیات سمت راست */
 body:not(.in-app) #path .path-stage{
   position:relative;
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:48px;
-  align-items:start;
-  margin-top:6px
+  grid-template-columns:1.02fr .98fr;
+  gap:36px;
+  align-items:center;
+  margin-top:16px
 }
-body:not(.in-app) #path .vroad{grid-column:2;grid-row:1;position:relative;padding:6px 0}
-body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:1;align-self:start;will-change:transform;transition:transform .42s cubic-bezier(.22,.8,.24,1)}
+body:not(.in-app) #path .vroad{grid-column:2;grid-row:1;position:relative;height:648px}
+body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:1}
 
-/* خط پیوستهٔ مسیر: خط پایهٔ کم‌رنگ و مسیر پیشرفت زرد تا مرحلهٔ انتخابی */
+/* خط نوری پیچ‌درپیچ بین سکوها */
 body:not(.in-app) #path .vroad-line{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
-body:not(.in-app) #path .vroad-base{fill:none;stroke:rgba(255,255,255,.16);stroke-width:3;stroke-linecap:round}
-body:not(.in-app) #path .vroad-progress{fill:none;stroke:#F4C542;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .5s cubic-bezier(.22,.8,.24,1)}
-body:not(.in-app) #path .vroad-dot{fill:#F4C542}
-
-/* ایستگاه‌ها: نشانگر شماره‌دار روی مسیر و عنوان کنار آن */
-body:not(.in-app) #path .vstations{list-style:none;margin:0;padding:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:40px}
-body:not(.in-app) #path .vstation{position:relative;display:flex;min-height:74px;align-items:flex-start;justify-content:center}
-body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{transform:translateX(44px)}
-body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{transform:translateX(-44px)}
-body:not(.in-app) #path .vstation-btn{
-  display:flex;align-items:center;gap:14px;
-  padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;
-  cursor:pointer;border-radius:999px;outline:none;transition:transform .35s cubic-bezier(.22,.8,.24,1)
+body:not(.in-app) #path .vroad-glow{fill:none;stroke:rgba(244,197,66,.5);stroke-width:12;stroke-linecap:round;filter:blur(5px)}
+body:not(.in-app) #path .vroad-dash{fill:none;stroke:#F4C542;stroke-width:4;stroke-linecap:round;stroke-dasharray:1 14;animation:sfRoadFlow 2.2s linear infinite}
+@keyframes sfRoadFlow{to{stroke-dashoffset:-15}}
+body:not(.in-app) #path .vroad-spark{
+  position:absolute;width:12px;height:12px;background:var(--sf-accent);opacity:.55;z-index:0;pointer-events:none;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  animation:sfTwinkle 3.2s ease-in-out infinite
 }
+body:not(.in-app) #path .vroad-spark.s1{left:40%;top:9%}
+body:not(.in-app) #path .vroad-spark.s2{left:5%;top:50%;animation-delay:1.3s}
+@keyframes sfTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:.85;transform:scale(1.1)}}
+
+/* سکوهای بازی */
+body:not(.in-app) #path .vstations{list-style:none;margin:0;padding:0;position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+body:not(.in-app) #path .vstation{height:92px;display:flex;align-items:center}
+body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{margin-left:2%}
+body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{margin-left:29%}
+body:not(.in-app) #path .vstation .vstation-btn{margin-right:auto}
+body:not(.in-app) #path .vstation-btn{
+  display:flex;align-items:center;gap:10px;
+  padding:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;
+  cursor:pointer;border-radius:20px;direction:ltr
+}
+body:not(.in-app) #path .vstation-btn:focus-visible{outline:none}
 body:not(.in-app) #path .vstation-btn:focus-visible .vstation-label{box-shadow:0 0 0 3px rgba(244,197,66,.55)}
+body:not(.in-app) #path .vstation-platform{position:relative;flex:0 0 100px;width:100px;height:92px;display:grid;place-items:center;transition:transform .3s cubic-bezier(.22,.9,.28,1)}
+body:not(.in-app) #path .vstation-platform:after{
+  content:'';position:absolute;left:5px;right:5px;bottom:-6px;height:32px;border-radius:50%;z-index:0;
+  background:linear-gradient(180deg,#123a6b,#08203f);
+  box-shadow:0 14px 22px -10px rgba(0,0,0,.8)
+}
+body:not(.in-app) #path .vstation-platform:before{
+  content:'';position:absolute;left:1px;right:1px;bottom:0;height:34px;border-radius:50%;z-index:1;
+  background:radial-gradient(65% 90% at 50% 25%,rgba(70,132,202,.7),rgba(15,54,102,.95) 70%),#0F3666;
+  border:1.5px solid rgba(244,197,66,.65);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 0 16px -4px rgba(244,197,66,.4);
+  transition:box-shadow .3s,border-color .3s
+}
+body:not(.in-app) #path .vstation-glyph{
+  position:relative;z-index:2;width:52px;height:52px;transform:translateY(-14px);
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));
+  transition:transform .3s cubic-bezier(.22,.9,.28,1)
+}
+body:not(.in-app) #path .vstation-glyph svg{display:block;width:100%;height:100%}
 body:not(.in-app) #path .vstation-num{
-  flex:0 0 46px;width:46px;height:46px;border-radius:50%;
-  display:grid;place-items:center;
-  background:#0F3666;border:2px solid rgba(159,184,214,.45);
-  color:#DCE7F3;font-size:18px;font-weight:800;line-height:1;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 14px -8px rgba(0,0,0,.8);
-  transition:background .25s,border-color .25s,color .25s,box-shadow .25s,transform .25s
+  flex:0 0 38px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  box-sizing:border-box;
+  background:rgba(15,54,102,.85);color:#DCE7F3;border:2px solid rgba(255,255,255,.22);
+  font-family:Peyda,sans-serif;font-size:19px;font-weight:900;line-height:1;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.7);
+  transition:transform .3s,box-shadow .3s,background .3s,color .3s,border-color .3s
 }
 body:not(.in-app) #path .vstation-label{
-  display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;
-  padding:11px 16px 12px;border-radius:16px;
-  border:1px solid transparent;background:transparent;
-  transition:background .25s,border-color .25s,box-shadow .25s
+  display:flex;flex-direction:column;align-items:flex-start;gap:0;direction:rtl;
+  padding:8px 18px 9px;border-radius:18px;
+  background:rgba(9,40,78,.55);border:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(8px);
+  transition:border-color .3s,background .3s,box-shadow .3s
 }
-body:not(.in-app) #path .vstation-label strong{font-size:19px;font-weight:800;line-height:1.5;color:#fff;white-space:nowrap}
-body:not(.in-app) #path .vstation-label small{font-size:12.5px;font-weight:500;line-height:1.65;color:#9FB8D6;white-space:nowrap}
+body:not(.in-app) #path .vstation-label strong{font-size:20px;font-weight:800;line-height:1.55;color:#fff;white-space:nowrap}
+body:not(.in-app) #path .vstation-label small{font-size:12px;font-weight:600;line-height:1.5;color:#9FB8D6}
 
-/* وضعیت مراحل نسبت به مرحلهٔ انتخابی: طی‌شده / فعلی / پیش‌رو */
-body:not(.in-app) #path .vstation[data-status="before"] .vstation-num{border-color:rgba(244,197,66,.7);color:#F4C542}
-body:not(.in-app) #path .vstation[data-status="after"] .vstation-label strong{color:#D7E3F0}
-body:not(.in-app) #path .vstation[data-status="after"] .vstation-num{border-color:rgba(159,184,214,.32);color:#B6C8DD}
-body:not(.in-app) #path .vstation[data-status="current"] .vstation-num{
-  background:#F4C542;border-color:#F4C542;color:#0F3666;transform:scale(1.08);
-  box-shadow:0 0 0 6px rgba(244,197,66,.16),0 10px 22px -10px rgba(244,197,66,.6)
-}
-body:not(.in-app) #path .vstation[data-status="current"] .vstation-label{
-  background:rgba(244,197,66,.08);border-color:rgba(244,197,66,.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)
-}
-body:not(.in-app) #path .vstation[data-status="current"] .vstation-label strong{color:#fff}
-body:not(.in-app) #path .vstation[data-status="current"] .vstation-label small{color:#DCE7F3}
-body:not(.in-app) #path .vstation-btn:hover .vstation-num{border-color:rgba(244,197,66,.85)}
-body:not(.in-app) #path .vstation-btn:hover .vstation-label{background:rgba(255,255,255,.05)}
-body:not(.in-app) #path .vstation[data-status="current"] .vstation-btn:hover .vstation-label{background:rgba(244,197,66,.11)}
+/* وضعیت مراحل: قفل‌شده / در حال یادگیری / تکمیل‌شده */
+body:not(.in-app) #path .vstation[data-status="locked"] .vstation-platform{filter:saturate(.85) brightness(.86)}
+body:not(.in-app) #path .vstation[data-status="locked"] .vstation-num{background:rgba(15,54,102,.85);color:#A9BED6;border:2px solid rgba(255,255,255,.16);box-shadow:none}
+body:not(.in-app) #path .vstation[data-status="locked"] .vstation-label strong{color:#DCE7F3}
+body:not(.in-app) #path .vstation[data-status="done"] .vstation-num{background:var(--sf-accent);color:#0F3666}
 
-/* پنل جزئیات مرحله: همان آبی کارت‌های امکانات و دغدغه */
+/* هاور و انتخاب */
+body:not(.in-app) #path .vstation-btn:hover .vstation-platform,
+body:not(.in-app) #path .vstation-btn.is-active .vstation-platform{transform:scale(1.07)}
+body:not(.in-app) #path .vstation-btn:hover .vstation-platform:before,
+body:not(.in-app) #path .vstation-btn.is-active .vstation-platform:before{
+  border-color:rgba(244,197,66,.95);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 0 28px 2px rgba(244,197,66,.6)
+}
+body:not(.in-app) #path .vstation-btn:hover .vstation-glyph,
+body:not(.in-app) #path .vstation-btn.is-active .vstation-glyph{transform:translateY(-15px) scale(1.05)}
+body:not(.in-app) #path .vstation-btn.is-active .vstation-num{
+  background:var(--sf-accent);color:#0F3666;border-color:transparent;transform:scale(1.1);
+  box-shadow:0 0 0 4px rgba(244,197,66,.25),0 0 20px rgba(244,197,66,.55)
+}
+body:not(.in-app) #path .vstation-btn.is-active .vstation-label{background:rgba(15,54,102,.8);box-shadow:0 10px 26px -14px rgba(0,0,0,.8)}
+body:not(.in-app) #path .vstation-btn.is-selected .vstation-num{animation:sfNumPulse 2.6s ease-in-out infinite}
+@keyframes sfNumPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(244,197,66,.22),0 0 16px rgba(244,197,66,.4)}
+  50%{box-shadow:0 0 0 7px rgba(244,197,66,.1),0 0 26px rgba(244,197,66,.75)}
+}
+
+/* پنل جزئیات مرحله */
 body:not(.in-app) #path .stage-panel{
-  position:relative;--ptr:50%;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  min-height:470px;padding:30px 32px;
   border-radius:28px;
-  padding:30px 32px 26px;
+  border:1px solid rgba(255,255,255,.13)!important;
   background:
     radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
     linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
-  border:1px solid rgba(255,255,255,.13)!important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    0 22px 44px -26px rgba(0,0,0,.9),
-    0 3px 0 rgba(0,0,0,.22)!important
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 24px 60px -36px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  backdrop-filter:blur(22px) saturate(1.5)
 }
-/* خط اتصال کوتاه از لبهٔ پنل به سمت مرحلهٔ انتخاب‌شده */
-body:not(.in-app) #path .stage-panel-link{
-  position:absolute;left:-34px;top:var(--ptr);width:34px;height:2px;border-radius:2px;
-  background:linear-gradient(to left,rgba(244,197,66,.8),rgba(244,197,66,.12));
-  transform:translateY(-50%);transition:top .42s cubic-bezier(.22,.8,.24,1);pointer-events:none
-}
-body:not(.in-app) #path .stage-panel-link:after{content:'';position:absolute;left:-3px;top:50%;width:8px;height:8px;border-radius:50%;background:#F4C542;transform:translateY(-50%)}
-body:not(.in-app) #path .stage-panel-inner{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
-body:not(.in-app) #path .stage-panel-inner.is-in{animation:sfPanelIn .3s cubic-bezier(.22,.9,.28,1)}
+body:not(.in-app) #path .stage-panel-inner{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+body:not(.in-app) #path .stage-panel-inner.is-in{animation:sfPanelIn .32s cubic-bezier(.22,.9,.28,1)}
 @keyframes sfPanelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 body:not(.in-app) #path .stage-panel-badge{
-  align-self:center;
-  display:inline-flex;align-items:center;gap:6px;
-  padding:7px 14px;border-radius:999px;
-  background:rgba(244,197,66,.14);border:1px solid rgba(244,197,66,.42);
-  color:#F4C542;font-size:13px;font-weight:800;line-height:1.6
+  display:inline-flex;align-items:center;gap:5px;padding:4px 18px;border-radius:999px;
+  background:var(--sf-accent);color:#0F3666;font-size:14px;font-weight:800;line-height:1.8;
+  box-shadow:0 6px 16px -8px rgba(244,197,66,.7)
 }
-body:not(.in-app) #path .stage-panel-badge b{font-weight:900;color:#fff}
-body:not(.in-app) #path .stage-panel h3{margin:14px 0 8px;font-size:clamp(26px,2.5vw,34px);font-weight:900;letter-spacing:-.5px;line-height:1.5;color:#fff;text-align:center}
-body:not(.in-app) #path .stage-panel-desc{margin:0 auto;max-width:62ch;font-size:15.5px;line-height:2.05;color:#C6D7EB;min-height:64px;text-align:center}
-body:not(.in-app) #path .stage-panel-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;text-align:center}
-body:not(.in-app) #path .stage-panel-block{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
-body:not(.in-app) #path .stage-panel-block h4{margin:0 0 10px;font-size:13px;font-weight:800;color:#F4C542;line-height:1.6;text-align:center}
-body:not(.in-app) #path .stage-panel-topics,
-body:not(.in-app) #path .stage-panel-skills{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-body:not(.in-app) #path .stage-panel-topics li,
-body:not(.in-app) #path .stage-panel-skills li{position:relative;padding-right:0;font-size:14.5px;font-weight:600;line-height:1.85;color:#E4EEF8;text-align:center}
-body:not(.in-app) #path .stage-panel-topics li:before,
-body:not(.in-app) #path .stage-panel-skills li:before{
-  content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;margin-left:8px;border-radius:50%;
-  background:#F4C542;box-shadow:0 0 0 3px rgba(244,197,66,.16)
+body:not(.in-app) #path .stage-panel-badge b{font-weight:900}
+body:not(.in-app) #path .stage-panel h3{margin:12px 0 8px;font-size:clamp(26px,2.6vw,34px);font-weight:900;letter-spacing:-.5px;line-height:1.4;color:#fff;min-height:1.4em}
+body:not(.in-app) #path .stage-panel-desc{margin:0 auto;max-width:46ch;font-size:16px;line-height:2;color:#C6D7EB;min-height:3.9em}
+body:not(.in-app) #path .stage-panel-body{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;width:100%;margin-top:18px}
+body:not(.in-app) #path .stage-panel-list{grid-column:1;list-style:none;margin:0;padding:0;display:grid;gap:12px;text-align:right}
+body:not(.in-app) #path .stage-panel-list li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;line-height:1.7;color:#fff}
+body:not(.in-app) #path .stage-panel-list li:before{
+  content:'';flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+  background:var(--sf-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230F3666' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
+  box-shadow:0 4px 10px -4px rgba(0,0,0,.6)
 }
-body:not(.in-app) #path .stage-panel-practice{margin:0;font-size:14.5px;line-height:2.05;color:#C6D7EB;text-align:center}
-body:not(.in-app) #path .stage-panel-cta{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
+body:not(.in-app) #path .stage-panel-art{
+  grid-column:2;display:grid;place-items:center;width:170px;height:160px;border-radius:22px;position:relative;
+  background:radial-gradient(circle at 50% 45%,rgba(70,132,202,.35),rgba(70,132,202,0) 70%)
+}
+body:not(.in-app) #path .stage-panel-art:before{content:'';position:absolute;left:22px;right:22px;bottom:12px;height:26px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(244,197,66,.35),rgba(244,197,66,0) 70%)}
+body:not(.in-app) #path .stage-panel-art svg{position:relative;width:124px;height:124px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+body:not(.in-app) #path .stage-panel-cta{margin-top:22px;width:100%;display:flex;justify-content:center}
 body:not(.in-app) #path .stage-panel-cta .button{
-  min-height:54px;padding:0 34px;border-radius:14px;
-  font-size:18px;font-weight:900;
-  background:#F4C542!important;color:#0F3666!important;
-  box-shadow:0 4px 0 rgba(0,0,0,.28),0 16px 30px -16px rgba(244,197,66,.65)!important;
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  width:min(340px,100%);min-height:56px;padding:0 34px;border-radius:999px;
+  font-size:19px;font-weight:800;
+  box-shadow:0 12px 30px -12px rgba(244,197,66,.65)!important;
   transition:transform .2s,box-shadow .2s
 }
-body:not(.in-app) #path .stage-panel-cta .button:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.28),0 20px 36px -14px rgba(244,197,66,.75)!important}
-body:not(.in-app) #path .stage-panel-note{font-size:13px;font-weight:500;line-height:1.85;color:#9FB8D6}
+body:not(.in-app) #path .stage-panel-cta .button:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(244,197,66,.8)!important}
 
-/* کارت «امکانات همراه یادگیری» — همان شیشهٔ آبی نوار امکانات ما */
+/* نوار اطلاعات و پیشرفت */
+body:not(.in-app) #path .learn-bar{
+  position:relative;margin-top:40px;
+  display:flex;align-items:center;justify-content:space-between;gap:26px;
+  padding:20px 34px;border-radius:26px;
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px -36px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  backdrop-filter:blur(22px) saturate(1.5)
+}
+body:not(.in-app) #path .learn-metric{display:flex;align-items:center;gap:12px;min-width:0}
+body:not(.in-app) #path .learn-progress{flex:1 1 auto}
+body:not(.in-app) #path .learn-ico{
+  flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(15,54,102,.6);border:1px solid rgba(244,197,66,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)
+}
+body:not(.in-app) #path .learn-ico svg{width:20px;height:20px;fill:var(--sf-accent);stroke:var(--sf-accent)}
+body:not(.in-app) #path .learn-ico svg[data-stroke]{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body:not(.in-app) #path .learn-text{display:flex;flex-direction:column;line-height:1.5;white-space:nowrap}
+body:not(.in-app) #path .learn-text span{font-size:13px;font-weight:600;color:#A9BED6}
+body:not(.in-app) #path .learn-text strong{font-size:20px;font-weight:900;color:#fff}
+body:not(.in-app) #path .learn-track{
+  flex:1 1 180px;min-width:80px;height:12px;border-radius:999px;overflow:hidden;margin-inline-start:6px;
+  background:rgba(9,40,78,.75);border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.5)
+}
+body:not(.in-app) #path .learn-track i{display:block;height:100%;width:20%;border-radius:999px;background:linear-gradient(270deg,#F4C542,#FFD75E);box-shadow:0 0 14px rgba(244,197,66,.65)}
+body:not(.in-app) #path .learn-sep{flex:0 0 1px;width:1px;height:44px;background:rgba(255,255,255,.14)}
+
+/* تبلت و کوچک‌تر: رودمپ وسط، پنل زیرش */
+@media(max-width:960px){
+  body:not(.in-app) #path .path-stage{grid-template-columns:1fr;gap:34px}
+  body:not(.in-app) #path .vroad,body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:auto}
+  body:not(.in-app) #path .vroad{height:auto;padding:10px 0}
+  body:not(.in-app) #path .vroad-spark{display:none}
+  body:not(.in-app) #path .vstations{height:auto;align-items:center;justify-content:flex-start;gap:16px}
+  body:not(.in-app) #path .vstation{height:auto;width:100%;justify-content:center}
+  body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{margin-left:0;transform:translateX(-16px)}
+  body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{margin-left:0;transform:translateX(16px)}
+  body:not(.in-app) #path .vstation .vstation-btn{margin-right:0}
+}
+@media(max-width:760px){
+  body:not(.in-app) #path .path-head{margin-bottom:8px}
+  body:not(.in-app) #path .path-stage{gap:22px;margin-top:22px}
+  body:not(.in-app) #path .vroad{padding:6px 0}
+  body:not(.in-app) #path .vstations{gap:14px}
+  body:not(.in-app) #path .vstation:nth-child(odd) .vstation-btn{transform:translateX(-10px)}
+  body:not(.in-app) #path .vstation:nth-child(even) .vstation-btn{transform:translateX(10px)}
+  body:not(.in-app) #path .vstation-btn{gap:8px}
+  body:not(.in-app) #path .vstation-platform{flex-basis:74px;width:74px;height:70px}
+  body:not(.in-app) #path .vstation-platform:before{height:28px}
+  body:not(.in-app) #path .vstation-platform:after{height:26px;bottom:-5px}
+  body:not(.in-app) #path .vstation-glyph{width:40px;height:40px;transform:translateY(-10px)}
+  body:not(.in-app) #path .vstation-num{flex-basis:30px;width:30px;height:30px;font-size:15px}
+  body:not(.in-app) #path .vstation-label{padding:6px 12px 7px;border-radius:14px}
+  body:not(.in-app) #path .vstation-label strong{font-size:16px}
+  body:not(.in-app) #path .stage-panel{min-height:0;padding:24px 18px;border-radius:24px}
+  body:not(.in-app) #path .stage-panel h3{font-size:25px;min-height:0}
+  body:not(.in-app) #path .stage-panel-desc{font-size:15px;min-height:0}
+  body:not(.in-app) #path .stage-panel-body{grid-template-columns:1fr;gap:14px;margin-top:14px}
+  body:not(.in-app) #path .stage-panel-art{grid-column:1;width:100%;height:130px}
+  body:not(.in-app) #path .stage-panel-art svg{width:104px;height:104px}
+  body:not(.in-app) #path .stage-panel-list{grid-column:1;max-width:260px;margin:0 auto;gap:10px}
+  body:not(.in-app) #path .stage-panel-list li{font-size:15px}
+  body:not(.in-app) #path .stage-panel-cta{margin-top:18px}
+  body:not(.in-app) #path .stage-panel-cta .button{font-size:18px;min-height:52px}
+  body:not(.in-app) #path .learn-bar{flex-wrap:wrap;gap:14px 18px;padding:18px 18px 20px;border-radius:22px;margin-top:36px}
+  body:not(.in-app) #path .learn-progress{flex:1 1 100%;flex-wrap:wrap;row-gap:10px}
+  body:not(.in-app) #path .learn-track{flex:1 1 100%;margin-inline-start:52px;min-width:0}
+  body:not(.in-app) #path .learn-sep{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body:not(.in-app) #path .vroad-dash,body:not(.in-app) #path .vroad-spark,
+  body:not(.in-app) #path .vstation-btn.is-selected .vstation-num,
+  body:not(.in-app) #path .stage-panel-inner.is-in{animation:none!important}
+  body:not(.in-app) #path .vstation-platform,body:not(.in-app) #path .vstation-glyph,
+  body:not(.in-app) #path .vstation-num,body:not(.in-app) #path .vstation-label,
+  body:not(.in-app) #path .stage-panel-cta .button{transition:none!important}
+}
+
+/* کارت «امکانات همراه یادگیری» — جایگزین کارت پیشرفت، همان شیشهٔ آبی نوار امکانات ما */
 body:not(.in-app) #path .learn-tools{
   max-width:960px;
   margin:68px auto 0;
@@ -2006,46 +2308,7 @@ body:not(.in-app) #path .learn-tools-list span{
   line-height:1.85;
   color:#C6D7EB
 }
-
-/* تبلت: رودمپ تک‌ستونه و پنل کنار همان مرحله */
-@media(max-width:960px){
-  body:not(.in-app) #path .path-stage{grid-template-columns:1fr;gap:0;margin-top:4px}
-  body:not(.in-app) #path .vroad,
-  body:not(.in-app) #path .stage-panel{grid-column:1;grid-row:auto}
-  body:not(.in-app) #path .stage-panel{transform:none!important;margin:14px 0 6px;padding:26px 24px 24px}
-  body:not(.in-app) #path .stage-panel-link{display:none}
-  body:not(.in-app) #path .vstation{flex-direction:column;align-items:center}
-  body:not(.in-app) #path .stage-panel{width:100%}
-  body:not(.in-app) #path .vstation-btn{width:auto;max-width:100%;align-self:center}
-  body:not(.in-app) #path .vstations{gap:18px}
-  body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{transform:translateX(14px)}
-  body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{transform:translateX(-14px)}
-  body:not(.in-app) #path .vstation-label strong,
-  body:not(.in-app) #path .vstation-label small{white-space:normal}
-}
 @media(max-width:760px){
-  body:not(.in-app) #path .path-head{margin-bottom:22px}
-  body:not(.in-app) #path .path-sub{font-size:14.5px;margin-top:8px}
-  body:not(.in-app) #path .vstations{gap:14px}
-  body:not(.in-app) #path .vstation{min-height:0}
-  body:not(.in-app) #path .vstation[data-side="a"] .vstation-btn{transform:translateX(10px)}
-  body:not(.in-app) #path .vstation[data-side="b"] .vstation-btn{transform:translateX(-10px)}
-  body:not(.in-app) #path .vstation-label{padding-left:10px;padding-right:10px}
-  body:not(.in-app) #path .vstation-btn{gap:10px}
-  body:not(.in-app) #path .vstation-num{flex-basis:40px;width:40px;height:40px;font-size:16px}
-  body:not(.in-app) #path .vstation-label{padding:8px 12px 9px;border-radius:14px}
-  body:not(.in-app) #path .vstation-label strong{font-size:17px}
-  body:not(.in-app) #path .vstation-label small{font-size:11.5px}
-  body:not(.in-app) #path .stage-panel{padding:22px 18px 20px;border-radius:24px;margin:12px 0 4px}
-  body:not(.in-app) #path .stage-panel h3{font-size:25px}
-  body:not(.in-app) #path .stage-panel-desc{font-size:14.5px;min-height:0}
-  body:not(.in-app) #path .stage-panel-cols{grid-template-columns:1fr;gap:0}
-  body:not(.in-app) #path .stage-panel-block{margin-top:14px;padding-top:14px}
-  body:not(.in-app) #path .stage-panel-topics li,
-  body:not(.in-app) #path .stage-panel-skills li,
-  body:not(.in-app) #path .stage-panel-practice{font-size:14px}
-  body:not(.in-app) #path .stage-panel-cta{margin-top:18px;gap:10px}
-  body:not(.in-app) #path .stage-panel-cta .button{width:100%;justify-content:center;font-size:18px;min-height:52px}
   body:not(.in-app) #path .learn-tools{margin-top:30px;padding:20px 16px 18px;border-radius:22px}
   body:not(.in-app) #path .learn-tools-title{margin-bottom:14px}
   body:not(.in-app) #path .learn-tools-list{grid-template-columns:1fr;gap:10px}
@@ -2053,15 +2316,6 @@ body:not(.in-app) #path .learn-tools-list span{
   body:not(.in-app) #path .learn-tools-list li:before{top:22px;right:13px}
   body:not(.in-app) #path .learn-tools-list strong{font-size:17px}
   body:not(.in-app) #path .learn-tools-list span{font-size:15px}
-}
-@media(prefers-reduced-motion:reduce){
-  body:not(.in-app) #path .vroad-progress,
-  body:not(.in-app) #path .stage-panel-link,
-  body:not(.in-app) #path .stage-panel,
-  body:not(.in-app) #path .vstation-num,
-  body:not(.in-app) #path .vstation-label,
-  body:not(.in-app) #path .stage-panel-cta .button{transition:none!important}
-  body:not(.in-app) #path .stage-panel-inner.is-in{animation:none!important}
 }
 
 /* ============================================================

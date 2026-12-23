@@ -31,7 +31,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
   </style>
   <link rel="stylesheet" href="app.css?v=41">
-  <link rel="stylesheet" href="theme.css?v=306">
+  <link rel="stylesheet" href="theme.css?v=307">
 </head>
 <body>
   <a href="#main" class="skip-link" style="position:absolute;inset-inline-start:16px;top:-70px;z-index:100;background:white;color:#0f3666;padding:10px" onfocus="this.style.top='10px'" onblur="this.style.top='-70px'">رفتن به محتوای اصلی</a>
@@ -159,43 +159,64 @@
     <div class="rule" aria-hidden="true"></div>                            <section class="section wrap" id="path" aria-labelledby="path-title">
       <div class="path-head">
         <h2 class="heading" id="path-title">مسیر یادگیری</h2>
-        <p class="path-sub">قدم به قدم، از ساختار جمله تا مکالمهٔ واقعی؛ شش مرحله، هر مرحله یک مهارت.</p>
       </div>
+      <svg class="stage-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+        <defs>
+          <symbol id="sf-stage-1" viewBox="0 0 120 120">
+            <path d="M60 40c-11-7-25-9-40-6v54c15-3 29-1 40 6 11-7 25-9 40-6V34c-15-3-29-1-40 6z" fill="#EAF2FB" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M60 40v54" stroke="#0F3666" stroke-width="3" stroke-linecap="round"/>
+            <path d="M30 48c8-1 15 0 21 3M30 60c8-1 15 0 21 3M30 72c8-1 15 0 21 3" fill="none" stroke="#9FB8D6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M69 51c6-3 13-4 21-3M69 63c6-3 13-4 21-3M69 75c6-3 13-4 21-3" fill="none" stroke="#9FB8D6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M86 34h9v22l-4.5-4.5L86 56z" fill="#F4C542"/>
+          </symbol>
+          <symbol id="sf-stage-2" viewBox="0 0 120 120">
+            <rect x="20" y="30" width="54" height="66" rx="10" transform="rotate(-9 47 63)" fill="#9FB8D6"/>
+            <rect x="42" y="24" width="56" height="72" rx="10" fill="#EAF2FB" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M56 44h28M56 56h20M56 68h24" fill="none" stroke="#0F3666" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="86" cy="82" r="7" fill="#F4C542"/>
+          </symbol>
+          <symbol id="sf-stage-3" viewBox="0 0 120 120">
+            <circle cx="60" cy="66" r="36" fill="#EAF2FB" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="60" cy="66" r="27" fill="none" stroke="#9FB8D6" stroke-width="2.5"/>
+            <path d="M60 46v20l13 9" fill="none" stroke="#0F3666" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M47 24h26M60 24v6" fill="none" stroke="#F4C542" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="60" cy="66" r="4.5" fill="#F4C542"/>
+          </symbol>
+          <symbol id="sf-stage-4" viewBox="0 0 120 120">
+            <path d="M60 20l12 24.5 27 3.9-19.5 19 4.6 26.9L60 81.7 35.9 94.3l4.6-26.9-19.5-19 27-3.9z" fill="#F4C542" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M60 38l6.7 13.8 15.2 2.2-11 10.7 2.6 15.1L60 72.6 46.5 79.8l2.6-15.1-11-10.7 15.2-2.2z" fill="#FFE9A6"/>
+          </symbol>
+          <symbol id="sf-stage-5" viewBox="0 0 120 120">
+            <path d="M16 34a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v20a12 12 0 0 1-12 12H46L30 78V66h-2a12 12 0 0 1-12-12z" fill="#EAF2FB" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="34" cy="44" r="4.5" fill="#0F3666"/><circle cx="50" cy="44" r="4.5" fill="#0F3666"/><circle cx="66" cy="44" r="4.5" fill="#0F3666"/>
+            <path d="M62 58h34a11 11 0 0 1 11 11v14a11 11 0 0 1-11 11h-4v11l-12-11H62a11 11 0 0 1-11-11V69a11 11 0 0 1 11-11z" fill="#F4C542" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+          </symbol>
+          <symbol id="sf-stage-6" viewBox="0 0 120 120">
+            <rect x="14" y="28" width="92" height="64" rx="12" fill="#EAF2FB" stroke="#FFFFFF" stroke-width="3"/>
+            <path d="M14 42h92" stroke="#9FB8D6" stroke-width="2.5"/>
+            <rect x="22" y="33" width="8" height="5" rx="1.5" fill="#9FB8D6"/><rect x="38" y="33" width="8" height="5" rx="1.5" fill="#9FB8D6"/><rect x="54" y="33" width="8" height="5" rx="1.5" fill="#9FB8D6"/><rect x="70" y="33" width="8" height="5" rx="1.5" fill="#9FB8D6"/><rect x="86" y="33" width="8" height="5" rx="1.5" fill="#9FB8D6"/>
+            <circle cx="60" cy="66" r="17" fill="#F4C542"/>
+            <path d="M55 57.5l13.5 8.5L55 74.5z" fill="#0F3666"/>
+          </symbol>
+        </defs>
+      </svg>
       <div class="path-stage">
         <div class="vroad">
-          <svg class="vroad-line" aria-hidden="true" focusable="false"><path class="vroad-base"/><path class="vroad-progress" pathLength="100"/></svg>
-          <ol class="vstations" aria-label="شش مرحلهٔ مسیر یادگیری">
-            <li class="vstation" data-side="a"><button class="vstation-btn" type="button" data-stage="0" aria-pressed="true" aria-controls="stage-panel"><span class="vstation-num" aria-hidden="true">۱</span><span class="vstation-label"><strong>گرامر پایه</strong><small>ساختار جمله، مثبت، منفی و سؤالی</small></span></button></li>
-            <li class="vstation" data-side="b"><button class="vstation-btn" type="button" data-stage="1" aria-pressed="false" aria-controls="stage-panel"><span class="vstation-num" aria-hidden="true">۲</span><span class="vstation-label"><strong>لغات</strong><small>واژگان پرکاربرد در موقعیت‌های روزمره</small></span></button></li>
-            <li class="vstation" data-side="a"><button class="vstation-btn" type="button" data-stage="2" aria-pressed="false" aria-controls="stage-panel"><span class="vstation-num" aria-hidden="true">۳</span><span class="vstation-label"><strong>زمان‌ها</strong><small>حال، گذشته و آینده در جمله و مکالمه</small></span></button></li>
-            <li class="vstation" data-side="b"><button class="vstation-btn" type="button" data-stage="3" aria-pressed="false" aria-controls="stage-panel"><span class="vstation-num" aria-hidden="true">۴</span><span class="vstation-label"><strong>اصطلاحات</strong><small>عبارت‌های رایج و لحن طبیعی</small></span></button></li>
-            <li class="vstation" data-side="a"><button class="vstation-btn" type="button" data-stage="4" aria-pressed="false" aria-controls="stage-panel"><span class="vstation-num" aria-hidden="true">۵</span><span class="vstation-label"><strong>مکالمه</strong><small>استفاده از آموخته‌ها در موقعیت واقعی</small></span></button></li>
-            <li class="vstation" data-side="b"><button class="vstation-btn" type="button" data-stage="5" aria-pressed="false" aria-controls="stage-panel"><span class="vstation-num" aria-hidden="true">۶</span><span class="vstation-label"><strong>فیلم و سریال</strong><small>زبان واقعی از دل دیالوگ‌ها</small></span></button></li>
-          </ol>
+          <svg class="vroad-line" aria-hidden="true" focusable="false"><path class="vroad-glow"/><path class="vroad-dash"/></svg>
+          <span class="vroad-spark s1" aria-hidden="true"></span><span class="vroad-spark s2" aria-hidden="true"></span>
+          <ol class="vstations" aria-label="شش مرحلهٔ مسیر یادگیری"><li class="vstation" data-status="current"><button class="vstation-btn" type="button" data-stage="0" aria-pressed="false" aria-controls="stage-panel" aria-label="مرحلهٔ ۱: گرامر پایه، در حال یادگیری"><span class="vstation-platform" aria-hidden="true"><span class="vstation-glyph"><svg viewBox="0 0 120 120" focusable="false"><use href="#sf-stage-1"/></svg></span></span><span class="vstation-num" aria-hidden="true">۱</span><span class="vstation-label"><strong>گرامر پایه</strong></span></button></li><li class="vstation" data-status="locked"><button class="vstation-btn" type="button" data-stage="1" aria-pressed="false" aria-controls="stage-panel" aria-label="مرحلهٔ ۲: لغات، قفل‌شده"><span class="vstation-platform" aria-hidden="true"><span class="vstation-glyph"><svg viewBox="0 0 120 120" focusable="false"><use href="#sf-stage-2"/></svg></span></span><span class="vstation-num" aria-hidden="true">۲</span><span class="vstation-label"><strong>لغات</strong></span></button></li><li class="vstation" data-status="locked"><button class="vstation-btn" type="button" data-stage="2" aria-pressed="false" aria-controls="stage-panel" aria-label="مرحلهٔ ۳: زمان‌ها، قفل‌شده"><span class="vstation-platform" aria-hidden="true"><span class="vstation-glyph"><svg viewBox="0 0 120 120" focusable="false"><use href="#sf-stage-3"/></svg></span></span><span class="vstation-num" aria-hidden="true">۳</span><span class="vstation-label"><strong>زمان‌ها</strong></span></button></li><li class="vstation" data-status="locked"><button class="vstation-btn" type="button" data-stage="3" aria-pressed="false" aria-controls="stage-panel" aria-label="مرحلهٔ ۴: اصطلاحات، قفل‌شده"><span class="vstation-platform" aria-hidden="true"><span class="vstation-glyph"><svg viewBox="0 0 120 120" focusable="false"><use href="#sf-stage-4"/></svg></span></span><span class="vstation-num" aria-hidden="true">۴</span><span class="vstation-label"><strong>اصطلاحات</strong></span></button></li><li class="vstation" data-status="locked"><button class="vstation-btn" type="button" data-stage="4" aria-pressed="false" aria-controls="stage-panel" aria-label="مرحلهٔ ۵: مکالمه، قفل‌شده"><span class="vstation-platform" aria-hidden="true"><span class="vstation-glyph"><svg viewBox="0 0 120 120" focusable="false"><use href="#sf-stage-5"/></svg></span></span><span class="vstation-num" aria-hidden="true">۵</span><span class="vstation-label"><strong>مکالمه</strong></span></button></li><li class="vstation" data-status="locked"><button class="vstation-btn" type="button" data-stage="5" aria-pressed="false" aria-controls="stage-panel" aria-label="مرحلهٔ ۶: فیلم و سریال، قفل‌شده"><span class="vstation-platform" aria-hidden="true"><span class="vstation-glyph"><svg viewBox="0 0 120 120" focusable="false"><use href="#sf-stage-6"/></svg></span></span><span class="vstation-num" aria-hidden="true">۶</span><span class="vstation-label"><strong>فیلم و سریال</strong></span></button></li></ol>
         </div>
         <article class="stage-panel" id="stage-panel" aria-live="polite" aria-atomic="true">
-          <span class="stage-panel-link" aria-hidden="true"></span>
           <div class="stage-panel-inner">
             <span class="stage-panel-badge">مرحلهٔ <b data-stage-num>۱</b> از ۶</span>
             <h3 data-stage-title>گرامر پایه</h3>
-            <p class="stage-panel-desc" data-stage-desc>در این مرحله ساختار اصلی جمله‌های انگلیسی را می‌شناسی: ترتیب کلمات، جملات مثبت، منفی و سؤالی، و اینکه چرا یک جمله درست به گوش طبیعی می‌آید. هدف این است که بتوانی جملهٔ ساده و صحیح بسازی، نه اینکه قواعد را حفظ کنی.</p>
-            <div class="stage-panel-cols">
-              <div class="stage-panel-block">
-                <h4>سرفصل‌ها</h4>
-                <ul class="stage-panel-topics" data-stage-topics><li>ترتیب کلمات و ساختار جمله</li><li>جملات مثبت، منفی و سؤالی</li><li>فعل‌ها، ضمایر و حروف تعریف</li><li>ساخت جمله‌های ساده و کاربردی</li></ul>
-              </div>
-              <div class="stage-panel-block">
-                <h4>مهارت‌هایی که به دست می‌آوری</h4>
-                <ul class="stage-panel-skills" data-stage-skills><li>ساختن جملهٔ درست در زمان حال</li><li>تبدیل جملهٔ خبری به سؤالی و منفی</li><li>تشخیص خطاهای رایج در جمله</li></ul>
-              </div>
-            </div>
-            <div class="stage-panel-block">
-              <h4>تمرین و تثبیت</h4>
-              <p class="stage-panel-practice" data-stage-practice>بعد از هر درس کوتاه، چند تمرین نوشتاری می‌سازی و جمله‌های خودت را در پلنر زبان ثبت می‌کنی؛ سیستم مرور VR همان جمله‌ها را در فاصله‌های کوتاه دوباره سر وقتت می‌آورد تا ساختار در ذهنت جا بیفتد.</p>
+            <p class="stage-panel-desc" data-stage-desc>در این مرحله با گرامرهای پایه و مهم زبان انگلیسی آشنا می‌شید و یاد می‌گیرید چطور درست و طبیعی صحبت کنید.</p>
+            <div class="stage-panel-body">
+              <ul class="stage-panel-list" data-stage-list><li>قوانین اصلی گرامر</li><li>ساختار جملات ساده</li><li>کاربردهای روزمره</li></ul>
+              <div class="stage-panel-art" aria-hidden="true"><svg viewBox="0 0 120 120" focusable="false"><use data-stage-art href="#sf-stage-1"/></svg></div>
             </div>
             <div class="stage-panel-cta">
               <button class="button" data-start>شروع رایگان<span class="arrow" aria-hidden="true">←</span></button>
-              <span class="stage-panel-note">از مرحلهٔ اول شروع می‌کنی؛ بدون تعیین سطح.</span>
             </div>
           </div>
         </article>
@@ -251,54 +272,11 @@
     })();
   </script>
   <script>
-    /* مسیر یادگیری: نقشهٔ راه تعاملی شش‌مرحله‌ای */
+    /* مسیر یادگیری: انتخاب ایستگاه‌ها، پنل جزئیات و کشیدن مسیر پیچ‌درپیچ */
     (function () {
       var root = document.getElementById('path');
       if (!root) return;
-      var STAGES = [
-        {
-          title: 'گرامر پایه',
-          desc: 'در این مرحله ساختار اصلی جمله‌های انگلیسی را می‌شناسی: ترتیب کلمات، جملات مثبت، منفی و سؤالی، و اینکه چرا یک جمله درست به گوش طبیعی می‌آید. هدف این است که بتوانی جملهٔ ساده و صحیح بسازی، نه اینکه قواعد را حفظ کنی.',
-          topics: ['ترتیب کلمات و ساختار جمله', 'جملات مثبت، منفی و سؤالی', 'فعل‌ها، ضمایر و حروف تعریف', 'ساخت جمله‌های ساده و کاربردی'],
-          skills: ['ساختن جملهٔ درست در زمان حال', 'تبدیل جملهٔ خبری به سؤالی و منفی', 'تشخیص خطاهای رایج در جمله'],
-          practice: 'بعد از هر درس کوتاه، چند تمرین نوشتاری می‌سازی و جمله‌های خودت را در پلنر زبان ثبت می‌کنی؛ سیستم مرور VR همان جمله‌ها را در فاصله‌های کوتاه دوباره سر وقتت می‌آورد تا ساختار در ذهنت جا بیفتد.'
-        },
-        {
-          title: 'لغات',
-          desc: 'واژه‌های پرکاربرد انگلیسی را یاد می‌گیری؛ اما نه به‌شکل لیست حفظی. هر کلمه داخل جمله و موقعیت واقعی دیده می‌شود تا معنی، کاربرد و جای درستش را بشناسی و بتوانی همان لحظه از آن استفاده کنی.',
-          topics: ['واژگان پرکاربرد روزمره', 'یادگیری کلمه در بافت جمله', 'هم‌نشینی کلمات و کاربرد درست', 'افزودن واژه‌ها به پلنر زبان'],
-          skills: ['به‌کار بردن کلمهٔ تازه در جملهٔ خودت', 'تشخیص کاربرد درست کلمه در موقعیت', 'به‌خاطر سپردن واژه‌ها با مرور فاصله‌دار'],
-          practice: 'کلماتی که یاد می‌گیری در پلنر زبان ثبت می‌شوند و با تمرین نوشتاری، جملهٔ خودت را با آن‌ها می‌سازی؛ مرور VR کلمات را دقیقاً قبل از فراموشی دوباره سر وقتت می‌آورد.'
-        },
-        {
-          title: 'زمان‌ها',
-          desc: 'زمان‌های پرکاربرد انگلیسی را یاد می‌گیری و تفاوتشان را در جمله و مکالمه می‌بینی: حال ساده و استمراری، گذشته، آینده و حال کامل. به‌جای حفظ الگو، تمرین می‌کنی هر اتفاقی را در چه زمانی و چگونه تعریف کنی.',
-          topics: ['حال ساده و حال استمراری', 'گذشتهٔ ساده و گذشتهٔ استمراری', 'آینده و برنامه‌های پیش‌رو', 'حال کامل و کاربرد آن'],
-          skills: ['انتخاب زمان درست برای هر موقعیت', 'تعریف رخدادهای گذشته و برنامه‌های آینده', 'ساختن جملات منفی و سؤالی در هر زمان'],
-          practice: 'برای هر زمان چند نوشتهٔ کوتاه دربارهٔ روزت می‌نویسی و در پلنر زبان ثبت می‌کنی؛ مرورهای بعدی همان جمله‌ها را برمی‌گرداند تا کاربرد زمان‌ها تبدیل به عادت شود.'
-        },
-        {
-          title: 'اصطلاحات',
-          desc: 'اصطلاح‌ها و عبارت‌های روزمره‌ای که انگلیسی‌زبان‌ها هر روز به کار می‌برند را یاد می‌گیری و می‌فهمی چرا معنیشان از کلمه‌هایشان جداست. هدف این است که طبیعی‌تر و نزدیک‌تر به گفتار واقعی صحبت کنی.',
-          topics: ['اصطلاحات پرکاربرد روزمره', 'عبارت‌های محاوره‌ای و جمع‌های دوستانه', 'معنی از روی موقعیت', 'تفاوت گفتار رسمی و محاوره'],
-          skills: ['فهم اصطلاح در گفت‌وگو', 'استفادهٔ طبیعی از عبارت‌های رایج', 'پرهیز از ترجمهٔ تحت‌اللفظی'],
-          practice: 'هر اصطلاح را در یک موقعیت واقعی می‌نویسی و در پلنر زبان با یک مثال شخصی ثبتش می‌کنی؛ سیستم مرور همان مثال‌ها را در بازه‌های زمانی مشخص یادآوری می‌کند.'
-        },
-        {
-          title: 'مکالمه',
-          desc: 'آموخته‌هایت را وارد موقعیت‌های واقعی می‌کنی: معرفی خود، سفر، خرید، سفارش دادن و گفت‌وگوی روزمره. تمرین‌ها نوشتاری‌اند و هدفشان ساختن جمله‌هایی است که در موقعیت واقعی به کارت بیاید.',
-          topics: ['شروع و ادامه دادن مکالمه', 'پرسیدن سؤال و پاسخ مناسب', 'موقعیت‌های سفر، خرید و رستوران', 'ادامه دادن گفت‌وگو با جواب‌های کوتاه و بلند'],
-          skills: ['گفت‌وگو در موقعیت‌های روزمره', 'ساخت پاسخ طبیعی و مرتبط', 'نگه داشتن رشتهٔ مکالمه'],
-          practice: 'در هر درس یک موقعیت واقعی را در قالب دیالوگ نوشتاری تمرین می‌کنی و جمله‌هایت را در پلنر ثبت می‌کنی؛ مرور بعدی همان موقعیت‌ها را دوباره جلویت می‌گذارد.'
-        },
-        {
-          title: 'فیلم و سریال',
-          desc: 'زبان را از دل فیلم و سریال یاد می‌گیری؛ همان‌طور که واقعاً حرف زده می‌شود. با دیالوگ‌های کوتاه، لحن، سرعت و اصطلاح‌های طبیعی را می‌شناسی و جمله‌سازی‌ات به گفتار واقعی نزدیک‌تر می‌شود.',
-          topics: ['شنیدن و خواندن دیالوگ‌های واقعی', 'اصطلاح‌ها و جمله‌های طبیعی فیلم‌ها', 'لحن، تأکید و سرعت گفتار', 'یاد گرفتن از موقعیت‌های داستانی'],
-          skills: ['فهم مکالمهٔ طبیعی در فیلم و سریال', 'تشخیص اصطلاح و لحن در دیالوگ', 'بازسازی جمله‌های واقعی در نوشتار خودت'],
-          practice: 'برای هر دیالوگ، جملهٔ خودت را به‌سبک همان شخصیت‌ها می‌نویسی و در پلنر زبان ثبت می‌کنی؛ مرور VR جمله‌ها و اصطلاح‌ها را در فاصله‌های زمانی مشخص برمی‌گرداند.'
-        }
-      ];
+      var STAGES = [["گرامر پایه","در این مرحله با گرامرهای پایه و مهم زبان انگلیسی آشنا می‌شید و یاد می‌گیرید چطور درست و طبیعی صحبت کنید.",["قوانین اصلی گرامر","ساختار جملات ساده","کاربردهای روزمره"]],["لغات","واژه‌های پرکاربرد روزمره رو یاد می‌گیرید؛ طوری که لغت‌ها رو داخل جمله ببینید و بتونید ازشون استفاده کنید.",["لغات پرکاربرد روزمره","یادگیری لغت داخل جمله","تکرار و تثبیت با تمرین"]],["زمان‌ها","با زمان‌های اصلی انگلیسی آشنا می‌شید و یاد می‌گیرید هر اتفاقی رو در چه زمانی و چطور تعریف کنید.",["زمان‌های حال و گذشته","زمان‌های آینده","کاربرد زمان‌ها در گفت‌وگو"]],["اصطلاحات","اصطلاح‌ها و عبارت‌های روزمره‌ای رو یاد می‌گیرید که توی حرف زدن روزمره بارها به کارشون میاد.",["اصطلاحات پرکاربرد روزمره","عبارت‌های محاوره‌ای","معنی از روی موقعیت"]],["مکالمه","یاد می‌گیرید توی موقعیت‌های واقعی مثل سفر، خرید و معرفی خودتون راحت و طبیعی گفت‌وگو کنید.",["گفت‌وگو در موقعیت‌های واقعی","پرسیدن و جواب دادن","ادامه دادن به مکالمه"]],["فیلم و سریال","با دیدن فیلم و سریال، زبان واقعی رو همون‌طور که مردم حرف می‌زنن یاد می‌گیرید؛ از تلفظ تا جمله‌های طبیعی.",["شنیدن زبان واقعی","یادگیری از دیالوگ‌ها","تلفظ و لحن طبیعی"]]];
       var NUMS = ['۱', '۲', '۳', '۴', '۵', '۶'];
       var vroad = root.querySelector('.vroad');
       var stageWrap = root.querySelector('.path-stage');
@@ -307,121 +285,46 @@
       var elNum = panel.querySelector('[data-stage-num]');
       var elTitle = panel.querySelector('[data-stage-title]');
       var elDesc = panel.querySelector('[data-stage-desc]');
-      var elTopics = panel.querySelector('[data-stage-topics]');
-      var elSkills = panel.querySelector('[data-stage-skills]');
-      var elPractice = panel.querySelector('[data-stage-practice]');
-      var stations = Array.prototype.slice.call(root.querySelectorAll('.vstation'));
-      var buttons = stations.map(function (li) { return li.querySelector('.vstation-btn'); });
-      var nums = stations.map(function (li) { return li.querySelector('.vstation-num'); });
+      var elList = panel.querySelector('[data-stage-list]');
+      var elArt = panel.querySelector('[data-stage-art]');
+      var buttons = Array.prototype.slice.call(root.querySelectorAll('.vstation-btn'));
       var lineSvg = root.querySelector('.vroad-line');
-      var basePath = lineSvg ? lineSvg.querySelector('.vroad-base') : null;
-      var progPath = lineSvg ? lineSvg.querySelector('.vroad-progress') : null;
-      var measure = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      var pinned = 0, hovered = -1, shown = -1;
+      var glow = lineSvg ? lineSvg.querySelector('.vroad-glow') : null;
+      var dash = lineSvg ? lineSvg.querySelector('.vroad-dash') : null;
+      var pinned = 0, hovered = -1, shown = -1, engaged = false;
 
-      function isStacked() { return window.matchMedia('(max-width: 960px)').matches; }
+      function isMobile() { return window.matchMedia('(max-width: 760px)').matches; }
 
-      /* در حالت تک‌ستونه، پنل درست زیر همون مرحلهٔ انتخاب‌شده می‌نشیند */
+      /* در موبایل پنل زیر همون ایستگاهی می‌شینه که انتخاب شده */
       function placePanel(i) {
-        var li = stations[i];
-        if (isStacked()) {
-          if (panel.parentNode !== li) li.appendChild(panel);
+        if (isMobile()) {
+          var li = buttons[i].parentNode;
+          if (li.nextElementSibling !== panel) li.parentNode.insertBefore(panel, li.nextSibling);
         } else if (panel.parentNode !== stageWrap) {
           stageWrap.appendChild(panel);
         }
       }
 
-      function fillList(el, items) {
-        el.innerHTML = '';
-        for (var k = 0; k < items.length; k++) {
-          var li = document.createElement('li');
-          li.textContent = items[k];
-          el.appendChild(li);
-        }
-      }
-
-      /* پنل کنار همان مرحله می‌ایستد: در دسکتاپ عمودی با مرحلهٔ انتخابی هم‌تراز می‌شود */
-      function alignPanel(i) {
-        if (isStacked()) { panel.style.transform = ''; panel.style.removeProperty('--ptr'); return; }
-        var wrapRect = stageWrap.getBoundingClientRect();
-        var liRect = stations[i].getBoundingClientRect();
-        var baseTop = panel.offsetTop;
-        var liCenter = liRect.top + liRect.height / 2 - wrapRect.top;
-        var panelH = panel.offsetHeight;
-        var want = liCenter - panelH / 2;
-        var maxTop = Math.max(0, stageWrap.offsetHeight - panelH);
-        var top = Math.max(0, Math.min(maxTop, want));
-        panel.style.transform = 'translateY(' + Math.round(top - baseTop) + 'px)';
-        var ptr = Math.max(26, Math.min(panelH - 26, liCenter - top));
-        panel.style.setProperty('--ptr', Math.round(ptr) + 'px');
-      }
-
-      function markerPoints() {
-        var box = vroad.getBoundingClientRect();
-        return nums.map(function (n) {
-          var r = n.getBoundingClientRect();
-          return { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top };
-        });
-      }
-
-      function curve(a, p) {
-        var dy = p.y - a.y;
-        return 'C' + a.x.toFixed(1) + ' ' + (a.y + dy * 0.55).toFixed(1) + ',' +
-          p.x.toFixed(1) + ' ' + (p.y - dy * 0.55).toFixed(1) + ',' +
-          p.x.toFixed(1) + ' ' + p.y.toFixed(1);
-      }
-
-      /* خط پیوسته از نشانگرها می‌گذرد و تا مرحلهٔ انتخاب‌شده زرد پر می‌شود */
-      function drawPath(active) {
-        if (!basePath || !progPath) return;
-        var box = vroad.getBoundingClientRect();
-        var pts = markerPoints();
-        var parts = [], open = false;
-        for (var k = 1; k < pts.length; k++) {
-          /* در موبایل پنل بین مرحلهٔ انتخاب‌شده و مرحلهٔ بعد می‌نشیند؛ خط از پشت پنل رد نمی‌شود */
-          if (isStacked() && k - 1 === pinned) { open = false; parts.push(''); continue; }
-          var cmd = curve(pts[k - 1], pts[k]);
-          parts.push(open ? ' ' + cmd : 'M' + pts[k - 1].x.toFixed(1) + ' ' + pts[k - 1].y.toFixed(1) + cmd);
-          open = true;
-        }
-        var full = parts.join('').trim();
-        lineSvg.setAttribute('viewBox', '0 0 ' + box.width.toFixed(1) + ' ' + box.height.toFixed(1));
-        basePath.setAttribute('d', full);
-        progPath.setAttribute('d', full);
-        if (!full) { progPath.style.strokeDashoffset = '100'; return; }
-        measure.setAttribute('d', full);
-        var fullLen = measure.getTotalLength();
-        var prefix = [];
-        for (var j = 0; j < active; j++) if (parts[j]) prefix.push(parts[j]);
-        var prefixD = prefix.join('').trim();
-        var prefixLen = 0;
-        if (prefixD) { measure.setAttribute('d', prefixD); prefixLen = measure.getTotalLength(); }
-        var ratio = fullLen > 0 ? Math.max(0, Math.min(1, prefixLen / fullLen)) : 0;
-        if (active === 0 && parts[0]) ratio = 0.06;
-        progPath.style.strokeDashoffset = String(Math.round((100 - ratio * 100) * 10) / 10);
-      }
-
       function render(i, animate) {
         var st = STAGES[i];
         elNum.textContent = NUMS[i];
-        elTitle.textContent = st.title;
-        elDesc.textContent = st.desc;
-        fillList(elTopics, st.topics);
-        fillList(elSkills, st.skills);
-        elPractice.textContent = st.practice;
+        elTitle.textContent = st[0];
+        elDesc.textContent = st[1];
+        elList.innerHTML = '';
+        for (var k = 0; k < st[2].length; k++) {
+          var li = document.createElement('li');
+          li.textContent = st[2][k];
+          elList.appendChild(li);
+        }
+        elArt.setAttribute('href', '#sf-stage-' + (i + 1));
         panel.setAttribute('data-shown', String(i + 1));
-        stations.forEach(function (li, idx) {
-          li.setAttribute('data-status', idx === i ? 'current' : idx < i ? 'before' : 'after');
-        });
-        buttons.forEach(function (b, idx) { b.setAttribute('aria-pressed', idx === pinned ? 'true' : 'false'); });
+        buttons.forEach(function (b, idx) { b.classList.toggle('is-active', engaged && idx === i); });
         if (animate) {
           inner.classList.remove('is-in');
           void inner.offsetWidth;
           inner.classList.add('is-in');
         }
         shown = i;
-        alignPanel(i);
-        drawPath(i);
       }
 
       function show() {
@@ -431,33 +334,61 @@
 
       function pin(i) {
         pinned = i;
+        buttons.forEach(function (b, idx) {
+          var on = idx === i;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
         placePanel(i);
         shown = -1;
         render(i, true);
+        drawPath();
       }
 
       buttons.forEach(function (b, idx) {
-        b.addEventListener('mouseenter', function () { hovered = idx; show(); });
-        b.addEventListener('focus', function () { hovered = idx; show(); });
-        b.addEventListener('click', function () { pinned = idx; hovered = -1; pin(idx); });
+        b.addEventListener('mouseenter', function () { engaged = true; hovered = idx; show(); });
+        b.addEventListener('focus', function () { engaged = true; hovered = idx; show(); });
+        b.addEventListener('click', function () { engaged = true; pin(idx); });
       });
       vroad.addEventListener('mouseleave', function () { hovered = -1; show(); });
       vroad.addEventListener('focusout', function (e) {
         if (!vroad.contains(e.relatedTarget)) { hovered = -1; show(); }
       });
 
-      function relayout() {
-        placePanel(pinned);
-        alignPanel(pinned);
-        drawPath(shown >= 0 ? shown : pinned);
+      /* مسیر پیچ‌درپیچ نوری بین سکوها */
+      function drawPath() {
+        if (!lineSvg) return;
+        var box = vroad.getBoundingClientRect();
+        var pts = buttons.map(function (b) {
+          var r = b.querySelector('.vstation-platform').getBoundingClientRect();
+          return { x: r.left + r.width / 2 - box.left, y: r.top + r.height * 0.8 - box.top };
+        });
+        var segs = [];
+        for (var i = 1; i < pts.length; i++) {
+          var prevLi = buttons[i - 1].parentNode, nextLi = buttons[i].parentNode;
+          /* در موبایل پنل جزئیات بین دو ایستگاه می‌نشینه؛ خط از پشت پنل رد نمی‌شه */
+          if (panel.parentNode === nextLi.parentNode && prevLi.nextElementSibling === panel) continue;
+          var a = pts[i - 1], p = pts[i], dy = p.y - a.y;
+          segs.push('M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' C' +
+            a.x.toFixed(1) + ' ' + (a.y + dy * 0.55).toFixed(1) + ',' +
+            p.x.toFixed(1) + ' ' + (p.y - dy * 0.55).toFixed(1) + ',' +
+            p.x.toFixed(1) + ' ' + p.y.toFixed(1));
+        }
+        var d = segs.join(' ');
+        lineSvg.setAttribute('viewBox', '0 0 ' + box.width.toFixed(1) + ' ' + box.height.toFixed(1));
+        glow.setAttribute('d', d);
+        dash.setAttribute('d', d);
       }
 
+      function relayout() { placePanel(pinned); drawPath(); }
+
       render(0, false);
-      drawPath(0);
+      placePanel(0);
+      drawPath();
       window.addEventListener('resize', relayout);
-      window.addEventListener('load', relayout);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-      var mq = window.matchMedia('(max-width: 960px)');
+      window.addEventListener('load', drawPath);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawPath);
+      var mq = window.matchMedia('(max-width: 760px)');
       if (mq.addEventListener) mq.addEventListener('change', relayout);
       else if (mq.addListener) mq.addListener(relayout);
     })();
@@ -509,7 +440,7 @@
   <script>
     /* اگر مرورگر نسخهٔ کش‌شدهٔ قدیمی صفحه را نشان دهد، خودش نسخهٔ تازه را باز می‌کند */
     (function () {
-      var v = '306';
+      var v = '307';
       fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (t) {
