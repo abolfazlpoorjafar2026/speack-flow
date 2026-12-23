@@ -90,6 +90,17 @@
       }
     }, 1000);
   }
+  async function otpRequest(path, payload) {
+    if (typeof fetch !== 'function') return { ok: false, error: 'ارتباط با سرور برقرار نشد؛ صفحه را دوباره باز کن.' };
+    try {
+      const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data && data.ok) return { ok: true, data };
+      return { ok: false, error: (data && data.error) || 'ارتباط با سرور برقرار نشد؛ کمی بعد دوباره امتحان کن.', retryAfter: data && data.retryAfter };
+    } catch (_) {
+      return { ok: false, error: 'ارتباط با سرور برقرار نشد؛ اتصال اینترنت را چک کن و دوباره امتحان کن.' };
+    }
+  }
   const money = value => value.toLocaleString('fa-IR');
   const stageProgress = i => state.completed.filter(id => C.topics[id] && C.topics[id].stage === i).length;
   const levelProgress = l => { const stages = [l * 2, l * 2 + 1]; return stages.reduce((a, i) => a + stageProgress(i), 0); };
@@ -691,7 +702,7 @@
 
   function bindForms() {
     const loginForm = $('#login-form');
-    loginForm?.addEventListener('submit', event => {
+    loginForm?.addEventListener('submit', async event => {
       event.preventDefault();
       const data = new FormData(event.target);
       let first = String(data.get('firstName') || '').trim();
@@ -716,16 +727,24 @@
       if (authMode !== 'login' && (first.length < 2 || last.length < 2)) return show('نام و نام خانوادگی باید دست‌کم دو حرف باشند.');
       if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
       if (error) error.hidden = true;
-      authProfile = { name: authMode === 'login' ? '' : `${first} ${last}`.trim(), phone };
+      const submitBtn = event.target.querySelector ? event.target.querySelector('.auth-submit') : null;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'در حال ارسال…'; }
+      const sent = await otpRequest('/api/otp/send', { phone });
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'دریافت کد'; }
+      if (!sent.ok) return show(sent.error);
+      authProfile = { name: `${first} ${last}`.trim(), phone };
       authStatus = '';
-      resendLeft = 60;
+      resendLeft = sent.data.resendAfter || 60;
       go('verify');
     });
     const verifyForm = $('#verify-form');
-    verifyForm?.addEventListener('submit', event => {
+    verifyForm?.addEventListener('submit', async event => {
       event.preventDefault();
       const code = String(new FormData(event.target).get('code') || '').replace(/[^0-9]/g, '');
       if (code.length !== 6) { authStatus = 'کد باید شش رقم باشد.'; render(); return; }
+      const checked = await otpRequest('/api/otp/verify', { phone: authProfile.phone, code });
+      if (!checked.ok) { authStatus = checked.error; render(); return; }
+      authStatus = '';
       signedIn = true; save(); passwordPending = true; go('password');
     });
     const passwordForm = $('#password-form');
@@ -867,7 +886,13 @@
     'edit-phone': () => { authStatus = ''; go('login'); },
     'code-wrong': () => { authStatus = 'کد واردشده درست نیست. در نسخهٔ واقعی، می‌تونی اصلاحش کنی یا بعد از مهلت دوباره درخواست بدی.'; render(); },
     'code-expired': () => { authStatus = 'مهلت کد تموم شده؛ کد تازه درخواست کن.'; render(); },
-    'code-resend': () => { authStatus = 'حالت ارسال مجدد نمایش داده شد؛ هیچ پیامکی ارسال نشده.'; resendLeft = 60; render(); },
+    'code-resend': async () => {
+      const sent = await otpRequest('/api/otp/send', { phone: authProfile.phone });
+      if (!sent.ok) { authStatus = sent.error; if (sent.retryAfter) resendLeft = sent.retryAfter; render(); return; }
+      authStatus = 'کد تازه ارسال شد.';
+      resendLeft = sent.data.resendAfter || 60;
+      render();
+    },
     start: el => { const stage = Number(el.dataset.stage); if (C.start(state, stage, el.dataset.lesson)) { save(); go('lesson'); } else if (!C.canAccessStage(state, stage)) { go('subscription'); } else { go('roadmap'); } },
     resume: () => { if (!state.session) { go('roadmap'); return; } if (state.session.step === 'practice') { plannerTab = 'practice'; plannerPinned = false; go('planner'); } else go('lesson'); },
     'open-practice': () => { plannerTab = 'practice'; plannerPinned = false; plannerMessage = ''; go('planner'); },

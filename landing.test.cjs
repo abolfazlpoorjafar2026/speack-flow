@@ -6,7 +6,7 @@ const C = require('./flow.js');
 const html = fs.readFileSync(`${__dirname}/index.html`, 'utf8');
 const appSource = fs.readFileSync(`${__dirname}/app.js`, 'utf8');
 
-function setup(raw = null) {
+function setup(raw = null, opts = {}) {
   const elements = new Map();
   class Element {
     constructor() { this.listeners = {}; this.dataset = {}; this.attrs = {}; this.checked = false; this.hidden = false; this.textContent = ''; this.children = []; const set = new Set(); this.classList = { add: n => set.add(n), remove: n => set.delete(n), contains: n => set.has(n), toggle(n) { if (set.has(n)) { set.delete(n); return false; } set.add(n); return true; } }; }
@@ -34,13 +34,19 @@ function setup(raw = null) {
   const stored = new Map(raw ? [['speakflow-preview-v1', JSON.stringify(raw)]] : []);
   const localStorage = { getItem: k => stored.get(k) || null, setItem: (k, v) => stored.set(k, v), removeItem: k => stored.delete(k) };
   class FormData { constructor(form) { this.form = form; } get(k) { return this.form.values[k]; } has(k) { return Boolean(this.form.values[k]); } }
+  const fetchCalls = [];
+  const fetchStub = opts.fetch || (async (url, init) => {
+    fetchCalls.push({ url, body: init && init.body ? JSON.parse(init.body) : null });
+    return { ok: true, status: 200, json: async () => ({ ok: true, resendAfter: 60, expiresIn: 120 }) };
+  });
   const source = appSource.replace(/render\(\);\s*\}\)\(\);\s*$/, 'render(); window.testing = { pages, handlers, render, state: () => state, signIn: () => { signedIn = true; }, pending: v => { passwordPending = v; } }; })();');
-  vm.runInNewContext(source, { SFCore: C, document, window, location, localStorage, FormData, console });
+  vm.runInNewContext(source, { SFCore: C, document, window, location, localStorage, FormData, console, fetch: fetchStub });
   const api = window.testing;
   const route = name => { location.hash = `#/${name}`; api.render(); };
   const click = (name, dataset = {}) => api.handlers[name]({ dataset });
-  return { ...api, elements, window, document, location, stored, starts, tabs, hero: () => ({ tabs, better: elements.get('#better-line') }), route, click, output: () => elements.get('#product-app').innerHTML };
+  return { ...api, elements, window, document, location, stored, starts, tabs, fetchCalls, hero: () => ({ tabs, better: elements.get('#better-line') }), route, click, output: () => elements.get('#product-app').innerHTML };
 }
+const tick = () => new Promise(resolve => setImmediate(resolve));
 
 function complete(s, stage, topic, now = 1000) { assert.equal(C.start(s, stage, topic), true); s.session.step = 'practice'; assert.equal(C.finish(s, now), true); }
 
@@ -97,7 +103,7 @@ test('the three-question onboarding screen is removed; start goes straight to si
   assert.equal(a.location.hash, '/login');
 });
 
-test('login validates names and phone before requesting a code', () => {
+test('login validates names and phone before requesting a code', async () => {
   const a = setup(); a.route('login');
   const form = a.elements.get('#login-form');
   const submit = values => { form.values = values; form.fire('submit', { target: form }); };
@@ -107,7 +113,11 @@ test('login validates names and phone before requesting a code', () => {
   assert.match(a.elements.get('#login-error').textContent, /۰۹/);
   assert.notEqual(a.location.hash, '/verify');
   submit({ firstName: 'ابوالفضل', lastName: 'پورجعفر', phone: '0912 123 4567' });
+  await tick();
   assert.equal(a.location.hash, '/verify');
+  assert.equal(a.fetchCalls.length, 1, 'only the valid submit asks for a code');
+  assert.equal(a.fetchCalls[0].url, '/api/otp/send');
+  assert.deepEqual(a.fetchCalls[0].body, { phone: '09121234567' });
   assert.equal(a.state().preferences.interest, 'cafe');
   const b = setup(); b.route('login');
   const bf = b.elements.get('#login-form');
@@ -117,6 +127,7 @@ test('login validates names and phone before requesting a code', () => {
   assert.notEqual(b.location.hash, '/verify');
   bf.values = { fullName: 'ابوالفضل پورجعفر', phone: '09121234567' };
   bf.fire('submit', { target: bf });
+  await tick();
   assert.equal(b.location.hash, '/verify');
   b.route('verify');
   assert.match(b.output(), /کد ارسال‌شده به شماره <bdi>۰۹۱۲۱۲۳۴۵۶۷<\/bdi> رو وارد کنید\./);
@@ -138,11 +149,12 @@ test('login page has no side panel, consent box or demo login and sits centered'
   assert.doesNotMatch(out, /پیامک می‌شود\. در این نسخه/);
 });
 
-test('verify page follows the OTP design: brand, title with yellow word, six code boxes, timer, resend and change number', () => {
+test('verify page follows the OTP design: brand, title with yellow word, six code boxes, timer, resend and change number', async () => {
   const a = setup(); a.route('login');
   const login = a.elements.get('#login-form');
   login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
   login.fire('submit', { target: login });
+  await tick();
   a.route('verify');
   const out = a.output();
   assert.match(out, /class="auth-brand en">Speak<span>Flow<\/span>/);
@@ -160,11 +172,12 @@ test('verify page follows the OTP design: brand, title with yellow word, six cod
   assert.ok(out.indexOf('auth-submit') < out.indexOf('verify-links'), 'links sit below the submit button');
 });
 
-test('verify rejects a short code and shows the phone number without the name', () => {
+test('verify rejects a short code and shows the phone number without the name', async () => {
   const a = setup(); a.route('login');
   const login = a.elements.get('#login-form');
   login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
   login.fire('submit', { target: login });
+  await tick();
   a.route('verify');
   assert.doesNotMatch(a.output(), /سارا احمدی/);
   assert.match(a.output(), /کد ارسال‌شده به شماره <bdi>۰۹۳۵۱۱۱۲۲۳۳<\/bdi> رو وارد کنید\./);
@@ -174,15 +187,17 @@ test('verify rejects a short code and shows the phone number without the name', 
   assert.match(a.output(), /شش رقم/);
 });
 
-test('password page after the code matches the auth cards: brand, title, two password fields and yellow button, no extra notes', () => {
+test('password page after the code matches the auth cards: brand, title, two password fields and yellow button, no extra notes', async () => {
   const a = setup(); a.route('login');
   const login = a.elements.get('#login-form');
   login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
   login.fire('submit', { target: login });
+  await tick();
   a.route('verify');
   const verify = a.elements.get('#verify-form');
   verify.values = { code: '123456' };
   verify.fire('submit', { target: verify });
+  await tick();
   assert.equal(a.location.hash, '/password');
   a.route('password');
   const out = a.output();
@@ -217,17 +232,19 @@ test('password page is only reachable right after the code is confirmed', () => 
   assert.equal(b.location.hash, '/dashboard');
 });
 
-test('auth pages animate between signup, code and password with direction', () => {
+test('auth pages animate between signup, code and password with direction', async () => {
   const a = setup(); a.route('login');
   assert.match(a.output(), /data-auth-dir="fwd"/);
   const login = a.elements.get('#login-form');
   login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
   login.fire('submit', { target: login });
+  await tick();
   a.route('verify');
   assert.match(a.output(), /data-auth-dir="fwd"/);
   a.route('verify');
   assert.match(a.output(), /data-auth-dir="none"/);
   const v = a.elements.get('#verify-form'); v.values = { code: '123456' }; v.fire('submit', { target: v });
+  await tick();
   a.route('password');
   assert.match(a.output(), /data-auth-dir="fwd"/);
   a.route('login');
@@ -959,9 +976,173 @@ test('the landing hero shows a live dashboard: daily practice card, planner pane
 });
 
 test('no personal data collection, network submission, fake microphone or external automation', () => {
-  assert.doesNotMatch(appSource, /fetch\(|XMLHttpRequest|getUserMedia|MediaRecorder/);
+  const fetchTargets = [...appSource.matchAll(/fetch\(([^,)]+)/g)].map(m => m[1].trim());
+  for (const target of fetchTargets) assert.match(target, /^path$/, 'the only network call goes through otpRequest and only to the local /api/otp endpoints');
+  assert.equal((appSource.match(/otpRequest\('/g) || []).length, 3, 'signup send, code verify and resend');
+  for (const call of appSource.matchAll(/otpRequest\('([^']+)'/g)) assert.match(call[1], /^\/api\/otp\/(send|verify)$/, 'same-origin OTP endpoints only');
+  assert.doesNotMatch(appSource, /https?:\/\//, 'no external URLs in the frontend');
+  assert.doesNotMatch(appSource, /XMLHttpRequest|getUserMedia|MediaRecorder/);
   assert.doesNotMatch(appSource, /document\.cookie|sendBeacon|new WebSocket/);
   assert.doesNotMatch(fs.readFileSync(`${__dirname}/app.css`, 'utf8'), /url\(/);
+});
+
+test('signup asks the server for a real SMS code and the code is verified on the server', async () => {
+  const calls = [];
+  const a = setup(null, { fetch: async (url, init) => {
+    const body = JSON.parse(init.body);
+    calls.push({ url, body });
+    if (url === '/api/otp/send') return { ok: true, status: 200, json: async () => ({ ok: true, resendAfter: 60, expiresIn: 120 }) };
+    if (url === '/api/otp/verify' && body.code === '123456') return { ok: true, status: 200, json: async () => ({ ok: true }) };
+    return { ok: false, status: 401, json: async () => ({ ok: false, error: 'کد درست نیست؛ دوباره امتحان کن.' }) };
+  } });
+  a.route('login');
+  const login = a.elements.get('#login-form');
+  login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
+  login.fire('submit', { target: login });
+  await tick();
+  assert.equal(calls[0].url, '/api/otp/send');
+  assert.deepEqual(calls[0].body, { phone: '09351112233' });
+  assert.equal(a.location.hash, '/verify');
+  a.route('verify');
+  const verify = a.elements.get('#verify-form');
+  verify.values = { code: '654321' };
+  verify.fire('submit', { target: verify });
+  await tick();
+  assert.equal(calls[1].url, '/api/otp/verify');
+  assert.deepEqual(calls[1].body, { phone: '09351112233', code: '654321' });
+  assert.match(a.output(), /کد درست نیست/);
+  assert.equal(a.location.hash, '#/verify');
+  verify.values = { code: '123456' };
+  verify.fire('submit', { target: verify });
+  await tick();
+  assert.equal(a.location.hash, '/password');
+});
+
+test('signup stays on the form and shows the server message when sending fails', async () => {
+  const a = setup(null, { fetch: async () => ({ ok: false, status: 429, json: async () => ({ ok: false, error: 'کمی صبر کن؛ تا ارسال کد بعدی چند ثانیه مانده.', retryAfter: 42 }) }) });
+  a.route('login');
+  const login = a.elements.get('#login-form');
+  login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
+  login.fire('submit', { target: login });
+  await tick();
+  assert.match(a.elements.get('#login-error').textContent, /کمی صبر کن/);
+  assert.notEqual(a.location.hash, '/verify');
+});
+
+test('resend asks the server again and keeps the cooldown from the server', async () => {
+  const a = setup(null, { fetch: async () => ({ ok: false, status: 429, json: async () => ({ ok: false, error: 'کمی صبر کن؛ تا ارسال کد بعدی چند ثانیه مانده.', retryAfter: 42 }) }) });
+  a.route('login');
+  const login = a.elements.get('#login-form');
+  login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
+  login.fire('submit', { target: login });
+  await tick();
+  a.route('verify');
+  await a.handlers['code-resend']();
+  assert.match(a.output(), /کمی صبر کن/);
+  assert.match(a.output(), /data-action="code-resend" disabled>ارسال مجدد</);
+});
+
+test('OTP API sends the code through SMS.ir, verifies it once, expires it and limits resends', async () => {
+  const { createServer, normalizePhone } = require('./server.js');
+  assert.equal(normalizePhone('۰۹۳۵ ۱۱۱ ۲۲۳۳'), '09351112233');
+  assert.equal(normalizePhone('+989351112233'), '09351112233');
+  let clock = 1000000;
+  const sms = [];
+  const server = createServer({
+    env: { SMSIR_API_KEY: 'test-key', SMSIR_TEMPLATE_ID: '472870' },
+    now: () => clock,
+    fetch: async (url, init) => {
+      sms.push({ url, init });
+      return { ok: true, status: 200, json: async () => ({ status: 1, message: 'موفق', data: {} }) };
+    },
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const post = async (route, body) => {
+    const res = await fetch(base + route, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    return { status: res.status, data: await res.json() };
+  };
+  try {
+    assert.equal((await fetch(base + '/')).status, 200, 'the static site still loads');
+    assert.equal((await fetch(base + '/server.js')).status, 404, 'server source is not served');
+    assert.equal((await fetch(base + '/package.json')).status, 404, 'package file is not served');
+
+    let r = await post('/api/otp/send', { phone: '0812345' });
+    assert.equal(r.status, 400);
+    assert.equal(sms.length, 0, 'invalid phone never reaches SMS.ir');
+
+    r = await post('/api/otp/send', { phone: '۰۹۳۵۱۱۱۲۲۳۳' });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.data, { ok: true, resendAfter: 60, expiresIn: 120 });
+    assert.equal(sms.length, 1);
+    assert.equal(sms[0].url, 'https://api.sms.ir/v1/send/verify');
+    assert.equal(sms[0].init.method, 'POST');
+    assert.equal(sms[0].init.headers['x-api-key'], 'test-key');
+    const payload = JSON.parse(sms[0].init.body);
+    assert.equal(payload.mobile, '09351112233');
+    assert.equal(payload.templateId, 472870);
+    assert.equal(payload.parameters.length, 1);
+    assert.equal(payload.parameters[0].name, 'CODE');
+    const code = payload.parameters[0].value;
+    assert.match(code, /^[0-9]{6}$/);
+
+    r = await post('/api/otp/send', { phone: '09351112233' });
+    assert.equal(r.status, 429, 'resending within a minute is blocked');
+    assert.ok(r.data.retryAfter > 0 && r.data.retryAfter <= 60);
+    assert.equal(sms.length, 1);
+
+    const wrong = code === '000000' ? '111111' : '000000';
+    r = await post('/api/otp/verify', { phone: '09351112233', code: wrong });
+    assert.equal(r.status, 401);
+    r = await post('/api/otp/verify', { phone: '09351112233', code: '12345' });
+    assert.equal(r.status, 400);
+    r = await post('/api/otp/verify', { phone: '09351112233', code });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.data, { ok: true });
+    r = await post('/api/otp/verify', { phone: '09351112233', code });
+    assert.equal(r.status, 410, 'a used code cannot be reused');
+
+    clock += 61000;
+    r = await post('/api/otp/send', { phone: '09351112233' });
+    assert.equal(r.status, 200);
+    const code2 = JSON.parse(sms[1].init.body).parameters[0].value;
+    clock += 2 * 60 * 1000 + 1;
+    r = await post('/api/otp/verify', { phone: '09351112233', code: code2 });
+    assert.equal(r.status, 410, 'an expired code is rejected');
+
+    clock += 61000;
+    r = await post('/api/otp/send', { phone: '09351112233' });
+    assert.equal(r.status, 200);
+    const code3 = JSON.parse(sms[2].init.body).parameters[0].value;
+    for (let i = 0; i < 5; i++) {
+      const guess = String((Number(code3) + i + 1) % 1000000).padStart(6, '0');
+      r = await post('/api/otp/verify', { phone: '09351112233', code: guess });
+    }
+    assert.equal(r.status, 429, 'too many wrong attempts lock the code');
+    r = await post('/api/otp/verify', { phone: '09351112233', code: code3 });
+    assert.equal(r.status, 410, 'the correct code is gone after the lock');
+  } finally {
+    server.close();
+  }
+});
+
+test('OTP API reports a failed SMS.ir call without leaking details', async () => {
+  const { createServer } = require('./server.js');
+  const server = createServer({
+    env: { SMSIR_API_KEY: 'test-key', SMSIR_TEMPLATE_ID: '472870' },
+    fetch: async () => ({ ok: true, status: 200, json: async () => ({ status: 0, message: 'credit' }) }),
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const res = await fetch(base + '/api/otp/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone: '09351112233' }) });
+    const data = await res.json();
+    assert.equal(res.status, 502);
+    assert.equal(data.ok, false);
+    assert.doesNotMatch(JSON.stringify(data), /credit|test-key/);
+  } finally {
+    server.close();
+  }
 });
 
 test('page version stays in sync so cached HTML refreshes itself', () => {
