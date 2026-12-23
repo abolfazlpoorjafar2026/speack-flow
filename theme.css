@@ -2924,3 +2924,49 @@ body.in-app .order-list .button{margin-top:8px}
   body.in-app .cart-item{flex-direction:column;align-items:stretch}
   body.in-app .cart-item-side{justify-items:start;text-align:right}
 }
+
+/* ============================================================
+   هیرو موبایل: تیتر و سابتایتل وسط‌چین، دکمه زیر سابتایتل،
+   و سه کارت صحنه دقیقاً با همان چیدمان دسکتاپ که با عرض موبایل مقیاس می‌شود
+   ============================================================ */
+@media(max-width:760px){
+  body:not(.in-app) .hero-copy{justify-self:center;width:min(100%,520px);max-width:100%;margin-inline:auto}
+  body:not(.in-app) .hero h1{text-align:center}
+  body:not(.in-app) .hero-copy>p{white-space:nowrap;text-align:center;max-width:100%;font-size:min(4.3vw,30px);margin-inline:auto}
+  body:not(.in-app) .hero-actions{justify-content:center}
+  body:not(.in-app) .hero-stage{zoom:1}
+  .hero-scene{min-height:0;max-width:none;margin-top:18px;transform:none;justify-content:center}
+  .hero-dash{display:block;width:640px;height:520px;zoom:1;animation:sf-enter .9s cubic-bezier(.2,.8,.2,1) both}
+  .hd-ribbon{display:block}
+  .hd-panel{position:absolute;inset:auto;width:auto;border-radius:22px}
+  .hd-practice{left:8px;top:64px;width:404px;border-radius:26px;transform:rotate(-2.2deg)}
+  .hd-planner{right:-26px;top:0;width:236px;transform:rotate(1.6deg)}
+  .hd-vr{right:-14px;bottom:-2px;width:240px;transform:rotate(1.2deg)}
+  .hero-scene:hover .hd-practice{transform:rotate(-2.2deg)}
+  .hero-scene:hover .hd-planner{transform:rotate(1.6deg)}
+  .hero-scene:hover .hd-vr{transform:rotate(1.2deg)}
+  .hd-head{padding:16px 20px}
+  .hd-title{font-size:20px}
+  .hd-planner .hd-head,.hd-vr .hd-head{padding:12px 16px}
+  .hd-planner .hd-title,.hd-vr .hd-title{font-size:16.5px}
+  .hd-body{padding:20px 22px 22px}
+  .ph-word{font-size:38px}
+  .ph-meaning{font-size:21px}
+  .ph-badge{width:64px;height:64px;border-radius:18px}
+  .ph-badge svg{width:40px;height:40px}
+  .act-label{font-size:17.5px}
+  .pl-row{font-size:15.5px;padding:9px 0}
+  .rv-body p{font-size:15px}
+}
+@media(max-width:760px){.hero-dash{zoom:.8}}
+@media(max-width:597px){.hero-dash{zoom:.75}}
+@media(max-width:562px){.hero-dash{zoom:.7}}
+@media(max-width:527px){.hero-dash{zoom:.65}}
+@media(max-width:493px){.hero-dash{zoom:.61}}
+@media(max-width:465px){.hero-dash{zoom:.57}}
+@media(max-width:437px){.hero-dash{zoom:.535}}
+@media(max-width:413px){.hero-dash{zoom:.5}}
+@media(max-width:389px){.hero-dash{zoom:.47}}
+@media(max-width:368px){.hero-dash{zoom:.44}}
+@media(max-width:347px){.hero-dash{zoom:.41}}
+@media(max-width:326px){.hero-dash{zoom:.36}}
