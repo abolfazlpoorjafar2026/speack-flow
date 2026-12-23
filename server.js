@@ -195,7 +195,22 @@ function createOtpService({ env, fetchImpl, now }) {
 }
 
 function normalizeName(value) {
-  return String(value || '').trim().replace(/\s+/g, ' ').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک');
+  return String(value || '').trim().replace(/\s+/g, ' ').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ةۀ]/g, 'ه').replace(/[أإآٱ]/g, 'ا');
+}
+
+function looseName(value) {
+  return normalizeName(value).replace(/[\s\u200c\u200d\u200e\u200f\u0640]/g, '');
+}
+
+function nameMatches(typed, user) {
+  const t = normalizeName(typed).split(' ').filter(Boolean);
+  const f = normalizeName(user.firstName + ' ' + user.lastName).split(' ').filter(Boolean);
+  if (!t.length || !f.length) return false;
+  const lt = looseName(typed);
+  const lf = looseName(user.firstName + ' ' + user.lastName);
+  if (lt === lf) return true;
+  if (t.length === f.length && t.every(w => f.includes(w))) return true;
+  return lt.length >= 2 && (lf.includes(lt) || lt.includes(lf));
 }
 
 function hashPassword(password, salt) {
@@ -256,7 +271,7 @@ function createAccountService({ env, now, root }) {
     const password = String(raw.password || '');
     const confirm = raw.confirm === undefined ? password : String(raw.confirm || '');
     if (!phone) return { status: 400, body: { ok: false, error: 'شمارهٔ موبایل معتبر نیست.' } };
-    if (firstName.length < 2 || lastName.length < 2) return { status: 400, body: { ok: false, error: 'نام و نام خانوادگی باید دست‌کم دو حرف باشند.' } };
+    if (!firstName && !lastName) return { status: 400, body: { ok: false, error: 'نام و نام خانوادگی را وارد کنید.' } };
     if (password.length < 8) return { status: 400, body: { ok: false, error: 'رمز عبور باید دست‌کم ۸ کاراکتر باشد.' } };
     if (password !== confirm) return { status: 400, body: { ok: false, error: 'تکرار رمز عبور با رمز عبور یکسان نیست.' } };
     const db = load();
@@ -275,7 +290,8 @@ function createAccountService({ env, now, root }) {
     if (!phone && !name) return { status: 400, body: { ok: false, error: 'نام و نام خانوادگی را وارد کنید.' } };
     if (!password) return { status: 400, body: { ok: false, error: 'رمز عبور را وارد کنید.' } };
     const db = load();
-    const candidates = phone ? db.users.filter(u => u.phone === phone) : db.users.filter(u => normalizeName(u.firstName + ' ' + u.lastName) === name);
+    const typedName = raw.name || ((raw.firstName || '') + ' ' + (raw.lastName || ''));
+    const candidates = phone ? db.users.filter(u => u.phone === phone) : db.users.filter(u => nameMatches(typedName, u));
     const user = candidates.find(u => checkPassword(u, password));
     if (!user) return { status: 401, body: { ok: false, error: 'نام یا رمز عبور درست نیست.' } };
     const token = newSession(user);

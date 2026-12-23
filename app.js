@@ -800,8 +800,7 @@
         signedIn = true; save(); go(destination);
         return;
       }
-      if (authMode !== 'login' && (!first || !last)) return show('نام و نام خانوادگی را کامل وارد کنید.');
-      if (authMode !== 'login' && (first.length < 2 || last.length < 2)) return show('نام و نام خانوادگی باید دست‌کم دو حرف باشند.');
+      if (!first && !last) return show('نام و نام خانوادگی را وارد کنید.');
       if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
       if (error) error.hidden = true;
       const submitBtn = event.target.querySelector ? event.target.querySelector('.auth-submit') : null;
