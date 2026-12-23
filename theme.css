@@ -2765,3 +2765,18 @@ body.in-app .auth-page .auth-code-field input{
 }
 body.in-app .auth-page .auth-code-field input::placeholder{color:transparent!important}
 body.in-app .auth-page .auth-code-field input:not(:placeholder-shown){background-image:none!important}
+
+/* صفحهٔ کد تأیید: SpeakFlow بالای تیتر، جملهٔ بزرگ‌تر، گزینه‌های سفید بالای دکمه با تایمر ارسال مجدد */
+body.in-app .auth-page .auth-panel-head p.auth-verify-sub{font-size:18.5px;font-weight:700;line-height:1.95;color:#DCE7F3;margin:0 0 26px}
+body.in-app .auth-page .auth-verify-sub bdi{color:#fff;font-weight:800;direction:ltr;unicode-bidi:isolate}
+body.in-app .auth-page .verify-options{display:flex;flex-direction:column;align-items:center;gap:12px;margin:2px 0 20px}
+body.in-app .auth-page .verify-resend{display:flex;align-items:center;gap:10px}
+body.in-app .auth-page .verify-options .auth-link{color:#fff!important;font-weight:700;font-size:15px;text-decoration-thickness:1px;text-underline-offset:5px}
+body.in-app .auth-page .verify-options .auth-link:hover{color:#fff!important;text-decoration-color:#F4C542}
+body.in-app .auth-page .verify-timer{
+  display:inline-flex;align-items:center;justify-content:center;min-width:64px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  color:#fff;font-family:'DM Sans',Peyda,sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;
+  font-variant-numeric:tabular-nums
+}

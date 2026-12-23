@@ -18,6 +18,8 @@
   let privacyConfirm = false;
   let viewStage = state.stage;
   let screen = 'dashboard';
+  let resendLeft = 120;
+  let resendTimer = null;
   const iconPaths = {
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     founder: '<path d="m12 3 10 5-10 5L2 8Zm-6 8v6c4 4 8 4 12 0v-6m4-3v9"/>',
@@ -65,6 +67,18 @@
   const goalField = () => field('بیشتر برای چی زبان می‌خونی؟', 'goal', [['daily', 'استفاده در زندگی روزمره'], ['travel', 'سفر و آشنایی با آدم‌ها'], ['work', 'کار و آیندهٔ شغلی']], state.preferences.goal);
   const experienceField = () => field('تجربه‌ات با زبان چطوره؟', 'experience', [['some', 'قبلاً خوندم، ولی کم تمرین کردم'], ['new', 'تازه دارم شروع می‌کنم'], ['practice', 'می‌فهمم، می‌خوام بیشتر حرف بزنم']], state.preferences.experience);
   const faDigits = value => String(value).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+  const fmtLeft = s => faDigits(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'));
+  function stopResendTimer() { if (resendTimer && typeof clearInterval === 'function') clearInterval(resendTimer); resendTimer = null; }
+  function startResendTimer() {
+    stopResendTimer();
+    if (typeof setInterval !== 'function') return;
+    resendTimer = setInterval(function () {
+      if (resendLeft > 0) resendLeft--;
+      var el = $('#verify-timer');
+      if (el) el.textContent = fmtLeft(resendLeft);
+      if (resendLeft <= 0) stopResendTimer();
+    }, 1000);
+  }
   const money = value => value.toLocaleString('fa-IR');
   const stageProgress = i => state.completed.filter(id => C.topics[id] && C.topics[id].stage === i).length;
   const levelProgress = l => { const stages = [l * 2, l * 2 + 1]; return stages.reduce((a, i) => a + stageProgress(i), 0); };
@@ -120,21 +134,27 @@
     </div>`;
   }
   function verify() {
-    const who = authProfile.name ? `<b>${esc(authProfile.name)}</b> · ` : '';
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
+          <span class="auth-brand en">Speak<span>Flow</span></span>
           <h1 class="app-page-title auth-hero-title" tabindex="-1">کد تأیید را وارد کنید</h1>
-          <p class="auth-verify-sub">${who}کد شش‌رقمی به شمارهٔ <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> ارسال شد.</p>
+          <p class="auth-verify-sub">کد تأیید به شماره <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> ارسال شد.</p>
         </div>
         <form id="verify-form" class="auth-form" novalidate>
           <label class="auth-field auth-code-field"><span class="sr-only">کد تأیید</span>
             <input id="auth-code" name="code" type="text" inputmode="numeric" dir="ltr" lang="en" autocomplete="one-time-code" maxlength="6" required placeholder=" ">
           </label>
           <div id="verify-status" role="status">${authStatus ? `<div class="auth-error">${esc(authStatus)}</div>` : ''}</div>
+          <div class="verify-options">
+            <button type="button" class="auth-link verify-opt" data-action="edit-phone">تغییر شماره</button>
+            <div class="verify-resend">
+              <span class="verify-timer" id="verify-timer">${fmtLeft(resendLeft)}</span>
+              <button type="button" class="auth-link verify-opt" data-action="code-resend">ارسال مجدد</button>
+            </div>
+          </div>
           <button class="button auth-submit" type="submit">تأیید و ورود</button>
         </form>
-        <p class="auth-switch"><button type="button" class="auth-link" data-action="edit-phone">ویرایش شماره یا نام</button> · <button type="button" class="auth-link" data-action="code-resend">ارسال دوبارهٔ کد</button></p>
         <details class="app-demo-controls"><summary>نمایش حالت‌های خطای کد (نمایشی)</summary>${action('کد اشتباه', 'code-wrong', 'outline')}${action('کد منقضی', 'code-expired', 'outline')}</details>
       </div>
     </div>`;
@@ -537,6 +557,7 @@
   const pages = { profile, founder, login, verify, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
 
   function render() {
+    stopResendTimer();
     let route = location.hash.startsWith('#/') ? location.hash.slice(2).split('?')[0] : '';
     if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.body.classList.remove('auth-screen'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
     if (route === 'onboarding') { if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login'); return; }
@@ -551,7 +572,7 @@
     const authLayout = route === 'login' || route === 'verify';
     if (authLayout) document.body.classList.add('auth-screen'); else document.body.classList.remove('auth-screen');
     const content = pageContent.includes('app-page-title') ? pageContent : head(labels[route], 'قدم بعدی رو از همین‌جا انتخاب کن.') + pageContent;
-    if (authLayout) { shell.innerHTML = `<div class="auth-shell">${pageContent}</div>`; window.scrollTo(0, 0); bindForms(); return; }
+    if (authLayout) { shell.innerHTML = `<div class="auth-shell">${pageContent}</div>`; if (route === 'verify') startResendTimer(); window.scrollTo(0, 0); bindForms(); return; }
     shell.innerHTML = `<div class="app-layout"><aside class="app-sidebar"><div class="sidebar-caption"><span class="sidebar-monogram en" aria-hidden="true">sf.</span><span>فضای یادگیری تو<small class="en">LET'S GET TALKING</small></span></div>${navItems.map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}<div class="sidebar-bottom"><b>${levelName(state.stage)} · ${state.plan === 'Pro' ? 'Pro' : 'Free'}</b><p>زبان رو جوری که واقعا هست یادبگیر.</p><a class="app-subtle-link" href="#">بازگشت به لندینگ</a></div></aside><main class="app-workspace" id="app-main"><div class="app-topline"><span>SpeakFlow / ${labels[route]}</span><span class="pill">نسخهٔ نمایشی · بدون تراکنش واقعی</span></div>${content}<footer class="product-footer"><strong>SpeakFlow · هر قدم، یه فرصت برای گفتن</strong><div><a href="#/roadmap">مسیر یادگیری</a><a href="#/planner">پلنر</a><a href="#/profile">پروفایل من</a><a href="#/founder">بنیان‌گذار</a><a href="#/support">پشتیبانی</a></div></footer></main></div><nav class="app-footer-nav" aria-label="منوی فضای یادگیری">${navItems.filter(([r]) => ['dashboard', 'roadmap', 'planner', 'progress', 'settings'].includes(r)).map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</nav>`;
     shell.querySelector('.app-page-title')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -577,6 +598,7 @@
       if (error) error.hidden = true;
       authProfile = { name: authMode === 'login' ? '' : `${first} ${last}`.trim(), phone };
       authStatus = '';
+      resendLeft = 120;
       go('verify');
     });
     const verifyForm = $('#verify-form');
@@ -646,7 +668,7 @@
     'edit-phone': () => { authStatus = ''; go('login'); },
     'code-wrong': () => { authStatus = 'کد واردشده درست نیست. در نسخهٔ واقعی، می‌تونی اصلاحش کنی یا بعد از مهلت دوباره درخواست بدی.'; render(); },
     'code-expired': () => { authStatus = 'مهلت کد تموم شده؛ کد تازه درخواست کن.'; render(); },
-    'code-resend': () => { authStatus = 'حالت ارسال مجدد نمایش داده شد؛ هیچ پیامکی ارسال نشده.'; render(); },
+    'code-resend': () => { authStatus = 'حالت ارسال مجدد نمایش داده شد؛ هیچ پیامکی ارسال نشده.'; resendLeft = 120; render(); },
     start: el => { const stage = Number(el.dataset.stage); if (C.start(state, stage, el.dataset.lesson)) { save(); go('lesson'); } else if (!C.canAccessStage(state, stage)) { go('subscription'); } else { go('roadmap'); } },
     resume: () => { if (!state.session) { go('roadmap'); return; } if (state.session.step === 'practice') { plannerTab = 'practice'; plannerPinned = false; go('planner'); } else go('lesson'); },
     'open-practice': () => { plannerTab = 'practice'; plannerPinned = false; plannerMessage = ''; go('planner'); },
