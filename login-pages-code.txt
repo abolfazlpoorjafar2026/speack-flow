@@ -1,0 +1,751 @@
+SpeakFlow — کد صفحات ورود (ورود / کد تأیید / تنظیم رمز عبور)
+نکته: صفحات LOGIN در index.html نیستند؛ index.html فقط لینک «ورود» در فوتر و دکمه‌های «شروع رایگان» را دارد.
+خود صفحات در app.js ساخته می‌شوند و استایل‌هایشان در theme.css و app.css است.
+این فایل فقط کدِ مربوط به ورود را از فایل‌های اصلی کپی کرده است.
+
+============================================================
+[۱] index.html — ورودی‌های هدایت به صفحهٔ ورود
+============================================================
+
+
+------------------------------------------------------------
+header: دکمهٔ «شروع رایگان» (خط ۴۲ تا ۴۴) — کلیک روی هر [data-start] به #/login می‌رود
+------------------------------------------------------------
+
+      <div class="header-actions">
+        <button class="button header-action" data-start>شروع رایگان</button>
+      </div>
+
+------------------------------------------------------------
+footer: لینک «ورود»
+------------------------------------------------------------
+
+<nav class="footer-links" aria-label="لینک‌های حساب"><a href="#/login">ورود</a><a href="#/profile">پروفایل هنرجو</a><a href="#/founder">بنیان‌گذار</a></nav>
+
+------------------------------------------------------------
+index.html: بارگذاری اسکریپت‌ها (خط ۲۴۶ تا ۲۴۷)
+------------------------------------------------------------
+
+  <script src="flow.js?v=18"></script>
+  <script src="app.js?v=65"></script>
+
+============================================================
+[۲] app.js — وضعیت‌ها، توابع کمکی و قالب صفحه‌ها
+============================================================
+
+
+------------------------------------------------------------
+app.js خط ۷ تا ۱۰ — متغیرهای وضعیت ورود
+------------------------------------------------------------
+
+  let signedIn = false;
+  let authMode = 'signup';
+  let authStatus = '';
+  let authProfile = { name: '', phone: '' };
+
+------------------------------------------------------------
+app.js خط ۲۱ تا ۲۳ — تایمر ارسال مجدد و قفل نبودن رمز
+------------------------------------------------------------
+
+  let resendLeft = 60;
+  let resendTimer = null;
+  let passwordPending = false;
+
+------------------------------------------------------------
+app.js خط ۷۶ تا ۹۳ — ارقام فارسی، قالب تایمر و تایمر ۶۰ ثانیه‌ای کد تأیید
+------------------------------------------------------------
+
+  const faDigits = value => String(value).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+  const fmtLeft = s => faDigits(String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'));
+  function stopResendTimer() { if (resendTimer && typeof clearInterval === 'function') clearInterval(resendTimer); resendTimer = null; }
+  function startResendTimer() {
+    stopResendTimer();
+    if (typeof setInterval !== 'function') return;
+    resendTimer = setInterval(function () {
+      if (resendLeft > 0) resendLeft--;
+      var el = $('#verify-timer');
+      if (el) el.textContent = fmtLeft(resendLeft);
+      if (resendLeft <= 0) {
+        stopResendTimer();
+        var wrap = $('.verify-timer-wrap'); if (wrap) wrap.hidden = true;
+        var btn = $('.verify-resend'); if (btn) btn.disabled = false;
+      }
+    }, 1000);
+  }
+  const money = value => value.toLocaleString('fa-IR');
+
+------------------------------------------------------------
+app.js خط ۱۱۹ تا ۱۹۵ — قالب سه صفحه: login() و verify() و password()
+------------------------------------------------------------
+
+  /* ---------- auth ---------- */
+  function login() {
+    const isLogin = authMode === 'login';
+    const nameBlock = isLogin
+      ? `<label class="auth-field auth-name-field auth-login-name"><span class="sr-only">نام و نام خانوادگی</span><input name="fullName" required maxlength="80" autocomplete="name" placeholder="نام و نام خانوادگی"></label>
+         <label class="auth-field auth-pass-field"><span class="sr-only">رمز عبور</span><input id="login-password" name="password" type="password" dir="ltr" autocomplete="current-password" maxlength="64" required placeholder="رمز عبور"></label>
+         <button type="button" class="auth-link auth-forgot" data-action="forgot-password">رمز را فراموش کردم.</button>`
+      : `<div class="auth-row">
+           <label class="auth-field auth-name-field"><span class="sr-only">نام</span><input name="firstName" required maxlength="40" autocomplete="given-name" placeholder="نام"></label>
+           <label class="auth-field auth-name-field"><span class="sr-only">نام خانوادگی</span><input name="lastName" required maxlength="40" autocomplete="family-name" placeholder="نام خانوادگی"></label>
+         </div>
+         <label class="auth-field auth-name-field auth-fullname-field"><span class="sr-only">نام و نام خانوادگی</span><input name="fullName" maxlength="80" autocomplete="name" placeholder="نام و نام خانوادگی"></label>`;
+    const phoneField = isLogin ? '' : `<label class="auth-field auth-phone-field"><span class="sr-only">شمارهٔ موبایل</span>
+            <input id="auth-phone" name="phone" type="tel" inputmode="numeric" dir="ltr" lang="en" autocomplete="tel-national" maxlength="11" required placeholder="شماره موبایل">
+          </label>`;
+    return `<div class="auth-page auth-page-single">
+      <div class="auth-panel">
+        <div class="auth-panel-head">
+          <span class="auth-brand en">Speak<span>Flow</span></span>
+          <h1 class="app-page-title" tabindex="-1">${isLogin ? 'ورود' : 'ثبت نام'}</h1>
+          <p>${isLogin ? 'برای ادامهٔ مسیر یادگیری، اطلاعات حساب خود را وارد کنید.' : 'برای ساخت حساب کاربری اطلاعات زیر را وارد کنید.'}</p>
+        </div>
+        <form id="login-form" class="auth-form" novalidate>
+          ${nameBlock}
+          ${phoneField}
+          <div id="login-error" class="auth-error" role="status" hidden></div>
+          <button class="button auth-submit" type="submit">${isLogin ? 'ورود به حساب' : 'دریافت کد'}</button>
+        </form>
+        <p class="auth-switch">${isLogin ? '<span>حساب ندارید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ثبت نام</button>' : '<span>قبلاً ثبت‌نام کرده‌اید؟</span><button type="button" class="auth-link" data-action="toggle-auth">ورود</button>'}</p>
+      </div>
+    </div>`;
+  }
+  function verify() {
+    const boxes = [0, 1, 2, 3, 4, 5].map(i => `<input class="otp-box" type="text" inputmode="numeric" autocomplete="${i === 0 ? 'one-time-code' : 'off'}" maxlength="1" aria-label="رقم ${faDigits(i + 1)}">`).join('');
+    return `<div class="auth-page auth-page-single">
+      <div class="auth-panel verify-panel">
+        <div class="auth-panel-head">
+          <span class="auth-brand en">Speak<span>Flow</span></span>
+          <h1 class="app-page-title auth-hero-title" tabindex="-1">کد <span class="hl">تأیید</span> رو وارد کن</h1>
+          <p class="auth-verify-sub">کد ارسال‌شده به شماره <bdi>${esc(faDigits(authProfile.phone) || 'شمارهٔ شما')}</bdi> رو وارد کنید.</p>
+        </div>
+        <form id="verify-form" class="auth-form verify-form" novalidate>
+          <div class="otp-row" dir="ltr" role="group" aria-label="کد تأیید">${boxes}</div>
+          <input type="hidden" id="auth-code" name="code" value="">
+          <div id="verify-status" role="status">${authStatus ? `<div class="auth-error">${esc(authStatus)}</div>` : ''}</div>
+          <div class="verify-timer-wrap"${resendLeft <= 0 ? ' hidden' : ''}>
+            <span class="verify-timer"><svg class="verify-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>تا ارسال مجدد</span><b id="verify-timer">${fmtLeft(resendLeft)}</b></span>
+          </div>
+          <button class="button auth-submit" type="submit">تأیید کد</button>
+        </form>
+        <p class="verify-links">
+          <span class="verify-pair"><span>کد رو دریافت نکردید؟</span><button type="button" class="auth-link verify-resend" data-action="code-resend"${resendLeft > 0 ? ' disabled' : ''}>ارسال مجدد</button></span>
+          <i class="verify-bar" aria-hidden="true"></i>
+          <span class="verify-pair"><span>شماره اشتباهه؟</span><button type="button" class="auth-link" data-action="edit-phone">تغییر شماره</button></span>
+        </p>
+      </div>
+    </div>`;
+  }
+
+  /* ---------- dashboard ---------- */
+  function password() {
+    return `<div class="auth-page auth-page-single">
+      <div class="auth-panel">
+        <div class="auth-panel-head">
+          <span class="auth-brand en">Speak<span>Flow</span></span>
+          <h1 class="app-page-title auth-hero-title" tabindex="-1">رمز <span class="hl">عبور</span> رو تنظیم کن</h1>
+          <p class="auth-verify-sub">یه رمز عبور برای حسابت انتخاب کن.</p>
+        </div>
+        <form id="password-form" class="auth-form" novalidate>
+          <label class="auth-field auth-pass-field"><span class="sr-only">رمز عبور</span><input id="auth-password" name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="رمز عبور"><button type="button" class="auth-eye" data-eye="auth-password" aria-label="نمایش رمز عبور" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></label>
+          <label class="auth-field auth-pass-field"><span class="sr-only">تکرار رمز عبور</span><input id="auth-password-confirm" name="confirm" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="تکرار رمز عبور"><button type="button" class="auth-eye" data-eye="auth-password-confirm" aria-label="نمایش رمز عبور" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></label>
+          <div id="password-error" class="auth-error" role="status" hidden></div>
+          <button class="button auth-submit" type="submit">ثبت رمز عبور</button>
+        </form>
+      </div>
+    </div>`;
+  }
+
+============================================================
+[۳] app.js — مسیریابی و محافظ صفحات ورود (render)
+============================================================
+
+
+------------------------------------------------------------
+app.js خط ۶۵۵ تا ۶۵۵ — ثبت صفحه‌ها در pages
+------------------------------------------------------------
+
+  const pages = { profile, founder, login, verify, password, cart, about, refund, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
+
+------------------------------------------------------------
+app.js خط ۶۵۷ تا ۶۸۹ — render(): صفحه‌های عمومی، هدایت به #/login، چیدمان auth-shell و انیمیشن جهت جابه‌جایی
+------------------------------------------------------------
+
+  function render() {
+    stopResendTimer();
+    let route = location.hash.startsWith('#/') ? location.hash.slice(2).split('?')[0] : '';
+    if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.body.classList.remove('auth-screen'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
+    if (route === 'onboarding') { if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login'); return; }
+    if (route === 'password' && !passwordPending) { go(signedIn ? 'dashboard' : 'login'); return; }
+    if (route !== 'password' && route !== 'verify') passwordPending = false;
+    if (!pages[route]) { go('dashboard'); return; }
+    const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap', 'about', 'refund'];
+    if (!signedIn && !publicPages.includes(route)) { destination = route; authMode = 'login'; go('login'); return; }
+    landing.hidden = true; shell.hidden = false; document.body.classList.add('in-app');
+    const prevScreen = screen;
+    screen = route;
+    shell.setAttribute('data-screen', route);
+    document.title = labels[route] + ' | SpeakFlow';
+    const pageContent = pages[route]();
+    const authLayout = route === 'login' || route === 'verify' || route === 'password';
+    if (authLayout) document.body.classList.add('auth-screen'); else document.body.classList.remove('auth-screen');
+    const content = pageContent.includes('app-page-title') ? pageContent : head(labels[route], 'قدم بعدی رو از همین‌جا انتخاب کن.') + pageContent;
+    if (authLayout) {
+      const order = ['login', 'verify', 'password'];
+      const dir = prevScreen === route ? 'none' : (order.indexOf(prevScreen) > order.indexOf(route) && order.includes(prevScreen)) ? 'back' : 'fwd';
+      shell.innerHTML = `<div class="auth-shell" data-auth-dir="${dir}">${pageContent}</div>`;
+      if (route === 'verify') startResendTimer();
+      window.scrollTo(0, 0);
+      bindForms();
+      return;
+    }
+    shell.innerHTML = `<div class="app-layout"><aside class="app-sidebar">${navItems.map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</aside><main class="app-workspace" id="app-main">${content}</main></div><nav class="app-footer-nav" aria-label="منوی فضای یادگیری">${navItems.filter(([r]) => ['dashboard', 'roadmap', 'planner', 'progress', 'settings'].includes(r)).map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</nav>`;
+    shell.querySelector('.app-page-title')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    bindForms();
+  }
+
+============================================================
+[۴] app.js — مدیریت فرم‌ها
+============================================================
+
+
+------------------------------------------------------------
+app.js خط ۶۹۲ تا ۷۴۴ — فرم ورود/ثبت‌نام، فرم کد تأیید و فرم تنظیم رمز عبور
+------------------------------------------------------------
+
+  function bindForms() {
+    const loginForm = $('#login-form');
+    loginForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      let first = String(data.get('firstName') || '').trim();
+      let last = String(data.get('lastName') || '').trim();
+      const full = String(data.get('fullName') || '').trim();
+      if (!first && !last && full) { const parts = full.split(/\s+/); first = parts[0]; last = parts.slice(1).join(' '); }
+      const phone = String(data.get('phone') || '').replace(/[^0-9]/g, '');
+      const error = $('#login-error');
+      const show = message => { if (error) { error.textContent = message; error.hidden = false; error.focus?.(); } };
+      if (authMode === 'login') {
+        const name = String(data.get('fullName') || '').trim();
+        const password = String(data.get('password') || '');
+        if (!name) return show('نام و نام خانوادگی را وارد کنید.');
+        if (!password) return show('رمز عبور را وارد کنید.');
+        if (error) error.hidden = true;
+        authProfile = { name, phone: '' };
+        authStatus = '';
+        signedIn = true; save(); go(destination);
+        return;
+      }
+      if (authMode !== 'login' && (!first || !last)) return show('نام و نام خانوادگی را کامل وارد کنید.');
+      if (authMode !== 'login' && (first.length < 2 || last.length < 2)) return show('نام و نام خانوادگی باید دست‌کم دو حرف باشند.');
+      if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
+      if (error) error.hidden = true;
+      authProfile = { name: authMode === 'login' ? '' : `${first} ${last}`.trim(), phone };
+      authStatus = '';
+      resendLeft = 60;
+      go('verify');
+    });
+    const verifyForm = $('#verify-form');
+    verifyForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const code = String(new FormData(event.target).get('code') || '').replace(/[^0-9]/g, '');
+      if (code.length !== 6) { authStatus = 'کد باید شش رقم باشد.'; render(); return; }
+      signedIn = true; save(); passwordPending = true; go('password');
+    });
+    const passwordForm = $('#password-form');
+    passwordForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const pass = String(data.get('password') || '');
+      const confirm = String(data.get('confirm') || '');
+      const error = $('#password-error');
+      const show = message => { if (error) { error.textContent = message; error.hidden = false; error.focus?.(); } };
+      if (pass.length < 8) return show('رمز عبور باید دست‌کم ۸ کاراکتر باشد.');
+      if (pass !== confirm) return show('تکرار رمز عبور با رمز عبور یکسان نیست.');
+      if (error) error.hidden = true;
+      passwordPending = false;
+      go(destination);
+    });
+
+------------------------------------------------------------
+app.js خط ۷۶۷ تا ۸۰۸ — دکمهٔ چشم برای دیدن رمز + رفتار خانه‌های کد شش‌رقمی (OTP)
+------------------------------------------------------------
+
+    Array.from(document.querySelectorAll('#password-form .auth-eye')).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = $('#' + btn.getAttribute('data-eye'));
+        if (!input) return;
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(show));
+        btn.setAttribute('aria-label', show ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور');
+      });
+    });
+    const otpBoxes = Array.from(document.querySelectorAll('#verify-form .otp-box'));
+    if (otpBoxes.length) {
+      const codeField = $('#auth-code');
+      const syncCode = () => { if (codeField) codeField.value = otpBoxes.map(b => b.value).join(''); };
+      const enDigits = v => String(v)
+        .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+        .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[^0-9]/g, '');
+      const focusAt = n => { const b = otpBoxes[Math.max(0, Math.min(otpBoxes.length - 1, n))]; if (b) { try { b.focus({ preventScroll: true }); } catch (_) { b.focus(); } } };
+      otpBoxes.forEach((box, i) => {
+        box.addEventListener('input', () => {
+          box.value = enDigits(box.value).slice(-1);
+          syncCode();
+          if (box.value && i < otpBoxes.length - 1) focusAt(i + 1);
+        });
+        box.addEventListener('keydown', e => {
+          if (e.key === 'Backspace' && !box.value && i > 0) { e.preventDefault(); otpBoxes[i - 1].value = ''; syncCode(); focusAt(i - 1); }
+          else if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); focusAt(i - 1); }
+          else if (e.key === 'ArrowRight' && i < otpBoxes.length - 1) { e.preventDefault(); focusAt(i + 1); }
+        });
+        box.addEventListener('paste', e => {
+          e.preventDefault();
+          const data = e.clipboardData || window.clipboardData;
+          const digits = enDigits(data && data.getData ? data.getData('text') : '').slice(0, otpBoxes.length - i);
+          if (!digits) return;
+          digits.split('').forEach((d, k) => { if (otpBoxes[i + k]) otpBoxes[i + k].value = d; });
+          syncCode();
+          focusAt(i + digits.length);
+        });
+      });
+      focusAt(0);
+    }
+
+------------------------------------------------------------
+app.js خط ۸۶۵ تا ۸۷۰ — اکشن‌ها: toggle-auth / forgot-password / edit-phone / code-wrong / code-expired / code-resend
+------------------------------------------------------------
+
+    'toggle-auth': () => { authMode = authMode === 'login' ? 'signup' : 'login'; authStatus = ''; render(); },
+    'forgot-password': () => { authMode = 'signup'; authStatus = ''; render(); },
+    'edit-phone': () => { authStatus = ''; go('login'); },
+    'code-wrong': () => { authStatus = 'کد واردشده درست نیست. در نسخهٔ واقعی، می‌تونی اصلاحش کنی یا بعد از مهلت دوباره درخواست بدی.'; render(); },
+    'code-expired': () => { authStatus = 'مهلت کد تموم شده؛ کد تازه درخواست کن.'; render(); },
+    'code-resend': () => { authStatus = 'حالت ارسال مجدد نمایش داده شد؛ هیچ پیامکی ارسال نشده.'; resendLeft = 60; render(); },
+
+------------------------------------------------------------
+app.js خط ۸۹۵ — خروج از حساب
+------------------------------------------------------------
+
+    logout: () => { signedIn = false; passwordPending = false; destination = 'dashboard'; go('login'); },
+
+------------------------------------------------------------
+app.js خط ۹۰۰ تا ۹۰۴ — کلیک روی [data-start] و هدایت به صفحهٔ ورود
+------------------------------------------------------------
+
+  document.querySelectorAll('[data-start]').forEach(button => button.addEventListener('click', () => {
+    destination = (button.dataset && button.dataset.go) || 'dashboard';
+    if (!signedIn) authMode = 'signup';
+    go(signedIn ? destination : 'login');
+  }));
+
+============================================================
+[۵] theme.css — استایل‌های اختصاصی صفحات ورود
+============================================================
+
+
+------------------------------------------------------------
+theme.css خط ۵۲۲ تا ۵۶۹ — تم تیرهٔ صفحه‌های ورود و ثبت‌نام
+------------------------------------------------------------
+
+/* ============================================================
+   صفحه‌های ورود و ثبت‌نام
+   ============================================================ */
+.auth-shell{
+  background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 42%)!important;
+  color:var(--sf-text)
+}
+.auth-page{
+  background:var(--sf-surface)!important;
+  border-color:var(--sf-line-2)!important;
+  box-shadow:0 26px 60px -38px rgba(0,0,0,.75)
+}
+.auth-panel-head .auth-kicker{color:var(--sf-accent);opacity:.85}
+.auth-panel-head h1{color:var(--sf-text)}
+.auth-panel-head p,.auth-hint,.auth-switch{color:var(--sf-text-2)}
+.auth-field{color:var(--sf-text-2)}
+.auth-field input{
+  background:rgba(0,0,0,.20)!important;
+  border-color:var(--sf-line-2)!important;
+  color:var(--sf-text)!important
+}
+.auth-field input::placeholder{color:#7f9cbd}
+.auth-field input:focus{
+  background:rgba(0,0,0,.30)!important;
+  border-color:var(--sf-accent)!important;
+  box-shadow:0 0 0 4px rgba(244,197,66,.18)!important
+}
+.auth-field small{color:var(--sf-text-3)}
+.auth-link{color:var(--sf-accent)}
+.auth-link:hover{text-decoration-color:var(--sf-accent)}
+.auth-legal{border-top-color:var(--sf-line-2)}
+.auth-legal .app-check{background:rgba(255,255,255,.05)!important;border-color:var(--sf-line-2)!important;color:var(--sf-text-2)}
+.auth-error{background:rgba(200,90,60,.16);border-right-color:#e0764f;color:#ffc7b4}
+.auth-submit{background:var(--sf-accent);color:#0E3259;box-shadow:0 4px 0 #c9a132}
+.auth-submit:hover{background:#ffd35c;box-shadow:0 7px 0 #c9a132}
+.button.auth-submit,.auth-submit.button{background:var(--sf-accent)!important;color:#0E3259!important;box-shadow:0 4px 0 #c9a132!important}
+.button.auth-submit:hover,.auth-submit.button:hover{background:#f4c542!important;color:#0E3259!important}
+
+/* دکمهٔ هدر داخل اپ */
+body.in-app .header-action{
+  background:var(--sf-accent)!important;
+  color:#0E3259!important;
+  border-color:var(--sf-accent)!important;
+  box-shadow:0 3px 0 var(--sf-shadow)!important
+}
+.auth-aside{background:linear-gradient(160deg,#123a66,#081d38 55%,#051426)}
+.auth-demo{color:var(--sf-text-3)}
+
+
+------------------------------------------------------------
+theme.css خط ۲۶۲۳ تا ۲۹۰۸ — کارت ورود، کارت کد تأیید (OTP)، تنظیم رمز عبور، انیمیشن جابه‌جایی، دکمهٔ چشم و لینک «رمز را فراموش کردم»
+------------------------------------------------------------
+
+/* کارت صفحهٔ ورود/ثبت‌نام: همان آبی کارت رضایت هنرجوها */
+body.in-app .auth-page{
+  border:1px solid rgba(255,255,255,.13)!important;
+  background:
+    radial-gradient(120% 100% at 50% -20%,rgba(70,132,202,.4),rgba(70,132,202,0) 64%),
+    linear-gradient(170deg,rgba(255,255,255,.095),rgba(255,255,255,.03))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 24px 60px -36px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);
+  backdrop-filter:blur(22px) saturate(1.5)
+}
+
+/* کارت ورود/ثبت‌نام: طبق طرح مرجع — کارت کوچک‌تر، گرادیان تیره‌تر، برند بالا و دکمهٔ زرد */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body.in-app .auth-page.auth-page-single{
+  width:min(520px,100%);
+  grid-template-columns:minmax(0,1fr);
+  border-radius:28px;
+  border:1px solid rgba(130,175,235,.28)!important;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.20),rgba(70,132,202,0) 60%),
+    linear-gradient(168deg,#123a6a 0%,#0d2d57 48%,#071a35 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 34px 70px -34px rgba(0,0,0,.9)!important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none
+}
+body.in-app .auth-page .auth-panel{padding:36px 34px 30px}
+body.in-app .auth-page .auth-panel-head{text-align:center}
+body.in-app .auth-page .auth-brand{
+  display:block;
+  font-family:'DM Sans',sans-serif;direction:ltr;
+  font-size:clamp(34px,4.4vw,42px);font-weight:800;letter-spacing:-1.4px;line-height:1.15;
+  color:#fff;margin:0 0 10px
+}
+body.in-app .auth-page .auth-brand span{color:#F4C542}
+body.in-app .auth-page .auth-panel-head h1{font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.6;color:#fff;margin:0 0 6px}
+body.in-app .auth-page .auth-panel-head p{font-size:13.5px;line-height:1.95;color:#AFC4DC;margin:0 0 24px}
+body.in-app .auth-page .auth-hint{margin:0 0 20px;text-align:center;color:#AFC4DC}
+body.in-app .auth-page .auth-row{gap:12px}
+body.in-app .auth-page .auth-field{margin-bottom:14px;gap:0;font-size:13px}
+body.in-app .auth-page .auth-field input{
+  height:54px;border-radius:14px;
+  padding:0 46px 0 16px;
+  background-color:rgba(7,28,56,.58)!important;
+  background-repeat:no-repeat!important;
+  background-position:right 15px center!important;
+  background-size:22px 22px!important;
+  border:1px solid rgba(150,190,235,.28)!important;
+  color:#fff!important;
+  font-size:15px;
+  text-align:right;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)
+}
+body.in-app .auth-page .auth-name-field input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB8D6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-3.4 3.6-5.5 8-5.5s8 2.1 8 5.5'/%3E%3C/svg%3E")!important}
+body.in-app .auth-page .auth-phone-field input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB8D6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.6 3.5h3l1.4 3.8-2 1.4a12.5 12.5 0 0 0 5.8 5.8l1.4-2 3.8 1.4v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z'/%3E%3C/svg%3E")!important;letter-spacing:1px}
+body.in-app .auth-page .auth-field input::placeholder{color:#8FA9C6!important}
+body.in-app .auth-page .auth-field input:focus{background-color:rgba(7,28,56,.72)!important;border-color:rgba(244,197,66,.7)!important;box-shadow:0 0 0 4px rgba(244,197,66,.16)!important}
+body.in-app .auth-page .auth-field small{color:#93ABC7;font-size:11.5px;line-height:1.85}
+body.in-app .auth-page .auth-submit{
+  height:58px;border-radius:999px;margin-top:6px;
+  font-size:19px;font-weight:800;
+  background:#F4C542!important;color:#0E3259!important;
+  box-shadow:0 12px 26px -16px rgba(244,197,66,.55)!important;
+  transition:transform .2s,box-shadow .2s,background .2s
+}
+body.in-app .auth-page .auth-submit:hover{background:#FFD35E!important;box-shadow:0 16px 34px -12px rgba(244,197,66,.85)!important;transform:translateY(-2px)}
+body.in-app .auth-page .auth-switch{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:22px 0 0;font-size:14px;color:#C6D7EB
+}
+body.in-app .auth-page .auth-switch:before,
+body.in-app .auth-page .auth-switch:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.14)}
+body.in-app .auth-page .auth-link{font-weight:800}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-panel{padding:28px 20px 24px}
+  body.in-app .auth-page .auth-field input{height:50px}
+  body.in-app .auth-page .auth-submit{height:52px;font-size:17px}
+}
+
+/* صفحهٔ ورود/ثبت‌نام: بدون هدر و با کارت تیره‌تر */
+body.auth-screen .header{display:none}
+body.auth-screen .auth-shell{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+body.in-app .auth-page.auth-page-single{
+  border-color:rgba(130,175,235,.22)!important;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.12),rgba(70,132,202,0) 58%),
+    linear-gradient(168deg,#0d2f5a 0%,#0a2344 48%,#041226 100%)!important
+}
+body.in-app .auth-page .auth-field input{background-color:rgba(4,18,38,.62)!important}
+@media(max-width:760px){
+  body.auth-screen .auth-shell{padding:18px 14px}
+}
+
+/* کارت ورود/ثبت‌نام: تیتر بالا و برند زیر آن، فاصله‌های بیشتر، کارت تیره‌تر و کشیده‌تر */
+body.in-app .auth-page.auth-page-single{
+  width:min(460px,100%);
+  border-radius:30px;
+  border-color:rgba(130,175,235,.20)!important;
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.09),rgba(70,132,202,0) 56%),
+    linear-gradient(168deg,#0b2850 0%,#071c38 48%,#020c1b 100%)!important
+}
+body.in-app .auth-page .auth-panel{padding:44px 34px 36px}
+body.in-app .auth-page .auth-panel-head h1{font-size:clamp(30px,3vw,36px);font-weight:900;letter-spacing:-.6px;line-height:1.4;color:#fff;margin:0 0 4px}
+body.in-app .auth-page .auth-brand{font-size:clamp(26px,2.6vw,30px);letter-spacing:-1px;margin:2px 0 14px}
+body.in-app .auth-page .auth-panel-head p{font-size:15.5px;line-height:2;color:#B6C8DD;margin:0 0 30px}
+body.in-app .auth-page .auth-hint{margin:0 0 26px;font-size:14px}
+body.in-app .auth-page .auth-row{gap:12px}
+body.in-app .auth-page .auth-field{margin-bottom:18px}
+body.in-app .auth-page .auth-submit{margin-top:12px}
+body.in-app .auth-page .auth-switch{margin:28px 0 0;font-size:14.5px}
+body.in-app .auth-page .auth-field input{background-color:rgba(3,14,30,.62)!important}
+body.in-app .auth-page .auth-field input:focus{background-color:rgba(3,14,30,.76)!important}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-panel{padding:32px 22px 28px}
+  body.in-app .auth-page .auth-panel-head h1{font-size:30px}
+  body.in-app .auth-page .auth-brand{font-size:26px}
+  body.in-app .auth-page .auth-panel-head p{font-size:14.5px;margin-bottom:24px}
+}
+
+/* کارت ورود/ثبت‌نام: SpeakFlow تیتر بالا، دکمه مثل دکمهٔ هدر و کمی عرض بیشتر */
+body.in-app .auth-page.auth-page-single{width:min(480px,100%)}
+body.in-app .auth-page .auth-brand{font-size:clamp(36px,4vw,42px);letter-spacing:-1.4px;margin:0 0 6px}
+body.in-app .auth-page .auth-panel-head h1{font-size:24px;font-weight:800;letter-spacing:-.3px;line-height:1.5;margin:0 0 8px}
+body.in-app .auth-page .auth-panel-head p{font-size:15.5px;line-height:2;color:#B6C8DD;margin:0 0 30px}
+body.in-app .auth-page .auth-submit{
+  height:58px;border-radius:999px;font-size:18px;font-weight:900;word-spacing:.1em;
+  background:var(--sf-accent)!important;color:#0E3259!important;
+  box-shadow:0 4px 0 var(--sf-shadow)!important;
+  transition:background .18s,transform .18s,box-shadow .18s
+}
+body.in-app .auth-page .auth-submit:hover{background:#f4c542!important;color:#0E3259!important;box-shadow:0 6px 0 var(--sf-shadow)!important;transform:translateY(-2px)}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-brand{font-size:36px}
+  body.in-app .auth-page .auth-panel-head h1{font-size:22px}
+}
+
+/* کارت ورود/ثبت‌نام: کمی بالاتر و کمی تیره‌تر */
+body.auth-screen .auth-page.auth-page-single{margin-bottom:44px}
+body.in-app .auth-page.auth-page-single{
+  background:
+    radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.07),rgba(70,132,202,0) 56%),
+    linear-gradient(168deg,#0a2445 0%,#061831 48%,#010914 100%)!important
+}
+
+/* رسپانسیو کارت ورود: نام و نام خانوادگی در موبایل یکی می‌شوند؛ دسکتاپ همان دو فیلد کنار هم */
+body.in-app .auth-page .auth-fullname-field{display:none}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-row{display:none}
+  body.in-app .auth-page .auth-fullname-field{display:grid}
+}
+
+/* صفحهٔ کد تأیید: تیتر بزرگ بالا، نوشته‌های درشت‌تر و باکس با شش خط مساوی */
+body.in-app .auth-page .auth-panel-head h1.auth-hero-title{font-size:clamp(26px,3vw,34px);font-weight:900;letter-spacing:-.8px;line-height:1.5;margin:0 0 10px}
+body.in-app .auth-page .auth-verify-sub{font-size:16.5px;font-weight:600;line-height:2;color:#C9DAEC;margin:0 0 26px}
+body.in-app .auth-page .auth-verify-sub b{font-weight:800;color:#fff}
+body.in-app .auth-page .auth-switch{font-size:15px}
+body.in-app .auth-page .auth-code-field input{
+  padding:0 16px;text-align:center;letter-spacing:0;height:54px;
+  font-size:24px;font-weight:700;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 24' preserveAspectRatio='none'%3E%3Cg stroke='%239FB8D6' stroke-width='3' stroke-linecap='round' opacity='.6'%3E%3Cpath d='M21 12h18'/%3E%3Cpath d='M81 12h18'/%3E%3Cpath d='M141 12h18'/%3E%3Cpath d='M201 12h18'/%3E%3Cpath d='M261 12h18'/%3E%3Cpath d='M321 12h18'/%3E%3C/g%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:100% 24px!important
+}
+body.in-app .auth-page .auth-code-field input::placeholder{color:transparent!important}
+body.in-app .auth-page .auth-code-field input:not(:placeholder-shown){background-image:none!important}
+
+/* صفحهٔ کد تأیید: SpeakFlow بالای تیتر، جملهٔ بزرگ‌تر، گزینه‌های سفید بالای دکمه با تایمر ارسال مجدد */
+body.in-app .auth-page .auth-panel-head p.auth-verify-sub{font-size:18.5px;font-weight:700;line-height:1.95;color:#DCE7F3;margin:0 0 26px}
+body.in-app .auth-page .auth-verify-sub bdi{color:#fff;font-weight:800;direction:ltr;unicode-bidi:isolate}
+body.in-app .auth-page .verify-options{display:flex;flex-direction:column;align-items:center;gap:12px;margin:2px 0 20px}
+body.in-app .auth-page .verify-resend{display:flex;align-items:center;gap:10px}
+body.in-app .auth-page .verify-options .auth-link{color:#fff!important;font-weight:700;font-size:15px;text-decoration-thickness:1px;text-underline-offset:5px}
+body.in-app .auth-page .verify-options .auth-link:hover{color:#fff!important;text-decoration-color:#F4C542}
+body.in-app .auth-page .verify-timer{
+  display:inline-flex;align-items:center;justify-content:center;min-width:64px;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  color:#fff;font-family:'DM Sans',Peyda,sans-serif;font-size:14px;font-weight:700;letter-spacing:.5px;
+  font-variant-numeric:tabular-nums
+}
+
+/* صفحهٔ کد تأیید: لوگوی SpeakFlow کوچک‌تر و همان بالا */
+body.in-app .auth-page .auth-brand.auth-brand-sm{font-size:24px;letter-spacing:-.8px;margin:0 0 6px}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-brand.auth-brand-sm{font-size:22px}
+}
+
+/* صفحهٔ تأیید شماره موبایل (OTP) طبق طرح مرجع: شش خانهٔ کد، تایمر ۶۰ ثانیه‌ای و لینک‌های پایین */
+body.in-app .auth-page .auth-panel.verify-panel{padding:40px 34px 32px}
+body.in-app .auth-page .auth-hero-title .hl{color:#F4C542}
+body.in-app .auth-page .auth-panel-head p.auth-verify-sub{font-size:15.5px;font-weight:600;line-height:2;color:#C9DAEC;margin:0 0 28px}
+body.in-app .auth-page .otp-row{display:flex;justify-content:center;gap:10px;margin:0 0 22px;direction:ltr}
+body.in-app .auth-page .otp-box{
+  width:54px;height:64px;padding:0;border-radius:16px;
+  background:rgba(3,14,30,.62);border:1px solid rgba(150,190,235,.28);
+  color:#fff;font-family:'DM Sans',Peyda,sans-serif;font-size:26px;font-weight:700;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);caret-color:#fff;outline:none;
+  transition:border-color .18s,box-shadow .18s,background .18s
+}
+body.in-app .auth-page .otp-box:focus{border-color:rgba(244,197,66,.85);background:rgba(3,14,30,.78);box-shadow:0 0 0 4px rgba(244,197,66,.16)}
+body.in-app .auth-page .verify-timer-wrap{display:flex;justify-content:center;margin:0 0 22px}
+body.in-app .auth-page .verify-timer-wrap[hidden]{display:none}
+body.in-app .auth-page .verify-timer{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:9px 22px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  color:#C9DAEC;font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums
+}
+body.in-app .auth-page .verify-timer b{color:#fff;font-weight:800;font-size:15px;direction:ltr;unicode-bidi:isolate}
+body.in-app .auth-page .verify-clock{width:18px;height:18px;fill:none;stroke:#C9DAEC;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+body.in-app .auth-page .verify-form .auth-submit{margin-top:0}
+body.in-app .auth-page .verify-links{
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  margin:20px 0 0;font-size:13.5px;color:#C9DAEC
+}
+body.in-app .auth-page .verify-links .auth-link{color:#F4C542!important;font-weight:700;font-size:13.5px;text-decoration:none}
+body.in-app .auth-page .verify-links .auth-link:hover{text-decoration:underline;text-decoration-color:#F4C542}
+body.in-app .auth-page .verify-links .auth-link[disabled]{opacity:.45;cursor:default;pointer-events:none}
+body.in-app .auth-page .verify-bar{display:block;width:1px;height:18px;background:rgba(255,255,255,.28);margin:0 8px}
+@media(max-width:430px){
+  body.in-app .auth-page .otp-row{gap:6px}
+  body.in-app .auth-page .otp-box{width:44px;height:56px;font-size:22px;border-radius:13px}
+  body.in-app .auth-page .verify-links{font-size:12.5px}
+  body.in-app .auth-page .verify-links .auth-link{font-size:12.5px}
+}
+
+/* لینک‌های پایین صفحهٔ کد: جفت‌های کنار هم و در موبایل دو خط مرتب وسط‌چین */
+body.in-app .auth-page .verify-pair{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+@media(max-width:520px){
+  body.in-app .auth-page .verify-links{flex-direction:column;gap:8px}
+  body.in-app .auth-page .verify-bar{display:none}
+}
+
+/* داشبورد و پنل: هدر سایت مخفی، بدون ردیف بالا و فوتر؛ چیدمان تمام‌قد */
+body.in-app .header{display:none}
+body.in-app .app-layout{min-height:100dvh}
+body.in-app .app-sidebar{top:22px;min-height:calc(100dvh - 44px)}
+@media(max-width:760px){
+  body.in-app .app-layout{min-height:0}
+}
+
+/* صفحهٔ تنظیم رمز عبور: آیکن قفل مثل آیکن‌های فیلدهای ورود */
+body.in-app .auth-page .auth-pass-field input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239FB8D6' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")!important}
+
+/* جابه‌جایی بین سه صفحهٔ ورود، کد تأیید و رمز عبور: کارت جدید از جهت جلو/عقب وارد می‌شود */
+@keyframes sfAuthInFwd{
+  from{opacity:0;transform:translateX(-46px) scale(.975)}
+  to{opacity:1;transform:none}
+}
+@keyframes sfAuthInBack{
+  from{opacity:0;transform:translateX(46px) scale(.975)}
+  to{opacity:1;transform:none}
+}
+body.auth-screen .auth-shell[data-auth-dir=fwd] .auth-page{animation:sfAuthInFwd .46s cubic-bezier(.22,.8,.24,1) both}
+body.auth-screen .auth-shell[data-auth-dir=back] .auth-page{animation:sfAuthInBack .46s cubic-bezier(.22,.8,.24,1) both}
+@media(prefers-reduced-motion:reduce){
+  body.auth-screen .auth-shell .auth-page{animation:none!important}
+}
+
+/* دکمهٔ چشم کنار فیلدهای رمز عبور */
+body.in-app .auth-page .auth-pass-field{position:relative}
+body.in-app .auth-page .auth-pass-field input{padding-left:50px}
+body.in-app .auth-page .auth-eye{
+  position:absolute;left:6px;top:50%;transform:translateY(-50%);
+  width:40px;height:40px;padding:0;display:grid;place-items:center;
+  border:0;border-radius:12px;background:transparent;color:#9FB8D6;cursor:pointer;
+  transition:color .18s,background .18s
+}
+body.in-app .auth-page .auth-eye:hover{color:#fff;background:rgba(255,255,255,.07)}
+body.in-app .auth-page .auth-eye:focus-visible{outline:2px solid rgba(244,197,66,.8);outline-offset:2px}
+body.in-app .auth-page .auth-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.in-app .auth-page .auth-eye .eye-off{display:none}
+body.in-app .auth-page .auth-eye[aria-pressed=true] .eye-on{display:none}
+body.in-app .auth-page .auth-eye[aria-pressed=true] .eye-off{display:block}
+body.in-app .auth-page .auth-eye[aria-pressed=true]{color:#F4C542}
+
+/* کارت ورود: لینک ریز «رمز را فراموش کردم» زیر فیلد رمز */
+body.in-app .auth-page .auth-forgot{
+  display:block;width:auto;margin:-8px 4px 4px auto;padding:2px 0;
+  border:0;background:none;font-family:inherit;font-size:13px;font-weight:700;
+  color:#F4C542;text-align:right;text-decoration:none;cursor:pointer
+}
+body.in-app .auth-page .auth-forgot:hover{text-decoration:underline;text-underline-offset:4px}
+body.in-app .auth-page .auth-forgot:focus-visible{outline:2px solid rgba(244,197,66,.8);outline-offset:3px;border-radius:6px}
+
+
+============================================================
+[۶] app.css — استایل پایهٔ کارت‌های ورود
+============================================================
+
+
+------------------------------------------------------------
+app.css خط ۲۹۱ تا ۳۳۴ — AUTH v1
+------------------------------------------------------------
+
+/* ---------- AUTH v1: ورود و ثبت‌نام رسمی، دو ستونه و بدون تکیه بر کاراکتر ---------- */
+.auth-shell{padding:34px 24px 60px;background:linear-gradient(180deg,#0f36660a,#ffffff 42%);min-height:calc(100dvh - 75px)}
+.auth-page{width:min(1030px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0;border:1px solid #0f36661c;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 26px 60px -38px #0f366655}
+.auth-page-single{grid-template-columns:minmax(0,600px);justify-content:center}
+.auth-panel{padding:42px 44px 34px;min-width:0}
+.auth-panel-head .auth-kicker{display:inline-block;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:2px;color:#0f3666;opacity:.6;margin-bottom:14px}
+.auth-panel-head h1{font-size:29px;line-height:1.6;letter-spacing:-.6px;color:#0f3666;margin:0 0 10px}
+.auth-panel-head p{font-size:15px;line-height:2;color:#0f3666a8;margin:0 0 26px}
+.auth-form{display:grid;gap:0}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.auth-field{display:grid;gap:8px;margin-bottom:18px;font-size:14px;font-weight:600;color:#0f3666}
+.auth-field span{font-weight:600}
+.auth-field input{width:100%;height:52px;padding:0 16px;border:1px solid #ccd8e8;border-radius:12px;background:#fbfcfe;color:#0f3666;font-size:16px;font-family:inherit;font-weight:500;transition:border-color .18s,box-shadow .18s,background .18s}
+.auth-field input::placeholder{color:#94a6bd;font-weight:400}
+.auth-field input:focus{outline:none;border-color:#0f3666;background:#fff;box-shadow:0 0 0 4px #0f366614}
+.auth-field small{font-size:12px;font-weight:400;color:#0f366699;line-height:1.9}
+.auth-phone-field input,.auth-code-field input{text-align:left;letter-spacing:2px}
+.auth-code-field input{letter-spacing:8px;font-size:20px}
+.auth-error{margin:-4px 0 16px;padding:12px 15px;border-radius:10px;border-right:3px solid #c0693f;background:#fff2ec;color:#8a3f22;font-size:13.5px;line-height:1.9}
+.auth-submit{width:100%;height:52px;font-size:16px;border-radius:12px;margin-top:4px}
+.auth-switch{margin:18px 0 0;font-size:14px;color:#0f3666a8;text-align:center}
+.auth-link{background:none;border:0;padding:0;color:#0f3666;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.auth-link:hover{text-decoration-color:#f4c542;text-decoration-thickness:2px}
+.auth-legal{margin:22px 0 0;padding-top:20px;border-top:1px solid #0f366614}
+.auth-legal .app-check{background:#f7f9fc;border-color:#e3eaf4;font-size:13px;line-height:1.95;margin:0}
+.auth-demo{margin:14px 0 0;text-align:center;font-size:13px}
+.auth-hint{margin:0 0 20px;font-size:14px;color:#0f3666a8}
+.auth-aside{position:relative;padding:44px 36px;background:linear-gradient(160deg,#123f74,#0f3666 55%,#0b2b52);color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.auth-aside:before{content:'';position:absolute;width:330px;height:330px;border-radius:50%;border:1px solid #ffffff14;left:-140px;bottom:-160px;box-shadow:0 0 0 46px #ffffff08}
+.auth-aside-mark{width:104px;height:auto;align-self:flex-start;margin-bottom:26px;opacity:.96;filter:drop-shadow(0 10px 14px #00000033);animation:none}
+.auth-aside h2{font-size:23px;line-height:1.75;letter-spacing:-.4px;margin:0 0 14px;color:#fff}
+.auth-aside p{font-size:14.5px;line-height:2.1;color:#c9d9ea;margin:0 0 22px;max-width:330px}
+.auth-points{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:14px;color:#e2ecf6}
+.auth-points li{padding-right:26px;position:relative;line-height:1.9}
+.auth-points li:before{content:'';position:absolute;right:0;top:9px;width:9px;height:9px;border-radius:3px;background:#f4c542;transform:rotate(45deg)}
+.auth-aside-foot{margin:auto 0 0;padding-top:26px;font-size:12px;letter-spacing:.3px;color:#9fb6ce;border-top:1px solid #ffffff1a}
+@media(max-width:900px){
+  .auth-page{grid-template-columns:1fr}
+  .auth-aside{order:-1;padding:28px 26px}
+  .auth-aside-mark{width:74px;margin-bottom:16px}
+  .auth-aside h2{font-size:20px}
+  .auth-aside p{font-size:13.5px;margin-bottom:0}
+  .auth-points,.auth-aside-foot{display:none}
+}
+
+------------------------------------------------------------
+نکته: در theme.css قوانین مشترک فیلدهای فرم هم روی فیلدهای ورود اعمال می‌شود:
+.app-field input, ... , .auth-field input (حدود خط ۲۱۰ تا ۲۳۰) و بلوک خط ۵۷۰ به بعد.
+------------------------------------------------------------
