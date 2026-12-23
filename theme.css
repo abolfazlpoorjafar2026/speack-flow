@@ -2924,49 +2924,83 @@ body.in-app .order-list .button{margin-top:8px}
   body.in-app .cart-item{flex-direction:column;align-items:stretch}
   body.in-app .cart-item-side{justify-items:start;text-align:right}
 }
-
 /* ============================================================
-   هیرو موبایل: تیتر و سابتایتل وسط‌چین، دکمه زیر سابتایتل،
-   و سه کارت صحنه دقیقاً با همان چیدمان دسکتاپ که با عرض موبایل مقیاس می‌شود
+   هیرو موبایل: تیتر و سابتایتل وسط‌چین و خوانا، دکمهٔ درشت و قابل لمس،
+   و سه کارت صحنه با همان چیدمان و اجزای دسکتاپ اما با تایپوگرافی و
+   فاصله‌های مخصوص موبایل (بدون کوچک‌شدن متن کارت‌ها)
    ============================================================ */
 @media(max-width:760px){
+  body:not(.in-app) .hero{padding:26px 0 34px}
+  body:not(.in-app) .hero-grid{gap:30px}
   body:not(.in-app) .hero-copy{justify-self:center;width:min(100%,520px);max-width:100%;margin-inline:auto}
-  body:not(.in-app) .hero h1{text-align:center}
-  body:not(.in-app) .hero-copy>p{white-space:nowrap;text-align:center;max-width:100%;font-size:min(4.3vw,30px);margin-inline:auto}
-  body:not(.in-app) .hero-actions{justify-content:center}
+  body:not(.in-app) .hero h1{text-align:center;font-size:clamp(30px,8.4vw,40px);line-height:1.5;letter-spacing:-1.1px;margin:4px 0 14px}
+  body:not(.in-app) .hero-copy>p{white-space:nowrap;text-align:center;max-width:100%;font-size:min(4.3vw,25px);line-height:1.75;margin-inline:auto}
+  body:not(.in-app) .hero-actions{justify-content:center;margin-top:24px}
+  body:not(.in-app) .hero-actions .button,
+  body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){min-height:54px;padding:0 26px;font-size:18px;font-weight:800;border-radius:999px;line-height:1.4}
   body:not(.in-app) .hero-stage{zoom:1}
-  .hero-scene{min-height:0;max-width:none;margin-top:18px;transform:none;justify-content:center}
-  .hero-dash{display:block;width:640px;height:520px;zoom:1;animation:sf-enter .9s cubic-bezier(.2,.8,.2,1) both}
+
+  /* صحنه: نسبت ثابت ۴۱۴×۳۷۵ مثل دسکتاپ؛ متن‌ها خوانا می‌مانند */
+  .hero-scene{min-height:0;width:calc(100% - 8px);max-width:430px;margin:0 auto;transform:none;justify-content:center}
+  .hero-dash{display:block;width:100%;height:auto;aspect-ratio:414/375;zoom:1;animation:sf-enter .7s cubic-bezier(.2,.8,.2,1) both}
   .hd-ribbon{display:block}
-  .hd-panel{position:absolute;inset:auto;width:auto;border-radius:22px}
-  .hd-practice{left:8px;top:64px;width:404px;border-radius:26px;transform:rotate(-2.2deg)}
-  .hd-planner{right:-26px;top:0;width:236px;transform:rotate(1.6deg)}
-  .hd-vr{right:-14px;bottom:-2px;width:240px;transform:rotate(1.2deg)}
-  .hero-scene:hover .hd-practice{transform:rotate(-2.2deg)}
+  .hd-panel{position:absolute;inset:auto;width:auto;border-radius:18px;box-shadow:0 16px 30px -16px rgba(0,0,0,.7)}
+  .hd-practice{left:0;top:16%;width:59%;border-radius:20px;transform:rotate(-2deg);box-shadow:0 18px 32px -16px rgba(0,0,0,.72),inset 0 0 0 1px rgba(15,54,102,.06)}
+  .hd-planner{right:0;top:0;width:37%;transform:rotate(1.6deg)}
+  .hd-vr{right:0;bottom:0;width:38%;transform:rotate(1.2deg)}
+  .hero-scene:hover .hd-practice{transform:rotate(-2deg)}
   .hero-scene:hover .hd-planner{transform:rotate(1.6deg)}
   .hero-scene:hover .hd-vr{transform:rotate(1.2deg)}
-  .hd-head{padding:16px 20px}
-  .hd-title{font-size:20px}
-  .hd-planner .hd-head,.hd-vr .hd-head{padding:12px 16px}
-  .hd-planner .hd-title,.hd-vr .hd-title{font-size:16.5px}
-  .hd-body{padding:20px 22px 22px}
-  .ph-word{font-size:38px}
-  .ph-meaning{font-size:21px}
-  .ph-badge{width:64px;height:64px;border-radius:18px}
-  .ph-badge svg{width:40px;height:40px}
-  .act-label{font-size:17.5px}
-  .pl-row{font-size:15.5px;padding:9px 0}
-  .rv-body p{font-size:15px}
+
+  .hd-head{padding:10px 9px;gap:6px}
+  .hd-title{font-size:13.5px;gap:5px}
+  .hd-ic{width:16px;height:16px}
+  .hd-chip{font-size:9.5px;padding:3px 6px;gap:4px}
+  .hd-chip i{width:4px;height:4px}
+  .hd-body{padding:12px 12px 14px}
+  .hd-planner .hd-head,.hd-vr .hd-head{padding:9px 10px}
+  .hd-planner .hd-title,.hd-vr .hd-title{font-size:12.5px}
+  .hd-planner .hd-ic,.hd-vr .hd-ic{width:15px;height:15px}
+  .pl-rows{padding:2px 10px 4px}
+  .pl-row{font-size:12px;padding:7px 0;gap:7px}
+  .pl-ico{width:15px;height:15px}
+
+  .ph-row{gap:10px}
+  .ph-word{font-size:21px;letter-spacing:-.2px}
+  .ph-uline{height:7px;margin-top:0}
+  .ph-meaning{font-size:14px;margin-top:0}
+  .ph-badge{width:38px;height:38px;border-radius:11px}
+  .ph-badge svg{width:25px;height:25px}
+
+  .act-list{margin:10px 0 0}
+  .act-list:before,.act-progress{top:16px;right:9px;width:2px;height:64px}
+  .act{padding:5px 0;gap:8px;border-bottom:0}
+  .act-node{width:20px;height:20px;border-width:2px}
+  .act-check{width:12px;height:12px}
+  .act-label{font-size:13px}
+  .act-ico{width:17px;height:17px}
+
+  .rv-body{padding:10px 9px 11px;gap:7px}
+  .rv-art{width:32px;height:32px}
+  .rv-body p{font-size:12px;line-height:1.65}
 }
-@media(max-width:760px){.hero-dash{zoom:.8}}
-@media(max-width:597px){.hero-dash{zoom:.75}}
-@media(max-width:562px){.hero-dash{zoom:.7}}
-@media(max-width:527px){.hero-dash{zoom:.65}}
-@media(max-width:493px){.hero-dash{zoom:.61}}
-@media(max-width:465px){.hero-dash{zoom:.57}}
-@media(max-width:437px){.hero-dash{zoom:.535}}
-@media(max-width:413px){.hero-dash{zoom:.5}}
-@media(max-width:389px){.hero-dash{zoom:.47}}
-@media(max-width:368px){.hero-dash{zoom:.44}}
-@media(max-width:347px){.hero-dash{zoom:.41}}
-@media(max-width:326px){.hero-dash{zoom:.36}}
+@media(max-width:380px){
+  .pl-rows{padding:2px 7px 4px}
+  .pl-row{gap:5px}
+  .pl-ico{width:13px;height:13px}
+}
+@media(max-width:360px){
+  body:not(.in-app) .hero h1{font-size:clamp(28px,8.2vw,34px)}
+  body:not(.in-app) .hero-actions .button,
+  body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){font-size:17px;min-height:52px}
+  .hd-practice .hd-head{padding:9px 8px;gap:5px}
+  .hd-title{font-size:12.5px;gap:4px}
+  .hd-ic{width:15px;height:15px}
+  .hd-chip{font-size:9px;padding:2px 5px;gap:3px}
+  .hd-planner .hd-title,.hd-vr .hd-title{font-size:12px}
+  .ph-word{font-size:19px}
+  .act-label{font-size:12px}
+  .pl-row{font-size:11.5px}
+  .rv-art{width:28px;height:28px}
+  .rv-body p{font-size:11.5px;line-height:1.6}
+}
