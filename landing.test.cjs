@@ -34,7 +34,7 @@ function setup(raw = null) {
   const stored = new Map(raw ? [['speakflow-preview-v1', JSON.stringify(raw)]] : []);
   const localStorage = { getItem: k => stored.get(k) || null, setItem: (k, v) => stored.set(k, v), removeItem: k => stored.delete(k) };
   class FormData { constructor(form) { this.form = form; } get(k) { return this.form.values[k]; } has(k) { return Boolean(this.form.values[k]); } }
-  const source = appSource.replace(/render\(\);\s*\}\)\(\);\s*$/, 'render(); window.testing = { pages, handlers, render, state: () => state, signIn: () => { signedIn = true; } }; })();');
+  const source = appSource.replace(/render\(\);\s*\}\)\(\);\s*$/, 'render(); window.testing = { pages, handlers, render, state: () => state, signIn: () => { signedIn = true; }, pending: v => { passwordPending = v; } }; })();');
   vm.runInNewContext(source, { SFCore: C, document, window, location, localStorage, FormData, console });
   const api = window.testing;
   const route = name => { location.hash = `#/${name}`; api.render(); };
@@ -55,10 +55,11 @@ test('landing retains brand, slogan and real internal anchors; obsolete dialog r
   for (const file of ['app.js', 'flow.js', 'app.css']) assert.ok(html.includes(file));
 });
 
-test('all twenty product routes render; links, actions and IDs resolve', () => {
+test('all twenty-one product routes render; links, actions and IDs resolve', () => {
   const a = setup(); a.signIn();
-  assert.equal(Object.keys(a.pages).length, 20);
+  assert.equal(Object.keys(a.pages).length, 21);
   for (const route of Object.keys(a.pages)) {
+    if (route === 'password') a.pending(true);
     a.route(route);
     const output = a.output();
     assert.ok(output.length > 1000, route);
@@ -84,6 +85,11 @@ test('all CTAs enter signup and protected deep links retain destination', () => 
   const verify = a.elements.get('#verify-form');
   verify.values = { code: '123456' };
   verify.fire('submit', { target: verify });
+  assert.equal(a.location.hash, '/password');
+  a.route('password');
+  const pw = a.elements.get('#password-form');
+  pw.values = { password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' };
+  pw.fire('submit', { target: pw });
   assert.equal(a.location.hash, '/planner');
 });
 
@@ -176,6 +182,47 @@ test('verify rejects a short code and shows the phone number without the name', 
   verify.values = { code: '12' };
   verify.fire('submit', { target: verify });
   assert.match(a.output(), /شش رقم/);
+});
+
+test('password page after the code matches the auth cards: brand, title, two password fields and yellow button, no extra notes', () => {
+  const a = setup(); a.route('login');
+  const login = a.elements.get('#login-form');
+  login.values = { firstName: 'سارا', lastName: 'احمدی', phone: '09351112233' };
+  login.fire('submit', { target: login });
+  a.route('verify');
+  const verify = a.elements.get('#verify-form');
+  verify.values = { code: '123456' };
+  verify.fire('submit', { target: verify });
+  assert.equal(a.location.hash, '/password');
+  a.route('password');
+  const out = a.output();
+  assert.match(out, /class="auth-page auth-page-single"/);
+  assert.ok(a.document.body.classList.contains('auth-screen'));
+  assert.ok(out.indexOf('auth-brand') < out.indexOf('app-page-title'), 'the wordmark sits above the title');
+  assert.match(out, /class="app-page-title auth-hero-title" tabindex="-1">رمز <span class="hl">عبور<\/span> رو تنظیم کن</);
+  assert.equal([...out.matchAll(/type="password"/g)].length, 2);
+  assert.match(out, /placeholder="رمز عبور"/);
+  assert.match(out, /placeholder="تکرار رمز عبور"/);
+  assert.match(out, /class="button auth-submit" type="submit">ثبت رمز عبور</);
+  assert.doesNotMatch(out, /auth-switch|verify-links|verify-timer|otp-box|app-kicker|<small/);
+  const form = a.elements.get('#password-form');
+  form.values = { password: 'abc', confirm: 'short' };
+  form.fire('submit', { target: form });
+  assert.match(a.elements.get('#password-error').textContent, /دست‌کم ۸/);
+  assert.equal(a.location.hash, '#/password');
+  form.values = { password: 'SI_SECRET_PASSWORD_78G2N7TQ', confirm: 'secret124' };
+  form.fire('submit', { target: form });
+  assert.match(a.elements.get('#password-error').textContent, /یکسان نیست/);
+  form.values = { password: 'SECRET_PS_4R8HZX9G', confirm: 'SECRET_PS_4R8HZX9G' };
+  form.fire('submit', { target: form });
+  assert.equal(a.location.hash, '/dashboard');
+});
+
+test('password page is only reachable right after the code is confirmed', () => {
+  const a = setup(); a.route('password');
+  assert.equal(a.location.hash, '/login');
+  const b = setup(); b.signIn(); b.route('password');
+  assert.equal(b.location.hash, '/dashboard');
 });
 
 test('login page switches between signup and sign-in copy', () => {
@@ -384,8 +431,9 @@ test('Pro later stages cannot skip Silver and an unfinished practice cannot end 
 test('every product page has its own visual identity and accessible heading', () => {
   const a = setup(); a.signIn();
   for (const route of Object.keys(a.pages)) {
+    if (route === 'password') a.pending(true);
     a.route(route);
-    if (route === 'login' || route === 'verify') {
+    if (route === 'login' || route === 'verify' || route === 'password') {
       assert.match(a.output(), /class="auth-page/);
       assert.match(a.output(), /class="app-page-title[^"]*" tabindex="-1"/);
       assert.doesNotMatch(a.output(), /undefined|null/);
@@ -751,7 +799,7 @@ test('the landing hero shows a live dashboard: daily practice card, planner pane
 });
 
 test('no personal data collection, network submission, fake microphone or external automation', () => {
-  assert.doesNotMatch(appSource, /fetch\(|XMLHttpRequest|getUserMedia|MediaRecorder|type="password"/);
+  assert.doesNotMatch(appSource, /fetch\(|XMLHttpRequest|getUserMedia|MediaRecorder/);
   assert.doesNotMatch(appSource, /document\.cookie|sendBeacon|new WebSocket/);
   assert.doesNotMatch(fs.readFileSync(`${__dirname}/app.css`, 'utf8'), /url\(/);
 });

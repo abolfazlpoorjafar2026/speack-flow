@@ -20,6 +20,7 @@
   let screen = 'dashboard';
   let resendLeft = 60;
   let resendTimer = null;
+  let passwordPending = false;
   const iconPaths = {
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
     founder: '<path d="m12 3 10 5-10 5L2 8Zm-6 8v6c4 4 8 4 12 0v-6m4-3v9"/>',
@@ -40,7 +41,7 @@
   const visualGroups = {
     login: ['01', 'یه شروع ساده', 'WELCOME TO YOUR SPACE', 'login'], verify: ['02', 'ورود به مسیر', 'ONE STEP CLOSER', 'privacy'],
     dashboard: ['01', 'فضای یادگیری تو', 'YOUR DAILY FLOW', 'dashboard'], roadmap: ['02', 'نقشهٔ راه تو', 'THE BIG PICTURE', 'roadmap'], lesson: ['03', 'از فهمیدن تا تمرین', 'LEARN IT. USE IT.', 'lesson'], planner: ['04', 'پلنر زبان', 'YOUR LANGUAGE PLANNER', 'planner'], progress: ['07', 'قدم‌های خودت', 'YOUR JOURNEY SO FAR', 'progress'],
-    subscription: ['08', 'انتخاب همراه مسیر', 'CHOOSE YOUR PACE', 'subscription'], checkout: ['09', 'روشن و بدون ابهام', 'BEFORE YOU CONTINUE', 'subscription'], payment: ['10', 'وضعیت سفارش تو', 'YOUR ORDER STATUS', 'privacy'], parent: ['11', 'همراهِ یادگیری', 'SUPPORT THEIR JOURNEY', 'privacy'], assessment: ['12', 'وقت به‌کاربردنه', 'PUT IT INTO PRACTICE', 'lesson'], result: ['13', 'بازخورد برای ادامه', 'YOUR NEXT CHAPTER', 'progress'], settings: ['14', 'متناسب با روز تو', 'MAKE IT YOURS', 'settings'], support: ['15', 'تنها نمی‌مونی', 'HERE TO HELP', 'support'], privacy: ['16', 'انتخاب با خودته', 'YOUR SPACE. YOUR CHOICE.', 'privacy'], terms: ['18', 'شرایط استفاده', 'TERMS OF USE', 'privacy'], completion: ['17', 'مسیرت رو ببین', 'LOOK HOW FAR YOU CAME', 'complete']
+    subscription: ['08', 'انتخاب همراه مسیر', 'CHOOSE YOUR PACE', 'subscription'], checkout: ['09', 'روشن و بدون ابهام', 'BEFORE YOU CONTINUE', 'subscription'], payment: ['10', 'وضعیت سفارش تو', 'YOUR ORDER STATUS', 'privacy'], parent: ['11', 'همراهِ یادگیری', 'SUPPORT THEIR JOURNEY', 'privacy'], assessment: ['12', 'وقت به‌کاربردنه', 'PUT IT INTO PRACTICE', 'lesson'], result: ['13', 'بازخورد برای ادامه', 'YOUR NEXT CHAPTER', 'progress'], settings: ['14', 'متناسب با روز تو', 'MAKE IT YOURS', 'settings'], support: ['15', 'تنها نمی‌مونی', 'HERE TO HELP', 'support'], privacy: ['16', 'انتخاب با خودته', 'YOUR SPACE. YOUR CHOICE.', 'privacy'], terms: ['18', 'شرایط استفاده', 'TERMS OF USE', 'privacy'], completion: ['17', 'مسیرت رو ببین', 'LOOK HOW FAR YOU CAME', 'complete'], password: ['03', 'یه قدم امن', 'ONE LAST STEP', 'privacy']
   };
   const landing = $('#main');
   const shell = document.createElement('div');
@@ -64,7 +65,7 @@
   const current = () => state.session ? C.topics[state.session.id] : null;
   const topicFor = id => C.topics[id] || null;
   const navItems = [['dashboard', 'امروز من'], ['roadmap', 'مسیر یادگیری'], ['planner', 'پلنر'], ['progress', 'پیشرفت من'], ['subscription', 'اشتراک من'], ['profile', 'پروفایل من'], ['founder', 'بنیان‌گذار'], ['settings', 'تنظیمات'], ['support', 'پشتیبانی']];
-  const labels = { profile: 'پروفایل هنرجو', founder: 'بنیان‌گذار', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
+  const labels = { profile: 'پروفایل هنرجو', founder: 'بنیان‌گذار', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', password: 'تنظیم رمز عبور', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
   function field(label, name, options, value) { return `<label class="app-field">${label}<select name="${name}">${options.map(([v, t]) => `<option value="${v}" ${value === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`; }
   const interestField = () => field('کدوم موقعیت برات جذاب‌تره؟', 'interest', Object.entries(C.previewTopics).map(([k, v]) => [k, v.title]), state.preferences.interest);
   const goalField = () => field('بیشتر برای چی زبان می‌خونی؟', 'goal', [['daily', 'استفاده در زندگی روزمره'], ['travel', 'سفر و آشنایی با آدم‌ها'], ['work', 'کار و آیندهٔ شغلی']], state.preferences.goal);
@@ -168,6 +169,23 @@
   }
 
   /* ---------- dashboard ---------- */
+  function password() {
+    return `<div class="auth-page auth-page-single">
+      <div class="auth-panel">
+        <div class="auth-panel-head">
+          <span class="auth-brand en">Speak<span>Flow</span></span>
+          <h1 class="app-page-title auth-hero-title" tabindex="-1">رمز <span class="hl">عبور</span> رو تنظیم کن</h1>
+          <p class="auth-verify-sub">یه رمز عبور برای حسابت انتخاب کن.</p>
+        </div>
+        <form id="password-form" class="auth-form" novalidate>
+          <label class="auth-field auth-pass-field"><span class="sr-only">رمز عبور</span><input id="auth-password" name="password" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="رمز عبور"></label>
+          <label class="auth-field auth-pass-field"><span class="sr-only">تکرار رمز عبور</span><input id="auth-password-confirm" name="confirm" type="password" dir="ltr" autocomplete="new-password" maxlength="64" required placeholder="تکرار رمز عبور"></label>
+          <div id="password-error" class="auth-error" role="status" hidden></div>
+          <button class="button auth-submit" type="submit">ثبت رمز عبور</button>
+        </form>
+      </div>
+    </div>`;
+  }
   function dashboard() {
     const due = C.due(state);
     const count = state.completed.length;
@@ -551,13 +569,15 @@
     return `<div class="app-narrow">${head('قواعد استفاده از SpeakFlow.', 'پیش‌نویس شرایط استفاده برای نسخهٔ نمایشی؛ پیش از عرضهٔ تجاری باید با مشاور حقوقی بازبینی شود.')}<div class="app-card"><ul class="app-list"><li><h3>این نسخه نمایشی است</h3><p>ورود، پرداخت و پیامک در این نسخه واقعی نیستن. هیچ مبلغی کم نمی‌شه و داده‌ای به سرور ارسال نمی‌شه.</p></li><li><h3>مسیر یادگیری</h3><p>شش ماه در شش مرحله و سه سطح Silver، Gold و Diamond. پیشرفت به تمرین و استمرار خودت بستگی داره؛ SpeakFlow تسلط تضمینی یا نتیجهٔ شغلی وعده نمی‌ده.</p></li><li><h3>پرداخت و دسترسی</h3><p>اشتراک فقط ماهانه‌ست؛ پلن Free رایگانه و پلن Pro ماهانه پرداخت می‌شه. تمدید خودکار وجود نداره. شرایط دقیق استرداد پیش از عرضهٔ نهایی اعلام می‌شه.</p></li><li><h3>حساب و داده</h3><p>ثبت‌های پلنر زبان و پیشرفت تو مال خودته. پرداخت‌کننده، مثلاً والد، با پرداخت مالک داده‌های خصوصی تو نمی‌شه.</p></li><li><h3>استفادهٔ منصفانه</h3><p>محتوای مسیر برای یادگیری شخصیه. بازفروش یا انتشار محتوا مجاز نیست.</p></li><li><h3>تغییر شرایط</h3><p>اگر این شرایط عوض بشه، نسخهٔ تازه روی همین صفحه منتشر می‌شه.</p></li></ul>${note('این متن پیش‌نویس است و جای بازبینی حقوقی را نمی‌گیرد.')}<div class="app-actions">${link('حریم خصوصی', 'privacy', 'outline')}${link('پشتیبانی', 'support', 'outline')}</div></div></div>`;
   }
 
-  const pages = { profile, founder, login, verify, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
+  const pages = { profile, founder, login, verify, password, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
 
   function render() {
     stopResendTimer();
     let route = location.hash.startsWith('#/') ? location.hash.slice(2).split('?')[0] : '';
     if (!route) { landing.hidden = false; shell.hidden = true; document.body.classList.remove('in-app'); document.body.classList.remove('auth-screen'); document.title = 'SpeakFlow | زبان رو جوری که واقعا هست یادبگیر.'; return; }
     if (route === 'onboarding') { if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login'); return; }
+    if (route === 'password' && !passwordPending) { go(signedIn ? 'dashboard' : 'login'); return; }
+    if (route !== 'password' && route !== 'verify') passwordPending = false;
     if (!pages[route]) { go('dashboard'); return; }
     const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap'];
     if (!signedIn && !publicPages.includes(route)) { destination = route; authMode = 'login'; go('login'); return; }
@@ -566,7 +586,7 @@
     shell.setAttribute('data-screen', route);
     document.title = labels[route] + ' | SpeakFlow';
     const pageContent = pages[route]();
-    const authLayout = route === 'login' || route === 'verify';
+    const authLayout = route === 'login' || route === 'verify' || route === 'password';
     if (authLayout) document.body.classList.add('auth-screen'); else document.body.classList.remove('auth-screen');
     const content = pageContent.includes('app-page-title') ? pageContent : head(labels[route], 'قدم بعدی رو از همین‌جا انتخاب کن.') + pageContent;
     if (authLayout) { shell.innerHTML = `<div class="auth-shell">${pageContent}</div>`; if (route === 'verify') startResendTimer(); window.scrollTo(0, 0); bindForms(); return; }
@@ -603,7 +623,21 @@
       event.preventDefault();
       const code = String(new FormData(event.target).get('code') || '').replace(/[^0-9]/g, '');
       if (code.length !== 6) { authStatus = 'کد باید شش رقم باشد.'; render(); return; }
-      signedIn = true; save(); go(destination);
+      signedIn = true; save(); passwordPending = true; go('password');
+    });
+    const passwordForm = $('#password-form');
+    passwordForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const pass = String(data.get('password') || '');
+      const confirm = String(data.get('confirm') || '');
+      const error = $('#password-error');
+      const show = message => { if (error) { error.textContent = message; error.hidden = false; error.focus?.(); } };
+      if (pass.length < 8) return show('رمز عبور باید دست‌کم ۸ کاراکتر باشد.');
+      if (pass !== confirm) return show('تکرار رمز عبور با رمز عبور یکسان نیست.');
+      if (error) error.hidden = true;
+      passwordPending = false;
+      go(destination);
     });
     const otpBoxes = Array.from(document.querySelectorAll('#verify-form .otp-box'));
     if (otpBoxes.length) {
@@ -719,7 +753,7 @@
     'assessment-submit': () => { if (!assessmentChoice) { $('#assessment-feedback').innerHTML = note('اول یه پاسخ انتخاب کن.', 'warning'); return; } C.assess(state, assessmentChoice === 'correct'); save(); go('result'); },
     advance: () => { assessmentChoice = null; if (C.advance(state)) { viewStage = state.stage; save(); go('roadmap'); } else { save(); go('subscription'); } },
     remedial: () => { assessmentChoice = null; viewStage = state.stage; go('roadmap'); },
-    logout: () => { signedIn = false; destination = 'dashboard'; go('login'); },
+    logout: () => { signedIn = false; passwordPending = false; destination = 'dashboard'; go('login'); },
     'request-delete': () => { privacyConfirm = true; render(); }, 'cancel-delete': () => { privacyConfirm = false; render(); },
     'confirm-delete': () => { try { localStorage.removeItem('speakflow-preview-v1'); } catch (_) {} state = C.initial(); signedIn = false; privacyConfirm = false; plannerTab = 'entry'; plannerMessage = ''; reviewMessage = ''; assessmentChoice = null; viewStage = 0; authMode = 'signup'; destination = 'dashboard'; go('login'); }
   };
