@@ -113,6 +113,17 @@ test('login validates names and phone before requesting a code', () => {
   submit({ firstName: 'ابوالفضل', lastName: 'پورجعفر', phone: '0912 123 4567' });
   assert.equal(a.location.hash, '/verify');
   assert.equal(a.state().preferences.interest, 'cafe');
+  const b = setup(); b.route('login');
+  const bf = b.elements.get('#login-form');
+  bf.values = { fullName: 'ابوالفضل', phone: '09121234567' };
+  bf.fire('submit', { target: bf });
+  assert.match(b.elements.get('#login-error').textContent, /نام و نام خانوادگی/);
+  assert.notEqual(b.location.hash, '/verify');
+  bf.values = { fullName: 'ابوالفضل پورجعفر', phone: '09121234567' };
+  bf.fire('submit', { target: bf });
+  assert.equal(b.location.hash, '/verify');
+  b.route('verify');
+  assert.match(b.output(), /ابوالفضل پورجعفر/);
 });
 
 test('login page has no side panel, consent box or demo login and sits centered', () => {
@@ -127,6 +138,7 @@ test('login page has no side panel, consent box or demo login and sits centered'
   assert.ok(out.indexOf('auth-brand') < out.indexOf('app-page-title'), 'the SpeakFlow wordmark sits above the title');
   assert.match(out, /برای ساخت حساب کاربری اطلاعات زیر را وارد کنید\./);
   assert.match(out, /<button class="button auth-submit" type="submit">دریافت کد<\/button>/);
+  assert.match(out, /name="fullName"[^>]*placeholder="نام و نام خانوادگی"/);
   assert.doesNotMatch(out, /پیامک می‌شود\. در این نسخه/);
 });
 

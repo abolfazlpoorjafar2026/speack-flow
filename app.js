@@ -98,7 +98,8 @@
       : `<div class="auth-row">
            <label class="auth-field auth-name-field"><span class="sr-only">نام</span><input name="firstName" required maxlength="40" autocomplete="given-name" placeholder="نام"></label>
            <label class="auth-field auth-name-field"><span class="sr-only">نام خانوادگی</span><input name="lastName" required maxlength="40" autocomplete="family-name" placeholder="نام خانوادگی"></label>
-         </div>`;
+         </div>
+         <label class="auth-field auth-name-field auth-fullname-field"><span class="sr-only">نام و نام خانوادگی</span><input name="fullName" maxlength="80" autocomplete="name" placeholder="نام و نام خانوادگی"></label>`;
     return `<div class="auth-page auth-page-single">
       <div class="auth-panel">
         <div class="auth-panel-head">
@@ -565,8 +566,10 @@
     loginForm?.addEventListener('submit', event => {
       event.preventDefault();
       const data = new FormData(event.target);
-      const first = String(data.get('firstName') || '').trim();
-      const last = String(data.get('lastName') || '').trim();
+      let first = String(data.get('firstName') || '').trim();
+      let last = String(data.get('lastName') || '').trim();
+      const full = String(data.get('fullName') || '').trim();
+      if (!first && !last && full) { const parts = full.split(/\s+/); first = parts[0]; last = parts.slice(1).join(' '); }
       const phone = String(data.get('phone') || '').replace(/[^0-9]/g, '');
       const error = $('#login-error');
       const show = message => { if (error) { error.textContent = message; error.hidden = false; error.focus?.(); } };

@@ -2742,3 +2742,10 @@ body.in-app .auth-page.auth-page-single{
     radial-gradient(120% 80% at 50% 0%,rgba(70,132,202,.07),rgba(70,132,202,0) 56%),
     linear-gradient(168deg,#0a2445 0%,#061831 48%,#010914 100%)!important
 }
+
+/* رسپانسیو کارت ورود: نام و نام خانوادگی در موبایل یکی می‌شوند؛ دسکتاپ همان دو فیلد کنار هم */
+body.in-app .auth-page .auth-fullname-field{display:none}
+@media(max-width:760px){
+  body.in-app .auth-page .auth-row{display:none}
+  body.in-app .auth-page .auth-fullname-field{display:grid}
+}
