@@ -64,7 +64,7 @@
   const canUsePlanner = s => s.plan === 'Pro' || s.freeUses > 0;
 
   function initial() {
-    return { preferences: { goal: 'daily', experience: 'some', interest: 'cafe', minutes: '10', reminder: true }, completed: [], reviewed: [], entries: [], practices: {}, minutesLog: [], goal: '', freeUses: FREE_USES, seq: 0, session: null, stage: 0, plan: 'Free', selectedPlan: 'Pro', assessment: null, order: null };
+    return { preferences: { goal: 'daily', experience: 'some', interest: 'cafe', minutes: '10', reminder: true }, completed: [], reviewed: [], entries: [], practices: {}, minutesLog: [], goal: '', freeUses: FREE_USES, seq: 0, session: null, stage: 0, plan: 'Free', selectedPlan: 'Pro', assessment: null, order: null, orders: [], cart: [], buyer: { name: '', phone: '' }, orderSeq: 0 };
   }
   function restore(raw) {
     const s = initial();
@@ -113,7 +113,24 @@
     if (planNames.includes(raw.selectedPlan)) s.selectedPlan = raw.selectedPlan;
     if (validId(raw.session?.id) && ['learn', 'recall', 'watch', 'practice'].includes(raw.session.step)) s.session = { id: raw.session.id, step: raw.session.step, choice: ['correct', 'retry'].includes(raw.session.choice) ? raw.session.choice : null };
     if (raw.assessment && Number.isInteger(raw.assessment.level) && levels[raw.assessment.level] && typeof raw.assessment.passed === 'boolean' && levelDone(s, raw.assessment.level)) s.assessment = { level: raw.assessment.level, passed: raw.assessment.passed };
-    if (raw.order && planNames.includes(raw.order.plan) && ['preview', 'success', 'failed', 'pending', 'cancelled'].includes(raw.order.status)) s.order = { plan: raw.order.plan, status: raw.order.status };
+    const orderStatuses = ['preview', 'success', 'failed', 'pending', 'cancelled'];
+    const cleanPhone = v => (typeof v === 'string' && /^09[0-9]{9}$/.test(v)) ? v : '';
+    const cleanName = v => (typeof v === 'string' ? v.trim().slice(0, 80) : '');
+    const cleanOrder = o => (o && typeof o === 'object' && typeof o.id === 'string' && /^SF-[0-9]{1,8}$/.test(o.id) && planNames.includes(o.plan) && orderStatuses.includes(o.status))
+      ? { id: o.id, plan: o.plan, amount: prices[o.plan] || 0, status: o.status, createdAt: Number.isFinite(o.createdAt) ? o.createdAt : 0, name: cleanName(o.name), phone: cleanPhone(o.phone) }
+      : null;
+    s.cart = [...new Set((Array.isArray(raw.cart) ? raw.cart : []).filter(p => planNames.includes(p) && prices[p] > 0))];
+    if (raw.buyer && typeof raw.buyer === 'object') s.buyer = { name: cleanName(raw.buyer.name), phone: cleanPhone(raw.buyer.phone) };
+    if (Array.isArray(raw.orders)) for (const rawOrder of raw.orders.slice(-50)) {
+      const o = cleanOrder(rawOrder);
+      if (o && !s.orders.some(x => x.id === o.id)) s.orders.push(o);
+    }
+    if (Number.isInteger(raw.orderSeq) && raw.orderSeq >= 0) s.orderSeq = raw.orderSeq;
+    s.orderSeq = Math.max(s.orderSeq, ...s.orders.map(o => (Number(o.id.slice(3)) || 0) - 1000));
+    if (raw.order && planNames.includes(raw.order.plan) && orderStatuses.includes(raw.order.status)) {
+      const o = cleanOrder(raw.order);
+      s.order = o ? { plan: o.plan, status: o.status, id: o.id, amount: o.amount, createdAt: o.createdAt, name: o.name, phone: o.phone } : { plan: raw.order.plan, status: raw.order.status };
+    }
     return s;
   }
 
@@ -209,6 +226,8 @@
     if (!s.order || !['success', 'failed', 'pending', 'cancelled'].includes(status)) return false;
     if (s.order.status === 'success') return status === 'success';
     s.order.status = status;
+    const saved = Array.isArray(s.orders) ? s.orders.find(o => o.id && s.order.id && o.id === s.order.id) : null;
+    if (saved) saved.status = status;
     if (status === 'success') s.plan = s.order.plan === 'Pro' ? 'Pro' : 'Free';
     return true;
   }

@@ -2884,3 +2884,22 @@ body.in-app .auth-page .auth-forgot{
 }
 body.in-app .auth-page .auth-forgot:hover{text-decoration:underline;text-underline-offset:4px}
 body.in-app .auth-page .auth-forgot:focus-visible{outline:2px solid rgba(244,197,66,.8);outline-offset:3px;border-radius:6px}
+
+/* سبد خرید، ثبت سفارش، صفحهٔ تماس و بازگشت وجه */
+body.in-app .cart-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}
+body.in-app .cart-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--sf-line);border-radius:16px;background:rgba(255,255,255,.03)}
+body.in-app .cart-item strong{display:block;font-size:16px;color:var(--sf-text);margin-bottom:4px}
+body.in-app .cart-item span{display:block;font-size:12.5px;line-height:1.9;color:var(--sf-text-2)}
+body.in-app .cart-item-side{text-align:left;display:grid;gap:6px;justify-items:end;flex:0 0 auto}
+body.in-app .cart-item-side b{font-size:15px;color:var(--sf-accent)}
+body.in-app .cart-remove{background:none;border:0;padding:0;font-family:inherit;font-size:12px;cursor:pointer}
+body.in-app .cart-steps{margin-top:18px}
+body.in-app .order-form .app-field{margin-bottom:14px}
+body.in-app .order-form .app-actions{margin-top:6px}
+body.in-app .contact-link{color:var(--sf-accent);font-weight:700;text-decoration:none}
+body.in-app .contact-link:hover{text-decoration:underline;text-underline-offset:4px}
+body.in-app .order-list .button{margin-top:8px}
+@media(max-width:520px){
+  body.in-app .cart-item{flex-direction:column;align-items:stretch}
+  body.in-app .cart-item-side{justify-items:start;text-align:right}
+}

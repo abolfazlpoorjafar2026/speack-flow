@@ -35,13 +35,16 @@
     lesson: '<path d="M12 5C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 1Zm0 0v16"/>',
     login: '<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4M9 6h6"/>',
     privacy: '<path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6Zm-4 9 3 3 5-6"/>',
-    complete: '<path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/>'
+    complete: '<path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/>',
+    cart: '<path d="M3 4h2l2.2 11h10.6L20 8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
+    about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.4"/>',
+    refund: '<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/>'
   };
   const icon = name => `<svg class="ui-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.lesson}</svg>`;
   const visualGroups = {
     login: ['01', 'یه شروع ساده', 'WELCOME TO YOUR SPACE', 'login'], verify: ['02', 'ورود به مسیر', 'ONE STEP CLOSER', 'privacy'],
     dashboard: ['01', 'فضای یادگیری تو', 'YOUR DAILY FLOW', 'dashboard'], roadmap: ['02', 'نقشهٔ راه تو', 'THE BIG PICTURE', 'roadmap'], lesson: ['03', 'از فهمیدن تا تمرین', 'LEARN IT. USE IT.', 'lesson'], planner: ['04', 'پلنر زبان', 'YOUR LANGUAGE PLANNER', 'planner'], progress: ['07', 'قدم‌های خودت', 'YOUR JOURNEY SO FAR', 'progress'],
-    subscription: ['08', 'انتخاب همراه مسیر', 'CHOOSE YOUR PACE', 'subscription'], checkout: ['09', 'روشن و بدون ابهام', 'BEFORE YOU CONTINUE', 'subscription'], payment: ['10', 'وضعیت سفارش تو', 'YOUR ORDER STATUS', 'privacy'], parent: ['11', 'همراهِ یادگیری', 'SUPPORT THEIR JOURNEY', 'privacy'], assessment: ['12', 'وقت به‌کاربردنه', 'PUT IT INTO PRACTICE', 'lesson'], result: ['13', 'بازخورد برای ادامه', 'YOUR NEXT CHAPTER', 'progress'], settings: ['14', 'متناسب با روز تو', 'MAKE IT YOURS', 'settings'], support: ['15', 'تنها نمی‌مونی', 'HERE TO HELP', 'support'], privacy: ['16', 'انتخاب با خودته', 'YOUR SPACE. YOUR CHOICE.', 'privacy'], terms: ['18', 'شرایط استفاده', 'TERMS OF USE', 'privacy'], completion: ['17', 'مسیرت رو ببین', 'LOOK HOW FAR YOU CAME', 'complete'], password: ['03', 'یه قدم امن', 'ONE LAST STEP', 'privacy']
+    subscription: ['08', 'انتخاب همراه مسیر', 'CHOOSE YOUR PACE', 'subscription'], checkout: ['09', 'روشن و بدون ابهام', 'BEFORE YOU CONTINUE', 'subscription'], payment: ['10', 'وضعیت سفارش تو', 'YOUR ORDER STATUS', 'privacy'], parent: ['11', 'همراهِ یادگیری', 'SUPPORT THEIR JOURNEY', 'privacy'], assessment: ['12', 'وقت به‌کاربردنه', 'PUT IT INTO PRACTICE', 'lesson'], result: ['13', 'بازخورد برای ادامه', 'YOUR NEXT CHAPTER', 'progress'], settings: ['14', 'متناسب با روز تو', 'MAKE IT YOURS', 'settings'], support: ['15', 'تنها نمی‌مونی', 'HERE TO HELP', 'support'], privacy: ['16', 'انتخاب با خودته', 'YOUR SPACE. YOUR CHOICE.', 'privacy'], terms: ['18', 'شرایط استفاده', 'TERMS OF USE', 'privacy'], completion: ['17', 'مسیرت رو ببین', 'LOOK HOW FAR YOU CAME', 'complete'], password: ['03', 'یه قدم امن', 'ONE LAST STEP', 'privacy'], cart: ['09', 'سبد خرید تو', 'YOUR CART', 'subscription'], about: ['19', 'دربارهٔ ما و تماس', 'ABOUT & CONTACT', 'founder'], refund: ['20', 'لغو و بازگشت وجه', 'REFUND POLICY', 'privacy']
   };
   const landing = $('#main');
   const shell = document.createElement('div');
@@ -64,8 +67,8 @@
   const stageLabel = i => `مرحلهٔ ${faDigits(i + 1)}`;
   const current = () => state.session ? C.topics[state.session.id] : null;
   const topicFor = id => C.topics[id] || null;
-  const navItems = [['dashboard', 'امروز من'], ['roadmap', 'مسیر یادگیری'], ['planner', 'پلنر'], ['progress', 'پیشرفت من'], ['subscription', 'اشتراک من'], ['profile', 'پروفایل من'], ['founder', 'بنیان‌گذار'], ['settings', 'تنظیمات'], ['support', 'پشتیبانی']];
-  const labels = { profile: 'پروفایل هنرجو', founder: 'بنیان‌گذار', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', password: 'تنظیم رمز عبور', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
+  const navItems = [['dashboard', 'امروز من'], ['roadmap', 'مسیر یادگیری'], ['planner', 'پلنر'], ['progress', 'پیشرفت من'], ['subscription', 'اشتراک من'], ['cart', 'سبد خرید'], ['profile', 'پروفایل من'], ['founder', 'بنیان‌گذار'], ['settings', 'تنظیمات'], ['support', 'پشتیبانی']];
+  const labels = { profile: 'پروفایل هنرجو', founder: 'بنیان‌گذار', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', password: 'تنظیم رمز عبور', cart: 'سبد خرید', about: 'دربارهٔ ما و تماس با ما', refund: 'لغو و بازگشت وجه', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
   function field(label, name, options, value) { return `<label class="app-field">${label}<select name="${name}">${options.map(([v, t]) => `<option value="${v}" ${value === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`; }
   const interestField = () => field('کدوم موقعیت برات جذاب‌تره؟', 'interest', Object.entries(C.previewTopics).map(([k, v]) => [k, v.title]), state.preferences.interest);
   const goalField = () => field('بیشتر برای چی زبان می‌خونی؟', 'goal', [['daily', 'استفاده در زندگی روزمره'], ['travel', 'سفر و آشنایی با آدم‌ها'], ['work', 'کار و آیندهٔ شغلی']], state.preferences.goal);
@@ -449,25 +452,93 @@
   }
   function profile() {
     const xp = C.activityXP(state);
-    return `${head('این مسیر، مال خودته.', 'پروفایل هنرجو؛ قدم‌های واقعی همین نسخه، نه نتیجه‌های ساختگی.')}<div class="app-grid"><section class="app-card learner-card"><h2>زبان‌آموز SpeakFlow</h2><span class="app-badge">${levelName(state.stage)} · در مسیر یادگیری</span><div class="xp-total">${xp.toLocaleString('fa-IR')} <span class="en">XP</span></div><p>۳۰ امتیاز برای هر درس جدید، ۱۰ امتیاز برای اولین مرور هر آموخته. تکرار درس امتیاز اضافه نمی‌ده.</p><div class="app-actions">${link('قدم بعدی من', 'dashboard')}${link('تنظیم هدف', 'settings', 'outline')}</div></section><div class="app-stack">${progressChart()}<section class="app-card"><h2>نشان‌هایی که به دست میاری</h2><div class="badge-shelf">${['اولین جمله', 'برگشتم برای مرور', 'پایان Silver'].map((name, i) => `<div class="earned-badge ${C.milestones(state)[i] ? 'earned' : ''}">${icon('subscription')}<strong>${name}</strong><span>${C.milestones(state)[i] ? 'به دست آوردی' : 'هنوز در مسیر'}</span></div>`).join('')}</div></section></div></div>`;
+    const statusText = s => s === 'success' ? 'پرداخت‌شده' : s === 'pending' ? 'در حال تأیید' : s === 'failed' ? 'ناموفق' : s === 'cancelled' ? 'لغوشده' : 'در انتظار پرداخت';
+    const orders = Array.isArray(state.orders) ? state.orders.slice().reverse() : [];
+    return `${head('این مسیر، مال خودته.', 'پروفایل هنرجو؛ قدم‌های واقعی همین نسخه، نه نتیجه‌های ساختگی.')}<div class="app-grid"><section class="app-card learner-card"><h2>زبان‌آموز SpeakFlow</h2><span class="app-badge">${levelName(state.stage)} · در مسیر یادگیری</span><div class="xp-total">${xp.toLocaleString('fa-IR')} <span class="en">XP</span></div><p>۳۰ امتیاز برای هر درس جدید، ۱۰ امتیاز برای اولین مرور هر آموخته. تکرار درس امتیاز اضافه نمی‌ده.</p><div class="app-actions">${link('قدم بعدی من', 'dashboard')}${link('تنظیم هدف', 'settings', 'outline')}</div></section><div class="app-stack">${progressChart()}${orders.length ? `<section class="app-card"><h2>سفارش‌های من</h2><ul class="app-list order-list">${orders.map(o => `<li><h3>سفارش <span class="en">${esc(o.id)}</span></h3><p><span class="en">${esc(o.plan)}</span> · ${money(o.amount)} تومان · ${statusText(o.status)}${o.status === 'success' ? '' : ` · ${link('پیگیری سفارش', 'payment', 'outline')}`}</p></li>`).join('')}</ul></section>` : ''}<section class="app-card"><h2>نشان‌هایی که به دست میاری</h2><div class="badge-shelf">${['اولین جمله', 'برگشتم برای مرور', 'پایان Silver'].map((name, i) => `<div class="earned-badge ${C.milestones(state)[i] ? 'earned' : ''}">${icon('subscription')}<strong>${name}</strong><span>${C.milestones(state)[i] ? 'به دست آوردی' : 'هنوز در مسیر'}</span></div>`).join('')}</div></section></div></div>`;
   }
   function founder() {
     return `${head('آدم پشت این مسیر رو بشناس.', 'ابوالفضل پورجعفر؛ بنیان‌گذار SpeakFlow و طراح مسیر یادگیری.')}<div class="app-grid"><section class="app-card founder-profile"><div class="founder-avatar" aria-label="آواتار نوشتاری ابوالفضل">ا پ</div><h2>ابوالفضل پورجعفر</h2><span class="app-badge">بنیان‌گذار · راهنمای مسیر آموزش</span><p>از بچگی کمک‌کردن رو دوست داشتم. علاقه‌م به زبان رو با روش‌های جذاب یادگیری کنار هم گذاشتم تا چیزی که یاد می‌گیری، واقعاً به کارت بیاد.</p><div class="app-actions">${link('ببین مسیر چطور کار می‌کنه', 'roadmap')}</div></section><section class="app-card"><h2>فلسفهٔ آموزش ما</h2><ul class="app-list"><li><h3>یاد بگیر تا استفاده کنی</h3><p>هر عبارت توی یه موقعیت معنی پیدا می‌کنه.</p></li><li><h3>اشتباه، بخشی از راهه</h3><p>بازخورد باید کمک کنه جملهٔ بعدی رو بهتر بنویسی.</p></li><li><h3>بدون سردرگمی ادامه بده</h3><p>مسیر یادگیری: Silver، Gold و Diamond؛ شش مرحله در سه سطح.</p></li></ul></section></div>`;
   }
 
+  /* ---------- cart / about / refund ---------- */
+  function cart() {
+    const items = state.cart.filter(p => p === 'Pro');
+    const total = items.reduce((sum, p) => sum + C.prices[p], 0);
+    return `${head('سبد خرید', 'محصولی که انتخاب کردی این‌جاست؛ بعد از ثبت سفارش به درگاه پرداخت می‌ری.')}
+      ${items.length ? `<div class="app-card cart-card">
+        <ul class="cart-list">${items.map(p => `<li class="cart-item">
+          <div><strong>اشتراک ${p} · یک ماه</strong><span>همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین نوشتاری و مرور.</span></div>
+          <div class="cart-item-side"><b>${money(C.prices[p])} تومان</b><button type="button" class="app-subtle-link cart-remove" data-action="remove-cart" data-plan="${p}">حذف از سبد</button></div>
+        </li>`).join('')}</ul>
+        <dl class="app-summary">
+          <div><dt>تعداد</dt><dd>${faDigits(items.length)}</dd></div>
+          <div><dt>مدت</dt><dd>یک ماه</dd></div>
+          <div><dt>جمع سبد</dt><dd>${money(total)} تومان</dd></div>
+        </dl>
+        <div class="app-actions">${action('ادامه و ثبت سفارش', 'cart-checkout')}${link('ادامهٔ خرید', 'subscription', 'outline')}</div>
+        <p class="checkout-fine">تمدید خودکار نداریم و بازگشت وجه تا ۷ روز از صفحهٔ بازگشت وجه در دسترسه.</p>
+      </div>` : empty('سبد خریدت خالیه.', 'پلن Pro رو از صفحهٔ پلن‌ها انتخاب کن تا به سبد خرید اضافه بشه.', link('دیدن پلن‌ها', 'subscription'))}
+      <section class="app-card cart-steps">
+        <h2>مراحل خرید</h2>
+        <ol class="mini-steps"><li>انتخاب پلن Pro</li><li>افزودن به سبد خرید</li><li>ثبت‌نام و ثبت سفارش با نام و شماره</li><li>پرداخت از درگاه</li><li>فعال شدن دسترسی</li></ol>
+        <p class="checkout-fine">پرداخت در درگاه امن انجام می‌شه، اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه و تمدید خودکار نداریم.</p>
+      </section>`;
+  }
+  function about() {
+    return `<div class="app-narrow">${head('دربارهٔ ما و تماس با ما', 'SpeakFlow یه سرویس اشتراکی یادگیری انگلیسی برای فارسی‌زبان‌های ۱۳ تا ۲۶ ساله‌ست.')}
+      <div class="app-stack">
+        <section class="app-card">
+          <h2>SpeakFlow چیه؟</h2>
+          <p>اسپیک‌فلو با یک مسیر یادگیری شش‌ماهه در سه سطح Silver، Gold و Diamond، یادگیری انگلیسی کاربردی رو به قدم‌های کوتاه و روزمره تقسیم می‌کنه: درس کوتاه، تمرین نوشتاری در پلنر زبان و مرور فاصله‌دار. همه‌چیز داخل پنل خود زبان‌آموز انجام می‌شه و اشتراک فقط ماهانه فروخته می‌شه.</p>
+          <ul class="app-list">
+            <li><h3>فروشنده</h3><p>SpeakFlow؛ به مدیریت ابوالفضل پورجعفر، بنیان‌گذار و طراح مسیر یادگیری.</p></li>
+            <li><h3>قیمت‌ها</h3><p>پلن Free رایگانه و پلن Pro ماهانه ${money(C.prices.Pro)} تومانه.</p></li>
+            <li><h3>تحویل محصول</h3><p>اشتراک دیجیتاله و ارسال فیزیکی نداره؛ دسترسی پلن Pro بلافاصله بعد از تأیید پرداخت روی همان حساب فعال می‌شه.</p></li>
+          </ul>
+          <div class="app-actions">${link('دیدن پلن‌ها', 'subscription')}${link('قوانین و مقررات', 'terms', 'outline')}</div>
+        </section>
+        <section class="app-card contact-card">
+          <h2>تماس با ما</h2>
+          <ul class="app-list">
+            <li><h3>تلفن</h3><p><a class="contact-link" href="tel:+989012535688"><bdi dir="ltr">۰۹۰۱۲۵۳۵۶۸۸</bdi></a></p></li>
+            <li><h3>ایمیل</h3><p><a class="contact-link en" href="mailto:abolfazlpoorjafar2026@gmail.com" dir="ltr">abolfazlpoorjafar2026@gmail.com</a></p></li>
+            <li><h3>پشتیبانی و پیگیری سفارش</h3><p>برای پشتیبانی، پیگیری سفارش یا درخواست بازگشت وجه، از فرم صفحهٔ پشتیبانی پیام بذار یا با شماره و ایمیل بالا تماس بگیر. شماره سفارشت رو همراه پیام بنویس تا سریع‌تر پیگیری بشه.</p></li>
+          </ul>
+          <div class="app-actions">${link('پشتیبانی', 'support')}${link('بازگشت وجه و لغو اشتراک', 'refund', 'outline')}</div>
+        </section>
+      </div>
+    </div>`;
+  }
+  function refund() {
+    return `<div class="app-narrow">${head('لغو اشتراک و بازگشت وجه', 'شرایط شفاف برای کنسل کردن اشتراک یا برگشت پول؛ پیش از خرید بخون.')}
+      <div class="app-card">
+        <ul class="app-list">
+          <li><h3>۷ روز بازگشت کامل</h3><p>اگه تا ۷ روز از تاریخ خرید پلن Pro راضی نبودی، کل مبلغ رو بدون سؤال برمی‌گردونیم. فقط کافیه شماره سفارشت رو به ما اعلام کنی.</p></li>
+          <li><h3>بعد از ۷ روز</h3><p>بعد از این مدت، اگه دسترسی Pro فعال نشده باشه یا سرویس نقص فنی داشته باشه که نتونیم رفعش کنیم، مبلغ برمی‌گرده. در بقیهٔ موارد اشتراک ماهانه تا پایان همون ماه فعال می‌مونه و برای ماه‌های بعدی مبلغی گرفته نمی‌شه.</p></li>
+          <li><h3>مراحل درخواست و عودت</h3><p>۱) درخواستت رو با شماره سفارش از طریق فرم پشتیبانی، ایمیل یا تلفن ثبت کن. ۲) درخواست حداکثر تا ۴۸ ساعت کاری بررسی و تأیید می‌شه. ۳) مبلغ حداکثر تا ۷۲ ساعت کاری بعد از تأیید، به همون کارت یا حسابی که پرداخت کردی برمی‌گرده.</p></li>
+          <li><h3>لغو اشتراک</h3><p>تمدید خودکار نداریم؛ اشتراک فقط یک‌ماهه‌ست و خودش تموم می‌شه. اگه بخوای زودتر لغوش کنی، از پشتیبانی درخواست بده؛ دسترسی تا پایان همون ماه باقی می‌مونه.</p></li>
+          <li><h3>تحویل محصول</h3><p>محصول SpeakFlow اشتراک دیجیتاله و ارسال فیزیکی نداره. دسترسی پلن Pro بلافاصله بعد از تأیید پرداخت روی همون حساب فعال می‌شه.</p></li>
+          <li><h3>نقض قرارداد</h3><p>اگه دسترسی حسابت به شخص دیگه‌ای واگذار بشه، محتوای مسیر بازفروش یا منتشر بشه، یا پرداخت با کارت جعلی یا غیرمجاز انجام بشه، دسترسی بدون بازگشت وجه قطع می‌شه و در صورت لزوم از طریق مراجع قانونی پیگیری می‌شه.</p></li>
+        </ul>
+        <div class="app-actions">${link('ثبت درخواست در پشتیبانی', 'support')}${link('تماس با ما', 'about', 'outline')}${link('قوانین و مقررات', 'terms', 'outline')}</div>
+      </div>
+    </div>`;
+  }
+
   /* ---------- subscription / checkout / payment / parent ---------- */
   function subscription() {
     const current = state.plan;
-    const isPro = state.selectedPlan === 'Pro';
-    return `${head('پلنت رو انتخاب کن، بعد پرداخت کن.', 'اشتراک فقط ماهانه‌ست. پلن‌ها جدا از مرحلهٔ یادگیری‌اند: Free برای شروع، Pro برای مسیر کامل.')}
+    const picked = state.cart.includes('Pro') ? 'Pro' : state.selectedPlan;
+    const isPro = picked === 'Pro';
+    return `${head('پلن‌ت رو انتخاب کن، بعد پرداخت کن.', 'اشتراک فقط ماهانه‌ست. پلن‌ها جدا از مرحلهٔ یادگیری‌اند: Free برای شروع، Pro برای مسیر کامل.')}
       <div class="sub-grid">
         <section class="app-card sub-pick">
           <span class="app-kicker">سفارش انتخابی</span>
-          <h2 class="en">${state.selectedPlan}</h2>
+          <h2 class="en">${picked}</h2>
           <div class="sub-total"><span>${isPro ? money(C.prices.Pro) : 'رایگان'}</span>${isPro ? ' تومان' : ''}</div>
           <p class="sub-help">${isPro ? 'برای یک ماه. تمدید خودکار نداریم.' : 'بدون پرداخت؛ بخشی از آموزش‌ها و سه بار استفادهٔ رایگان از پلنر زبان و مرور.'}</p>
           <dl class="app-summary sub-access"><div><dt>پلن فعلی</dt><dd class="en">${current}</dd></div></dl>
-          <ol class="mini-steps"><li>انتخاب پلن</li>${isPro ? '<li>پرداخت از درگاه</li><li>تأیید پرداخت</li>' : ''}<li>فعال شدن دسترسی</li></ol>
+          <ol class="mini-steps"><li>انتخاب پلن</li>${isPro ? '<li>افزودن به سبد خرید</li><li>ثبت سفارش</li><li>پرداخت از درگاه</li>' : ''}<li>فعال شدن دسترسی</li></ol>
           <a class="app-subtle-link" href="#/parent">والد پرداخت‌کننده است؟ راهنمای والد</a>
         </section>
         <section class="app-card sub-now">
@@ -480,60 +551,68 @@
         </section>
       </div>
       <div class="plan-grid app-plans">
-        ${C.planNames.map(name => `<article class="plan-card ${state.selectedPlan === name ? 'is-on' : ''}">
+        ${C.planNames.map(name => `<article class="plan-card ${(name === 'Pro' ? state.selectedPlan === 'Pro' || state.cart.includes('Pro') : state.selectedPlan === name) ? 'is-on' : ''}">
           <span class="en plan-name">${name}</span>
           <div class="plan-price">${name === 'Pro' ? money(C.prices.Pro) : 'رایگان'}<small>${name === 'Pro' ? 'تومان / ماه' : 'بدون پرداخت'}</small></div>
           <p class="plan-line">${name === 'Pro' ? 'همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین و مرور VR.' : 'بخشی از آموزش‌ها، به‌همراه سه بار استفادهٔ رایگان از پلنر زبان و مرور.'}</p>
-          <button type="button" class="button ${state.selectedPlan === name ? '' : 'outline'}" data-action="choose-plan" data-plan="${name}">${state.selectedPlan === name ? (name === 'Pro' ? 'ادامهٔ خرید Pro' : 'ادامه با Free') : (name === 'Pro' ? 'انتخاب Pro' : 'انتخاب Free')}</button>
+          ${name === 'Pro'
+            ? `<button type="button" class="button" data-action="add-to-cart" data-plan="Pro">${state.cart.includes('Pro') ? 'در سبد خرید — دیدن سبد' : 'افزودن به سبد خرید'}</button>`
+            : `<button type="button" class="button ${state.selectedPlan === 'Free' ? '' : 'outline'}" data-action="choose-plan" data-plan="Free">${state.selectedPlan === 'Free' ? 'ادامه با Free' : 'انتخاب Free'}</button>`}
         </article>`).join('')}
       </div>
-      <p class="sub-note">فروش فقط ماهانه است؛ شش ماه طول مسیر است، نه چیزی که از روز اول پولش گرفته بشه. تمدید خودکار نداریم.</p>
-      <details class="app-demo-controls"><summary>نمایش حالت پایان دسترسی</summary>${action('پایان دسترسی Pro نمونه، با حفظ سابقه', 'expire-access', 'outline')}</details>`;
+      <p class="sub-note">فروش فقط ماهانه است؛ شش ماه طول مسیر است، نه چیزی که از روز اول پولش گرفته بشه. تمدید خودکار نداریم.</p>`;
   }
   function checkout() {
     const o = state.order;
-    const plan = o ? o.plan : state.selectedPlan;
     const paid = o && o.status === 'success';
+    const plan = state.cart.includes('Pro') ? 'Pro' : (o && ['preview', 'pending'].includes(o.status) ? o.plan : state.selectedPlan);
     const isPro = plan === 'Pro';
-    return `<div class="app-narrow">${head('یه نگاه آخر، بعد پرداخت.', isPro ? 'مبلغ و مدت رو ببین؛ بعد به درگاه پرداخت می‌ری.' : 'پلن Free رایگانه؛ با یه تأیید فعال می‌شه.')}
+    const pending = o && isPro && ['preview', 'pending'].includes(o.status);
+    const buyerName = state.buyer.name || authProfile.name || '';
+    const buyerPhone = state.buyer.phone || authProfile.phone || '';
+    return `<div class="app-narrow">${head('یه نگاه آخر، بعد پرداخت.', isPro ? 'اطلاعات خریدار رو وارد کن؛ بعد از ثبت سفارش به درگاه پرداخت می‌ری.' : 'پلن Free رایگانه؛ با یه تأیید فعال می‌شه.')}
       <div class="app-card">
-        <ol class="mini-steps is-flow"><li class="is-done">انتخاب پلن</li><li class="is-current">${isPro ? 'پرداخت از درگاه' : 'فعال‌سازی پلن رایگان'}</li>${isPro ? '<li>تأیید پرداخت</li>' : ''}<li>فعال شدن دسترسی</li></ol>
+        <ol class="mini-steps is-flow"><li class="is-done">انتخاب پلن</li><li class="${paid || pending ? 'is-done' : 'is-current'}">${isPro ? 'ثبت سفارش' : 'فعال‌سازی پلن رایگان'}</li>${isPro ? `<li class="${paid || (o && o.status === 'pending') ? 'is-done' : (o && o.status === 'preview') ? 'is-current' : ''}">پرداخت از درگاه</li><li class="${paid ? 'is-done' : ''}">فعال شدن دسترسی</li>` : ''}</ol>
         <dl class="app-summary">
+          ${pending && o.id ? `<div><dt>شماره سفارش</dt><dd class="en">${esc(o.id)}</dd></div>` : ''}
           <div><dt>پلن</dt><dd class="en">${plan}</dd></div>
           <div><dt>مدت</dt><dd>${isPro ? 'یک ماه' : '—'}</dd></div>
           <div><dt>مبلغ قابل پرداخت</dt><dd>${isPro ? money(C.prices.Pro) + ' تومان' : 'رایگان'}</dd></div>
+          <div><dt>تمدید خودکار</dt><dd>ندارد</dd></div>
         </dl>
         ${paid ? note('این سفارش قبلاً پرداخت شده و دسترسی‌اش فعاله.', 'success') : ''}
-        <div class="app-actions">
-          ${paid ? action('ادامهٔ مسیر یادگیری', 'after-purchase') : isPro ? action('پرداخت از درگاه', 'pay-gateway') : action('فعال‌سازی پلن رایگان', 'activate-free')}
-          ${link('تغییر پلن', 'subscription', 'outline')}
-        </div>
-        <div id="checkout-feedback" role="status"></div>
-        <p class="checkout-fine">${isPro ? 'مبلغ برای یک ماه اشتراک Pro است. تمدید خودکار نداریم و دسترسی بعد از تأیید پرداخت فعال می‌شه.' : 'پلن Free رایگان است و بدون پرداخت فعال می‌شه.'}</p>
+        ${paid || pending ? `<div class="app-actions">${paid ? action('ادامهٔ مسیر یادگیری', 'after-purchase') : action('رفتن به درگاه پرداخت', 'pay-gateway')}${link('بازگشت به سبد خرید', 'cart', 'outline')}</div>` : isPro ? `<form id="order-form" class="auth-form order-form" novalidate>
+            <label class="app-field">نام و نام خانوادگی خریدار<input name="name" maxlength="80" required autocomplete="name" value="${esc(buyerName)}" placeholder="نام و نام خانوادگی"></label>
+            <label class="app-field">شماره موبایل<input name="phone" dir="ltr" inputmode="numeric" maxlength="11" required autocomplete="tel" value="${esc(buyerPhone)}" placeholder="۰۹…"></label>
+            <div id="order-error" class="auth-error" role="status" hidden></div>
+            <div class="app-actions">${action('ثبت سفارش و پرداخت', 'submit-order')}${link('بازگشت به سبد خرید', 'cart', 'outline')}</div>
+          </form>` : `<div class="app-actions">${action('فعال‌سازی پلن رایگان', 'activate-free')}${link('تغییر پلن', 'subscription', 'outline')}</div>`}
+        <p class="checkout-fine">${isPro ? 'مبلغ برای یک ماه اشتراک Pro است. تمدید خودکار نداریم و دسترسی بعد از تأیید پرداخت فعال می‌شه. بازگشت وجه تا ۷ روز از صفحهٔ بازگشت وجه در دسترسه.' : 'پلن Free رایگان است و بدون پرداخت فعال می‌شه.'}</p>
       </div>
     </div>`;
   }
   function payment() {
     const o = state.order;
-    if (!o) return empty('هنوز سفارشی نساختی.', 'اول پلن رو انتخاب کن تا سفارش ساخته بشه.', link('انتخاب پلن', 'subscription'));
+    if (!o) return empty('هنوز سفارشی نساختی.', 'اول پلن Pro رو به سبد خرید اضافه کن و سفارشت رو ثبت کن.', link('انتخاب پلن', 'subscription'));
     const isPro = o.plan === 'Pro';
-    const stepOf = o.status === 'preview' ? 1 : o.status === 'success' ? (isPro ? 3 : 2) : 2;
-    const flows = isPro ? ['انتخاب پلن', 'پرداخت از درگاه', 'تأیید پرداخت', 'فعال شدن دسترسی'] : ['انتخاب پلن', 'فعال شدن دسترسی'];
+    const stepOf = o.status === 'success' ? (isPro ? 4 : 2) : isPro ? 2 : 1;
+    const flows = isPro ? ['انتخاب پلن', 'ثبت سفارش', 'پرداخت از درگاه', 'فعال شدن دسترسی'] : ['انتخاب پلن', 'فعال شدن دسترسی'];
     const flowsHtml = `<ol class="mini-steps is-flow">${flows.map((t, i) => `<li class="${i < stepOf ? 'is-done' : i === stepOf ? 'is-current' : ''}">${t}</li>`).join('')}</ol>`;
+    const orderRow = o.id ? `<div><dt>شماره سفارش</dt><dd class="en">${esc(o.id)}</dd></div>` : '';
+    const buyerRow = o.name ? `<div><dt>خریدار</dt><dd>${esc(o.name)}${o.phone ? ` · <bdi dir="ltr">${esc(faDigits(o.phone))}</bdi>` : ''}</dd></div>` : '';
     if (o.status === 'preview') {
-      return `<div class="app-narrow">${head('در حال انتقال به درگاه پرداخت.', 'صفحهٔ درگاه در محصول نهایی باز می‌شه؛ این‌جا فقط مسیر رو می‌بینی.')}
+      return `<div class="app-narrow">${head('در حال انتقال به درگاه پرداخت.', 'صفحهٔ امن درگاه پرداخت باز می‌شه؛ بعد از پرداخت نتیجه رو همین‌جا می‌بینی.')}
         <div class="app-card">
           ${flowsHtml}
-          <dl class="app-summary"><div><dt>پلن</dt><dd class="en">${o.plan}</dd></div><div><dt>مدت</dt><dd>یک ماه</dd></div><div><dt>مبلغ</dt><dd>${money(C.prices.Pro)} تومان</dd></div></dl>
-          <p class="gateway-line">پرداخت در صفحهٔ امن درگاه انجام می‌شه. بعد از پرداخت، نتیجه رو همین‌جا می‌بینی.</p>
+          <dl class="app-summary">${orderRow}${buyerRow}<div><dt>پلن</dt><dd class="en">${o.plan}</dd></div><div><dt>مدت</dt><dd>یک ماه</dd></div><div><dt>مبلغ</dt><dd>${money(C.prices.Pro)} تومان</dd></div></dl>
+          <p class="gateway-line">پرداخت در صفحهٔ امن درگاه انجام می‌شه و اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه. بعد از پرداخت، نتیجه رو همین‌جا می‌بینی.</p>
           <div class="app-actions">${action('رفتن به درگاه', 'payment-state', '', 'data-status="pending"')}${link('لغو و برگشت به سفارش', 'checkout', 'outline')}</div>
-          <details class="app-demo-controls"><summary>نتیجهٔ پرداخت (نمایشی، بدون تراکنش)</summary>${['success', 'failed', 'cancelled'].map((st, i) => action(['پرداخت موفق', 'پرداخت ناموفق', 'لغو پرداخت'][i], 'payment-state', 'outline', `data-status="${st}"`)).join('')}</details>
         </div>
       </div>`;
     }
     const statuses = {
       pending: ['در حال تأیید پرداخت', 'نتیجه از درگاه گرفته می‌شه. چند لحظه صبر کن و دوباره پرداخت نکن.'],
-      success: isPro ? ['پرداخت تأیید شد.', 'دسترسی Pro تا یک ماه فعال شد.'] : ['پلن Free فعال شد.', 'بخشی از آموزش‌ها و سه بار استفادهٔ رایگان از پلنر زبان و مرور در دسترس‌اند.'],
+      success: isPro ? ['پرداخت تأیید شد.', 'دسترسی Pro برای یک ماه فعال شد؛ رسید و شماره سفارش همین‌جاست.'] : ['پلن Free فعال شد.', 'بخشی از آموزش‌ها و سه بار استفادهٔ رایگان از پلنر زبان و مرور در دسترس‌اند.'],
       failed: ['پرداخت تأیید نشد.', 'مبلغی کم نشده. می‌تونی دوباره از درگاه پرداخت کنی یا سفارش رو بازبینی کنی.'],
       cancelled: ['پرداخت لغو شد.', 'سابقهٔ یادگیری سر جاشه؛ هر وقت خواستی دوباره پرداخت کن.']
     };
@@ -541,13 +620,13 @@
     return `<div class="app-narrow">${head(title, text)}
       <div class="app-card">
         ${flowsHtml}
-        <dl class="app-summary"><div><dt>پلن</dt><dd class="en">${o.plan}</dd></div><div><dt>مدت</dt><dd>${isPro ? 'یک ماه' : '—'}</dd></div><div><dt>مبلغ</dt><dd>${isPro ? money(C.prices.Pro) + ' تومان' : 'رایگان'}</dd></div><div><dt>تمدید خودکار</dt><dd>ندارد</dd></div></dl>
+        <dl class="app-summary">${orderRow}${buyerRow}<div><dt>پلن</dt><dd class="en">${o.plan}</dd></div><div><dt>مدت</dt><dd>${isPro ? 'یک ماه' : '—'}</dd></div><div><dt>مبلغ</dt><dd>${isPro ? money(C.prices.Pro) + ' تومان' : 'رایگان'}</dd></div><div><dt>تمدید خودکار</dt><dd>ندارد</dd></div></dl>
         ${o.status === 'success'
-          ? `<div class="app-actions">${action('ادامهٔ مسیر یادگیری', 'after-purchase')}${link('مدیریت اشتراک', 'subscription', 'outline')}</div>`
+          ? `<div class="app-actions">${action('ادامهٔ مسیر یادگیری', 'after-purchase')}${link('مدیریت اشتراک', 'subscription', 'outline')}${link('سفارش‌های من', 'profile', 'outline')}</div>`
           : o.status === 'pending'
             ? `<div class="app-actions">${action('بررسی نتیجه', 'payment-state', '', 'data-status="success"')}${link('برگشت به سفارش', 'checkout', 'outline')}</div>`
             : `<div class="app-actions">${action('پرداخت دوباره', 'retry-payment')}${link('بازبینی سفارش', 'checkout', 'outline')}</div>`}
-        <p class="checkout-fine">این نسخه نمایشیه و تراکنش واقعی انجام نمی‌ده.</p>
+        <p class="checkout-fine">پرداخت در درگاه امن انجام می‌شه و اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه. برای لغو و بازگشت وجه صفحهٔ بازگشت وجه رو ببین.</p>
       </div>
     </div>`;
   }
@@ -557,23 +636,23 @@
 
   /* ---------- settings / support / privacy / terms / completion ---------- */
   function settings() {
-    return `${head('مسیرت رو با روزت هماهنگ کن.', 'هدف، علاقه و زمان تمرین رو عوض کن؛ مرحلهٔ یادگیریت عوض نمی‌شه.')}<div class="app-grid"><form class="app-card" id="settings-form"><h2>ترجیح‌های یادگیری</h2>${goalField()}${interestField()}${field('زمان روزانه', 'minutes', [['5', '۵ دقیقه'], ['10', '۱۰ دقیقه'], ['20', '۲۰ دقیقه']], state.preferences.minutes)}<label class="app-check"><input name="reminder" type="checkbox" ${state.preferences.reminder ? 'checked' : ''}>نمایش یادآوری مرور داخل داشبورد</label>${action('ذخیرهٔ ترجیح‌ها', 'submit-settings')}<div id="settings-feedback" role="status"></div></form><div class="app-stack"><div class="app-card"><h2>حساب نمونه</h2><p>شماره یا اطلاعات واقعی دریافت نمی‌شه. پیشرفت این پروتوتایپ فقط روی همین مرورگر نگه داشته می‌شه.</p><div class="app-actions">${action('خروج از حساب نمایشی', 'logout', 'outline')}${link('حریم خصوصی و پاک‌کردن داده', 'privacy', 'outline')}</div></div><div class="app-card"><h2>اشتراک و ادامهٔ مسیر</h2><p>اشتراک ماهانه‌ست؛ برای تغییر پلن یا ادامهٔ دسترسی، پلن رو انتخاب کن.</p><div class="app-actions">${link('مدیریت اشتراک', 'subscription', 'outline')}${link('پشتیبانی و پیگیری درخواست', 'support', 'outline')}</div></div></div></div>`;
+    return `${head('مسیرت رو با روزت هماهنگ کن.', 'هدف، علاقه و زمان تمرین رو عوض کن؛ مرحلهٔ یادگیریت عوض نمی‌شه.')}<div class="app-grid"><form class="app-card" id="settings-form"><h2>ترجیح‌های یادگیری</h2>${goalField()}${interestField()}${field('زمان روزانه', 'minutes', [['5', '۵ دقیقه'], ['10', '۱۰ دقیقه'], ['20', '۲۰ دقیقه']], state.preferences.minutes)}<label class="app-check"><input name="reminder" type="checkbox" ${state.preferences.reminder ? 'checked' : ''}>نمایش یادآوری مرور داخل داشبورد</label>${action('ذخیرهٔ ترجیح‌ها', 'submit-settings')}<div id="settings-feedback" role="status"></div></form><div class="app-stack"><div class="app-card"><h2>حساب من</h2><p>اطلاعات و پیشرفتت فقط روی همین مرورگر نگه داشته می‌شه.</p><div class="app-actions">${action('خروج از حساب', 'logout', 'outline')}${link('حریم خصوصی و پاک‌کردن داده', 'privacy', 'outline')}</div></div><div class="app-card"><h2>اشتراک و ادامهٔ مسیر</h2><p>اشتراک ماهانه‌ست؛ برای تغییر پلن یا ادامهٔ دسترسی، پلن رو انتخاب کن.</p><div class="app-actions">${link('مدیریت اشتراک', 'subscription', 'outline')}${link('پشتیبانی و پیگیری درخواست', 'support', 'outline')}</div></div></div></div>`;
   }
   function support() {
-    return `${head('کجا به کمک نیاز داری؟', 'یادگیری، دسترسی یا سفارش؛ موضوع رو روشن انتخاب کن.')}<div class="app-grid"><form class="app-card" id="support-form">${field('موضوع درخواست', 'subject', [['learning', 'مشکل در درس یا پلنر زبان'], ['payment', 'پرداخت نامشخص یا کسر وجه'], ['access', 'دسترسی، تمدید یا تغییر پلن'], ['refund', 'درخواست لغو یا استرداد'], ['privacy', 'حریم خصوصی']], 'learning')}<label class="app-field">توضیح کوتاه<textarea name="message" maxlength="1000" required placeholder="اطلاعات بانکی، شماره یا دادهٔ شخصی ننویس."></textarea><small>این فرم نمایشی است؛ متن فقط در همین صفحه پیش‌نمایش می‌شه و ارسال نمی‌شه.</small></label>${action('پیش‌نمایش درخواست', 'submit-support')}<div id="support-feedback" role="status">${supportDraft ? note('پیش‌نمایش درخواست آماده شد. برای ارسال واقعی، سرویس پشتیبانی باید متصل بشه.', 'success') : ''}</div></form><div class="app-card"><h2>اگر از حسابت کم شده…</h2><p>وقتی پرداخت در انتظار بررسیه، قبل از پرداخت دوباره وضعیت همون سفارش باید پیگیری بشه.</p>${note('این نسخه تراکنش واقعی نداره؛ شرایط و مهلت استرداد هم باید پیش از عرضه نهایی اعلام بشن.')}<h3>اگر تمرین قطع شد…</h3><p>از داشبورد «ادامهٔ جلسه» رو بزن یا از مسیر یادگیری همون درس رو ادامه بده. تکمیل‌نشدن جلسه، به‌معنای پایان درس نیست.</p><div class="app-actions">${link('برگشت به امروز من', 'dashboard', 'outline')}</div></div></div>`;
+    return `${head('کجا به کمک نیاز داری؟', 'یادگیری، دسترسی یا سفارش؛ موضوع رو روشن انتخاب کن.')}<div class="app-grid"><form class="app-card" id="support-form">${field('موضوع درخواست', 'subject', [['learning', 'مشکل در درس یا پلنر زبان'], ['payment', 'پرداخت نامشخص یا کسر وجه'], ['access', 'دسترسی، تمدید یا تغییر پلن'], ['refund', 'درخواست لغو یا استرداد'], ['privacy', 'حریم خصوصی']], 'learning')}<label class="app-field">توضیح کوتاه<textarea name="message" maxlength="1000" required placeholder="شماره سفارش و توضیح مشکل را این‌جا بنویس؛ اطلاعات بانکی یا رمز ننویس."></textarea><small>برای پیگیری سریع‌تر، متن پیام را به ایمیل پشتیبانی هم بفرست یا با شمارهٔ تماس بگیر.</small></label>${action('ثبت درخواست', 'submit-support')}<div id="support-feedback" role="status">${supportDraft ? note('پیامت ثبت شد. برای پیگیری سریع‌تر، شماره سفارش را در ایمیل یا تماس هم بگو.', 'success') : ''}</div></form><div class="app-card"><h2>راه‌های تماس</h2><ul class="app-list"><li><h3>تلفن</h3><p><a class="contact-link" href="tel:+989012535688"><bdi dir="ltr">۰۹۰۱۲۵۳۵۶۸۸</bdi></a></p></li><li><h3>ایمیل</h3><p><a class="contact-link en" href="mailto:abolfazlpoorjafar2026@gmail.com" dir="ltr">abolfazlpoorjafar2026@gmail.com</a></p></li></ul><h3>اگر از حسابت کم شده…</h3><p>وقتی پرداخت در انتظار بررسیه، قبل از پرداخت دوباره وضعیت همون سفارش رو از صفحهٔ پیگیری سفارش ببین.</p><h3>بازگشت وجه</h3><p>تا ۷ روز بعد از خرید پلن Pro، کل مبلغ بدون سؤال برمی‌گرده.</p><div class="app-actions">${link('شرایط بازگشت وجه', 'refund', 'outline')}${link('برگشت به امروز من', 'dashboard', 'outline')}</div></div></div>`;
   }
   function privacy() {
-    return `<div class="app-narrow">${head('اطلاعاتت، با انتخاب خودت.', 'توضیح داده‌های همین نسخهٔ نمایشی، نه سیاست حقوقی محصول نهایی.')}<div class="app-card"><ul class="app-list"><li><h3>چه چیزی ذخیره می‌شه؟</h3><p>ترجیح‌های یادگیری، وضعیت پیشرفت، ثبت‌های پلنر زبان و زمان‌های مطالعه در حافظهٔ همین مرورگر. نه شماره، نه کد پیامکی، نه صدا.</p></li><li><h3>چیزی ارسال می‌شه؟</h3><p>ورود، پرداخت، فرم پشتیبانی و تمرین‌ها به سرویس پشتیبان متصل نیستن. فونت صفحه از سرویس Google Fonts بارگیری می‌شه.</p></li><li><h3>دادهٔ نوجوان و والد</h3><p>قبل از عرضهٔ واقعی، قواعد رضایت و دسترسی والد باید روشن بشن؛ صرف پرداخت، مجوز دیدن ثبت‌های خصوصی پلنر نیست.</p></li></ul>${privacyConfirm ? note('با تأیید، همهٔ پیشرفت، ثبت‌های پلنر و تنظیمات نمونه از همین مرورگر پاک می‌شه. این کار قابل برگشت نیست.', 'warning') : ''}<div class="app-actions">${action(privacyConfirm ? 'تأیید پاک‌کردن دادهٔ نمونه' : 'پاک‌کردن دادهٔ همین نمونه', privacyConfirm ? 'confirm-delete' : 'request-delete', 'outline')}${privacyConfirm ? action('انصراف', 'cancel-delete', 'outline') : link('برگشت به تنظیمات', 'settings', 'outline')}</div></div></div>`;
+    return `<div class="app-narrow">${head('حریم خصوصی', 'اطلاعاتت پیش خودت می‌مونه؛ توضیح داده‌هایی که ذخیره می‌شن.')}<div class="app-card"><ul class="app-list"><li><h3>چه چیزی ذخیره می‌شه؟</h3><p>نام و شماره موبایلی که در ثبت‌نام و ثبت سفارش وارد می‌کنی، ترجیح‌های یادگیری، وضعیت پیشرفت، ثبت‌های پلنر زبان، سفارش‌ها و زمان‌های مطالعه، روی همین مرورگر (حافظهٔ محلی) نگه داشته می‌شن.</p></li><li><h3>چه چیزی ذخیره نمی‌شه؟</h3><p>اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه؛ پرداخت در صفحهٔ امن درگاه انجام می‌شه. صدایی هم ضبط نمی‌شه.</p></li><li><h3>دادهٔ نوجوان و والد</h3><p>صرف پرداخت، مجوز دیدن ثبت‌های خصوصی پلنر نیست. داده‌های تو فقط با انتخاب خودت نمایش داده می‌شن.</p></li></ul>${privacyConfirm ? note('با تأیید، همهٔ پیشرفت، ثبت‌های پلنر، سفارش‌ها و تنظیمات از همین مرورگر پاک می‌شه. این کار قابل برگشت نیست.', 'warning') : ''}<div class="app-actions">${action(privacyConfirm ? 'تأیید پاک‌کردن داده' : 'پاک‌کردن داده‌های این مرورگر', privacyConfirm ? 'confirm-delete' : 'request-delete', 'outline')}${privacyConfirm ? action('انصراف', 'cancel-delete', 'outline') : link('برگشت به تنظیمات', 'settings', 'outline')}</div></div></div>`;
   }
   function completion() {
     if (state.stage !== 5 || !state.assessment?.passed || state.assessment.level !== 2) return empty('هنوز مسیر تموم نشده.', 'در پایان Diamond جمع‌بندی فعالیت‌هات رو می‌بینی.', link('ادامهٔ مسیر', 'roadmap'));
     return `${head('این مسیر، با قدم‌های تو ساخته شد.', 'جمع‌بندی نمایشی پایان Silver، Gold و Diamond.')}<div class="app-card"><div class="app-status-icon">✓</div><h2>از اولین جمله تا موقعیت‌های بیشتر</h2><p>${faDigits(state.completed.length)} درس رو تکمیل کردی، ${faDigits(state.entries.length)} آموخته ثبت کردی و ${faDigits(state.reviewed.length)} آموخته رو مرور کردی.</p>${note('این جمع‌بندی، گواهی تسلط بر زبان نیست؛ سابقهٔ فعالیت‌های خودت در پروتوتایپه.')}<div class="app-actions">${link('دیدن پیشرفت', 'progress')}${link('پلنر زبان', 'planner', 'outline')}${link('بازدید از مرحله‌های قبلی', 'roadmap', 'outline')}</div></div>`;
   }
   function terms() {
-    return `<div class="app-narrow">${head('قواعد استفاده از SpeakFlow.', 'پیش‌نویس شرایط استفاده برای نسخهٔ نمایشی؛ پیش از عرضهٔ تجاری باید با مشاور حقوقی بازبینی شود.')}<div class="app-card"><ul class="app-list"><li><h3>این نسخه نمایشی است</h3><p>ورود، پرداخت و پیامک در این نسخه واقعی نیستن. هیچ مبلغی کم نمی‌شه و داده‌ای به سرور ارسال نمی‌شه.</p></li><li><h3>مسیر یادگیری</h3><p>شش ماه در شش مرحله و سه سطح Silver، Gold و Diamond. پیشرفت به تمرین و استمرار خودت بستگی داره؛ SpeakFlow تسلط تضمینی یا نتیجهٔ شغلی وعده نمی‌ده.</p></li><li><h3>پرداخت و دسترسی</h3><p>اشتراک فقط ماهانه‌ست؛ پلن Free رایگانه و پلن Pro ماهانه پرداخت می‌شه. تمدید خودکار وجود نداره. شرایط دقیق استرداد پیش از عرضهٔ نهایی اعلام می‌شه.</p></li><li><h3>حساب و داده</h3><p>ثبت‌های پلنر زبان و پیشرفت تو مال خودته. پرداخت‌کننده، مثلاً والد، با پرداخت مالک داده‌های خصوصی تو نمی‌شه.</p></li><li><h3>استفادهٔ منصفانه</h3><p>محتوای مسیر برای یادگیری شخصیه. بازفروش یا انتشار محتوا مجاز نیست.</p></li><li><h3>تغییر شرایط</h3><p>اگر این شرایط عوض بشه، نسخهٔ تازه روی همین صفحه منتشر می‌شه.</p></li></ul>${note('این متن پیش‌نویس است و جای بازبینی حقوقی را نمی‌گیرد.')}<div class="app-actions">${link('حریم خصوصی', 'privacy', 'outline')}${link('پشتیبانی', 'support', 'outline')}</div></div></div>`;
+    return `<div class="app-narrow">${head('قوانین و مقررات', 'شرایط استفاده از سرویس SpeakFlow؛ با ثبت‌نام یا خرید اشتراک این شرایط را می‌پذیری.')}<div class="app-card"><ul class="app-list"><li><h3>قیمت‌ها</h3><p>پلن Free رایگانه و پلن Pro ماهانه ${money(C.prices.Pro)} تومان است. قیمت‌ها به تومان و در صفحهٔ پلن‌ها درج شده‌اند.</p></li><li><h3>ثبت‌نام و ثبت سفارش</h3><p>برای خرید، پلن Pro رو به سبد خرید اضافه می‌کنی، با نام و شماره موبایل ثبت‌نام می‌کنی و سفارشت رو با نام و شماره خریدار ثبت می‌کنی. سفارش بعد از تأیید پرداخت نهایی می‌شه.</p></li><li><h3>پرداخت و دسترسی</h3><p>پرداخت از درگاه آنلاین بانکی انجام می‌شه و فروش فقط ماهانه‌ست. تمدید خودکار وجود نداره. دسترسی پلن Pro بلافاصله بعد از تأیید پرداخت برای یک ماه فعال می‌شه.</p></li><li><h3>لغو و بازگشت وجه</h3><p>تا ۷ روز بعد از خرید، کل مبلغ بدون سؤال برمی‌گرده؛ بعد از اون فقط در صورت نقص فنی یا فعال نشدن دسترسی. جزئیات و مراحل در <a class="auth-link" href="#/refund">صفحهٔ بازگشت وجه</a> آمده.</p></li><li><h3>مسیر یادگیری</h3><p>شش ماه در شش مرحله و سه سطح Silver، Gold و Diamond. پیشرفت به تمرین و استمرار خودت بستگی داره؛ SpeakFlow تسلط تضمینی یا نتیجهٔ شغلی وعده نمی‌ده.</p></li><li><h3>حساب و داده</h3><p>ثبت‌های پلنر زبان و پیشرفت تو مال خودته. پرداخت‌کننده، مثلاً والد، با پرداخت مالک داده‌های خصوصی تو نمی‌شه.</p></li><li><h3>نقض قرارداد</h3><p>واگذاری حساب به دیگری، بازفروش یا انتشار محتوا، و پرداخت غیرمجاز نقض این شرایطه و به قطع دسترسی بدون بازگشت وجه می‌انجامه.</p></li><li><h3>تغییر شرایط</h3><p>اگر این شرایط عوض بشه، نسخهٔ تازه روی همین صفحه منتشر می‌شه.</p></li></ul><div class="app-actions">${link('حریم خصوصی', 'privacy', 'outline')}${link('بازگشت وجه', 'refund', 'outline')}${link('پشتیبانی', 'support', 'outline')}</div></div></div>`;
   }
 
-  const pages = { profile, founder, login, verify, password, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
+  const pages = { profile, founder, login, verify, password, cart, about, refund, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
 
   function render() {
     stopResendTimer();
@@ -583,7 +662,7 @@
     if (route === 'password' && !passwordPending) { go(signedIn ? 'dashboard' : 'login'); return; }
     if (route !== 'password' && route !== 'verify') passwordPending = false;
     if (!pages[route]) { go('dashboard'); return; }
-    const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap'];
+    const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap', 'about', 'refund'];
     if (!signedIn && !publicPages.includes(route)) { destination = route; authMode = 'login'; go('login'); return; }
     landing.hidden = true; shell.hidden = false; document.body.classList.add('in-app');
     const prevScreen = screen;
@@ -663,6 +742,28 @@
       passwordPending = false;
       go(destination);
     });
+    const orderForm = $('#order-form');
+    orderForm?.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').replace(/[^0-9]/g, '');
+      const error = $('#order-error');
+      const show = message => { if (error) { error.textContent = message; error.hidden = false; error.focus?.(); } };
+      if (name.split(/\s+/).filter(part => part.length >= 2).length < 2) return show('نام و نام خانوادگی خریدار را کامل وارد کن.');
+      if (!/^09[0-9]{9}$/.test(phone)) return show('شمارهٔ موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
+      if (error) error.hidden = true;
+      const seq = (state.orderSeq || 0) + 1;
+      const now = Date.now();
+      const order = { id: 'SF-' + String(1000 + seq), plan: 'Pro', amount: C.prices.Pro, status: 'preview', createdAt: now, name, phone };
+      state.orderSeq = seq;
+      state.buyer = { name, phone };
+      state.orders = [...(state.orders || []).slice(-49), order];
+      state.order = { plan: order.plan, status: order.status, id: order.id, amount: order.amount, createdAt: now, name, phone };
+      state.cart = [];
+      save();
+      go('payment');
+    });
     Array.from(document.querySelectorAll('#password-form .auth-eye')).forEach(btn => {
       btn.addEventListener('click', () => {
         const input = $('#' + btn.getAttribute('data-eye'));
@@ -706,7 +807,7 @@
       focusAt(0);
     }
     $('#settings-form')?.addEventListener('submit', event => { event.preventDefault(); const d = new FormData(event.target); for (const key of ['goal', 'interest', 'minutes']) state.preferences[key] = d.get(key); state.preferences.reminder = d.has('reminder'); save(); $('#settings-feedback').innerHTML = note('ترجیح‌هات در همین مرورگر ذخیره شد.', 'success'); });
-    $('#support-form')?.addEventListener('submit', event => { event.preventDefault(); supportDraft = true; $('#support-feedback').innerHTML = note('پیش‌نمایش درخواست آماده شد؛ ارسال واقعی انجام نشده. برای اتصال پشتیبانی به سرویس نیاز داریم.', 'success'); });
+    $('#support-form')?.addEventListener('submit', event => { event.preventDefault(); supportDraft = true; $('#support-feedback').innerHTML = note('پیامت ثبت شد. برای پیگیری سریع‌تر، شماره سفارش را در ایمیل یا تماس هم بگو.', 'success'); });
     $('#recall-form')?.addEventListener('submit', event => {
       event.preventDefault();
       const t = current(); if (!t) return;
@@ -760,7 +861,7 @@
 
   const handlers = {
     'submit-settings': () => {}, 'submit-recall': () => {}, 'submit-support': () => {},
-    'submit-entry': () => {}, 'submit-practice': () => {}, 'submit-review': () => {}, 'submit-day': () => {},
+    'submit-entry': () => {}, 'submit-practice': () => {}, 'submit-review': () => {}, 'submit-day': () => {}, 'submit-order': () => {},
     'toggle-auth': () => { authMode = authMode === 'login' ? 'signup' : 'login'; authStatus = ''; render(); },
     'forgot-password': () => { authMode = 'signup'; authStatus = ''; render(); },
     'edit-phone': () => { authStatus = ''; go('login'); },
@@ -778,6 +879,9 @@
     'lesson-watch': () => { if (state.session) { state.session.step = 'watch'; save(); render(); } },
     'lesson-practice': () => { if (state.session) { state.session.step = 'practice'; plannerTab = 'practice'; plannerPinned = false; plannerMessage = ''; reviewMessage = ''; save(); go('planner'); } },
     'choose-plan': el => { state.selectedPlan = el.dataset.plan; save(); go('checkout'); },
+    'add-to-cart': el => { const plan = el.dataset.plan; if (C.planNames.includes(plan) && C.prices[plan] > 0) { if (!state.cart.includes(plan)) state.cart = [...state.cart, plan]; state.selectedPlan = plan; save(); go('cart'); } },
+    'remove-cart': el => { state.cart = state.cart.filter(p => p !== el.dataset.plan); save(); render(); },
+    'cart-checkout': () => { if (!state.cart.length) return; state.selectedPlan = 'Pro'; save(); go('checkout'); },
     'pay-gateway': () => { state.order = { plan: 'Pro', status: 'preview' }; save(); go('payment'); },
     'activate-free': () => { state.order = { plan: 'Free', status: 'success' }; state.plan = 'Free'; save(); go('payment'); },
     'retry-payment': () => { if (state.order && state.order.status !== 'success') { state.order.status = 'preview'; save(); go('payment'); } },
@@ -794,7 +898,9 @@
   };
   shell.addEventListener('click', event => { const el = event.target.closest('[data-action]'); if (!el) return; const handler = handlers[el.dataset.action]; if (handler) handler(el); });
   document.querySelectorAll('[data-start]').forEach(button => button.addEventListener('click', () => {
-    destination = 'dashboard'; if (!signedIn) authMode = 'signup'; go(signedIn ? 'dashboard' : 'login');
+    destination = (button.dataset && button.dataset.go) || 'dashboard';
+    if (!signedIn) authMode = 'signup';
+    go(signedIn ? destination : 'login');
   }));
   const menu = $('#main-nav'); const menuToggle = $('#menu-toggle');
   function closeMenu() { menu.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); }

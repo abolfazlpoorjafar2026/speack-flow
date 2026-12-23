@@ -55,9 +55,9 @@ test('landing retains brand, slogan and real internal anchors; obsolete dialog r
   for (const file of ['app.js', 'flow.js', 'app.css']) assert.ok(html.includes(file));
 });
 
-test('all twenty-one product routes render; links, actions and IDs resolve', () => {
+test('all twenty-four product routes render; links, actions and IDs resolve', () => {
   const a = setup(); a.signIn();
-  assert.equal(Object.keys(a.pages).length, 21);
+  assert.equal(Object.keys(a.pages).length, 24);
   for (const route of Object.keys(a.pages)) {
     if (route === 'password') a.pending(true);
     a.route(route);
@@ -267,6 +267,80 @@ test('login card with name and password enters the app directly and validates bo
   assert.equal(a.location.hash, '/dashboard');
 });
 
+test('cart and order flow: add Pro to the cart, register the order with buyer name and phone, pay and activate access', () => {
+  const price = C.prices.Pro.toLocaleString('fa-IR');
+  const a = setup(); a.signIn(); a.route('subscription');
+  a.click('add-to-cart', { plan: 'Pro' });
+  assert.deepEqual([...a.state().cart], ['Pro']);
+  assert.equal(a.location.hash, '/cart');
+  a.route('cart');
+  assert.match(a.output(), /class="cart-item"/);
+  assert.ok(a.output().includes(price));
+  a.click('cart-checkout'); a.route('checkout');
+  assert.match(a.output(), /id="order-form"/);
+  const form = a.elements.get('#order-form');
+  form.values = { name: 'سارا', phone: '09361234567' };
+  form.fire('submit', { target: form });
+  assert.match(a.elements.get('#order-error').textContent, /نام و نام خانوادگی/);
+  form.values = { name: 'سارا احمدی', phone: '0936' };
+  form.fire('submit', { target: form });
+  assert.match(a.elements.get('#order-error').textContent, /۰۹/);
+  assert.equal(a.location.hash, '#/checkout');
+  form.values = { name: 'سارا احمدی', phone: '09361234567' };
+  form.fire('submit', { target: form });
+  assert.equal(a.location.hash, '/payment');
+  const o = a.state().order;
+  assert.equal(o.status, 'preview'); assert.equal(o.plan, 'Pro'); assert.equal(o.amount, C.prices.Pro);
+  assert.equal(o.name, 'سارا احمدی'); assert.equal(o.phone, '09361234567');
+  assert.match(o.id, /^SF-[0-9]+$/);
+  assert.equal(a.state().orders.length, 1);
+  assert.deepEqual([...a.state().cart], []);
+  a.route('payment');
+  assert.match(a.output(), /شماره سفارش/);
+  assert.ok(a.output().includes(o.id));
+  a.click('payment-state', { status: 'success' }); a.route('payment');
+  assert.equal(a.state().plan, 'Pro');
+  assert.equal(a.state().order.status, 'success');
+  assert.equal(a.state().orders[0].status, 'success');
+  a.route('profile');
+  assert.match(a.output(), /سفارش‌های من/);
+  assert.match(a.output(), /پرداخت‌شده/);
+});
+
+test('cart starts empty, keeps only Pro and drops it on remove', () => {
+  const a = setup(); a.signIn(); a.route('cart');
+  assert.match(a.output(), /سبد خریدت خالیه/);
+  a.route('subscription'); a.click('add-to-cart', { plan: 'Pro' });
+  a.click('add-to-cart', { plan: 'Pro' });
+  assert.deepEqual([...a.state().cart], ['Pro']);
+  a.route('cart'); a.click('remove-cart', { plan: 'Pro' });
+  assert.deepEqual([...a.state().cart], []);
+  assert.match(a.output(), /سبد خریدت خالیه/);
+  a.route('subscription'); a.click('add-to-cart', { plan: 'Free' });
+  assert.deepEqual([...a.state().cart], []);
+});
+
+test('about and contact page is public with phone, email and seller details; refund page states the 7-day policy and breach terms', () => {
+  const a = setup(); a.route('about');
+  const out = a.output();
+  assert.match(out, /class="app-page-title" tabindex="-1">دربارهٔ ما و تماس با ما</);
+  assert.match(out, /href="tel:\+989012535688"/);
+  assert.match(out, /href="mailto:abolfazlpoorjafar2026@gmail\.com"/);
+  assert.match(out, /ابوالفضل پورجعفر/);
+  assert.match(out, /پلن Free رایگانه و پلن Pro ماهانه/);
+  a.route('refund');
+  const r = a.output();
+  assert.match(r, /۷ روز بازگشت کامل/);
+  assert.match(r, /مراحل درخواست و عودت/);
+  assert.match(r, /نقض قرارداد/);
+  assert.match(r, /ارسال فیزیکی نداره/);
+  a.route('terms');
+  const t = a.output();
+  assert.match(t, /۷ روز/);
+  assert.match(t, /href="#\/refund"/);
+  assert.doesNotMatch(t, /پیش‌نویس|نسخهٔ نمایشی|پیش از عرضه/);
+});
+
 test('lesson walks learn, recall and written practice without any microphone or partner', () => {
   const a = setup(); a.signIn(); a.route('dashboard'); a.click('start', { stage: '0', lesson: '0:student' }); a.route('lesson');
   assert.equal(a.state().session.step, 'learn');
@@ -399,6 +473,19 @@ test('full six-stage prototype walks Silver, Gold and Diamond without inventing 
   assert.equal(C.totalLessons, 12);
   assert.deepEqual(C.levels, ['Silver', 'Gold', 'Diamond']);
   const a = setup(s); a.signIn(); a.route('completion'); assert.match(a.output(), /گواهی تسلط/);
+});
+
+test('cart, buyer and orders restore from storage with sanitising', () => {
+  const s = C.restore({ cart: ['Pro', 'Pro', 'Gold'], buyer: { name: ' سارا ', phone: '09361234567' }, orders: [{ id: 'SF-1001', plan: 'Pro', status: 'success', amount: 1, createdAt: 5, name: 'سارا', phone: '09361234567' }, { id: 'bad', plan: 'Pro', status: 'success' }], order: { id: 'SF-1001', plan: 'Pro', status: 'success', name: 'سارا', phone: '09361234567', createdAt: 5 } });
+  assert.deepEqual(s.cart, ['Pro']);
+  assert.equal(s.buyer.name, 'سارا');
+  assert.equal(s.orders.length, 1);
+  assert.equal(s.orders[0].amount, C.prices.Pro);
+  assert.equal(s.order.id, 'SF-1001');
+  assert.equal(s.order.name, 'سارا');
+  assert.equal(s.orderSeq, 1);
+  const c = C.restore(C.initial());
+  assert.deepEqual(c.cart, []); assert.deepEqual(c.orders, []); assert.equal(c.orderSeq, 0);
 });
 
 test('storage restores only allowed non-personal fields and handles corrupt content', () => {
@@ -652,12 +739,14 @@ test('header keeps the menu and one start button, with sign-in reachable elsewhe
   assert.match(html.slice(html.indexOf('<footer')), /href="#\/login"/, 'sign-in stays reachable from the footer');
   assert.ok(header.includes('<a href="#features">امکانات</a>'), 'امکانات links to the features section');
   assert.ok(header.includes('<a href="#faq">سوالات متداول</a>'), 'سوالات متداول links to the FAQ');
-  assert.ok(header.includes('<a href="#">درباره ما</a>'), 'درباره ما is left empty for now');
+  assert.ok(header.includes('<a href="#/about">درباره ما</a>'), 'درباره ما opens the about and contact page');
   const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
   assert.ok(!footer.includes('footer-social') && !footer.includes('instagram.com') && !footer.includes('t.me/'), 'the Instagram and Telegram links are removed from the footer');
   assert.ok(!footer.includes('footer-bottom') && !footer.includes('footer-note'), 'everything below the footer rule is replaced');
   assert.ok(footer.includes('<span class="footer-copy"><span class="en" dir="ltr">©2026 SpeakFlow</span> تمامی حقوق محفوظ است</span>'), 'the copyright sits on the right of the bottom row');
-  assert.ok(footer.includes('<a href="#/privacy">حریم خصوصی</a><a href="#/terms">قوانین و مقررات</a>'), 'privacy and terms sit on the left of the bottom row');
+  assert.ok(footer.includes('<a href="#/privacy">حریم خصوصی</a><a href="#/terms">قوانین و مقررات</a><a href="#/refund">بازگشت وجه</a>'), 'privacy, terms and refund sit on the left of the bottom row');
+  assert.ok(footer.includes('<a class="footer-contact" href="#/about">دربارهٔ ما و تماس با ما</a>'), 'the contact column links to the about page');
+  assert.ok(footer.includes('href="mailto:abolfazlpoorjafar2026@gmail.com"') && footer.includes('href="tel:+989012535688"'), 'email and phone stay in the footer');
 });
 
 test('learning path shows the winding six-stage roadmap with an interactive panel and the companion tools card', () => {
@@ -697,7 +786,7 @@ test('learning path shows the winding six-stage roadmap with an interactive pane
   const plans = html.slice(html.indexOf('id="plans"'), html.indexOf('id="faq"'));
   assert.match(plans, /class="plan-num" dir="ltr">۱ ٬ ۲۹۰ ٬ ۰۰۰</, 'Pro price is the monthly one and is spaced from its separators');
   assert.doesNotMatch(plans, /<h3|<p[\s>]/, 'the two lines under the price are removed in both plans');
-  assert.match(plans, /data-start>خرید پرو<\/button>/, 'the Pro button starts the purchase');
+  assert.match(plans, /data-start data-go="subscription">خرید پرو<\/button>/, 'the Pro button starts the purchase from the plans page');
   assert.match(plans, /data-start>شروع رایگان<\/button>/, 'the Free button stays a free start');
   assert.ok(plans.includes('رایگان'), 'the free plan is shown');
   for (const item of ['دسترسی به بخشی از آموزش‌ها', 'سه بار استفادهٔ رایگان از پلنر', 'سه بار استفادهٔ رایگان از مرور VR']) assert.ok(plans.includes(item), 'free plan item: ' + item);
@@ -729,12 +818,15 @@ test('subscription page offers only Free and Pro as monthly plans without invent
   const a = setup(); a.signIn(); a.route('subscription');
   const out = a.output();
   assert.equal([...out.matchAll(/class="plan-card /g)].length, 2);
-  assert.equal([...out.matchAll(/data-action="choose-plan"/g)].length, 2);
+  assert.equal([...out.matchAll(/data-action="choose-plan"/g)].length, 1);
+  assert.equal([...out.matchAll(/data-action="add-to-cart"/g)].length, 1);
+  assert.match(out, /افزودن به سبد خرید/);
   assert.match(out, /فقط ماهانه/);
   assert.doesNotMatch(out, /Basic|Medium|سه‌ماهه|سهمیه|تحلیل عمیق|ویژگی ویژه|تمدید خودکار فعال/);
-  a.click('choose-plan', { plan: 'Pro' });
+  a.click('add-to-cart', { plan: 'Pro' });
+  assert.deepEqual([...a.state().cart], ['Pro']);
   assert.equal(a.state().selectedPlan, 'Pro');
-  assert.equal(a.location.hash, '/checkout');
+  assert.equal(a.location.hash, '/cart');
   const b = setup(); b.signIn(); b.route('subscription');
   b.click('choose-plan', { plan: 'Free' });
   assert.equal(b.state().selectedPlan, 'Free');
