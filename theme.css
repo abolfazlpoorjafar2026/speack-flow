@@ -2937,9 +2937,9 @@ body:not(.in-app) .hero-sub-m{display:none}
   body:not(.in-app) .hero{padding:26px 0 34px}
   body:not(.in-app) .hero-grid{gap:30px}
   body:not(.in-app) .hero-copy{justify-self:center;width:min(100%,520px);max-width:100%;margin-inline:auto}
-  body:not(.in-app) .hero h1{text-align:center;font-size:clamp(36px,10.3vw,48px);line-height:1.38;letter-spacing:-2.4px;margin:2px 0 14px;-webkit-text-stroke:.5px currentColor}
+  body:not(.in-app) .hero h1{text-align:center;font-size:clamp(36px,10.5vw,48px);line-height:1.38;letter-spacing:-2.6px;margin:2px 0 18px;-webkit-text-stroke:.5px currentColor}
   body:not(.in-app) .hero-copy>p{white-space:nowrap;text-align:center;max-width:100%;font-size:min(4.95vw,28px);line-height:1.7;letter-spacing:-.3px;word-spacing:0;margin-inline:auto}
-  body:not(.in-app) .hero-actions{justify-content:center;margin-top:24px}
+  body:not(.in-app) .hero-actions{justify-content:center;margin-top:20px}
   body:not(.in-app) .hero-actions .button,
   body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){min-height:54px;padding:0 26px;font-size:18px;font-weight:900;border-radius:999px;line-height:1.4}
   body:not(.in-app) .hero-actions .button{gap:0;justify-content:center}
@@ -2996,7 +2996,7 @@ body:not(.in-app) .hero-sub-m{display:none}
   .pl-ico{width:13px;height:13px}
 }
 @media(max-width:360px){
-  body:not(.in-app) .hero h1{font-size:clamp(32px,10.2vw,40px);letter-spacing:-2.2px}
+  body:not(.in-app) .hero h1{font-size:clamp(32px,10.4vw,40px);letter-spacing:-2.4px}
   body:not(.in-app) .hero-copy>p{font-size:min(4.9vw,20px)}
   body:not(.in-app) .hero-actions .button,
   body:not(.in-app) .hero-actions .button[data-start]:not(.header-action){font-size:17px;min-height:52px}
