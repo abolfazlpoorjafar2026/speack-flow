@@ -391,8 +391,13 @@ test('every product page has its own visual identity and accessible heading', ()
       assert.doesNotMatch(a.output(), /undefined|null/);
       continue;
     }
-    assert.match(a.output(), /class="page-caption"/);
+    if (route === 'dashboard') {
+      assert.doesNotMatch(a.output(), /class="page-caption"|class="page-english"|class="app-kicker"/);
+    } else {
+      assert.match(a.output(), /class="page-caption"/);
+    }
     assert.match(a.output(), /class="app-page-title" tabindex="-1"/);
+    assert.doesNotMatch(a.output(), /class="app-topline"|class="sidebar-bottom"|class="product-footer"|class="sidebar-caption"/);
     assert.doesNotMatch(a.output(), /buddy\.svg|buddy-scene|page-emblem/);
     assert.match(a.output(), /class="ui-icon"/);
     assert.doesNotMatch(a.output(), /undefined|null/);
@@ -411,21 +416,21 @@ test('dashboard shows progress, the Silver to Diamond path and review state from
   assert.match(out, /۲ از ۱۲ درس/);
   assert.match(out, /class="review-ladder"/);
   assert.equal([...out.matchAll(/class="ladder-dot"/g)].length, 6);
-  assert.match(out, /class="strength-split"/);
-  assert.match(out, /class="dash-back"/);
-  assert.match(out, /بار استفادهٔ رایگان/);
+  assert.doesNotMatch(out, /class="strength-split"|class="dash-back"|class="back-chip"/);
+  assert.doesNotMatch(out, /class="page-caption"|class="page-english"|class="app-kicker"|class="app-topline"|class="sidebar-bottom"|class="product-footer"/);
+  assert.doesNotMatch(out, /بار استفادهٔ رایگان|وقتشه چیزی|برگشت به مرحله‌های قبلی|آموخته‌ها و وضعیت مرور|نسخهٔ نمایشی/);
   assert.doesNotMatch(out, /buddy|mascot|پارتنر|۹ ?ماه|سفر نُه/);
 });
 
-test('dashboard offers a way back to earlier stages once the learner reaches Gold', () => {
+test('dashboard has no header, top line, extra captions or bottom words', () => {
   const s = C.initial(); s.stage = 2; s.plan = 'Pro';
   const a = setup(s); a.signIn(); a.route('dashboard');
   const out = a.output();
-  assert.match(out, /class="back-chip" data-action="open-stage" data-stage="0">مرحلهٔ ۱ · گرامر پایه/);
-  assert.match(out, /class="back-chip" data-action="open-stage" data-stage="1">مرحلهٔ ۲ · اصطلاحات/);
-  assert.doesNotMatch(out, /class="back-chip"[^>]*data-stage="2"/);
-  a.click('open-stage', { stage: '0' });
-  assert.equal(a.location.hash, '/roadmap');
+  assert.doesNotMatch(out, /class="back-chip"|class="dash-back"|class="dash-strength"|class="app-kicker"/);
+  assert.doesNotMatch(out, /class="sidebar-caption"|class="sidebar-bottom"|class="app-topline"|class="product-footer"/);
+  assert.doesNotMatch(out, /برگشت به مرحله‌های قبلی|آموخته‌ها و وضعیت مرور|بازگشت به لندینگ|نسخهٔ نمایشی|زبان رو جوری که واقعا هست یادبگیر\./);
+  assert.match(out, /class="dash-review"/);
+  assert.match(out, /class="review-ladder"/);
 });
 
 test('visual system covers desktop, small screens, reduced motion and print', () => {

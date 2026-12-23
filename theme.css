@@ -2832,3 +2832,11 @@ body.in-app .auth-page .verify-pair{display:inline-flex;align-items:center;gap:6
   body.in-app .auth-page .verify-links{flex-direction:column;gap:8px}
   body.in-app .auth-page .verify-bar{display:none}
 }
+
+/* داشبورد و پنل: هدر سایت مخفی، بدون ردیف بالا و فوتر؛ چیدمان تمام‌قد */
+body.in-app .header{display:none}
+body.in-app .app-layout{min-height:100dvh}
+body.in-app .app-sidebar{top:22px;min-height:calc(100dvh - 44px)}
+@media(max-width:760px){
+  body.in-app .app-layout{min-height:0}
+}

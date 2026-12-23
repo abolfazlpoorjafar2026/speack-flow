@@ -53,7 +53,10 @@
   const note = (text, cls = '') => `<div class="app-note ${cls}">${text}</div>`;
   const head = (title, subtitle = '', extra = '') => {
     const [number, label, english, symbol] = visualGroups[screen] || ['18', 'فضای خودت', 'YOUR FLOW', 'profile'];
-    return `<div class="page-head"><div class="page-heading-copy"><div class="page-caption"><span class="page-number en">${number}</span><span>${label}</span></div><h1 class="app-page-title" tabindex="-1">${title}</h1><p>${subtitle}</p><span class="page-english en">${english}</span></div>${extra}</div>`;
+    const bare = screen === 'dashboard';
+    const caption = bare ? '' : `<div class="page-caption"><span class="page-number en">${number}</span><span>${label}</span></div>`;
+    const englishLine = bare ? '' : `<span class="page-english en">${english}</span>`;
+    return `<div class="page-head"><div class="page-heading-copy">${caption}<h1 class="app-page-title" tabindex="-1">${title}</h1><p>${subtitle}</p>${englishLine}</div>${extra}</div>`;
   };
   const empty = (title, text, button = '') => `<div class="app-empty"><span class="empty-symbol" aria-hidden="true">◎</span><h2>${title}</h2><p>${text}</p>${button}</div>`;
   const levelName = i => C.levelName(i);
@@ -177,7 +180,6 @@
     return `${head(count ? 'خوش برگشتی؛ از همین‌جا ادامه بده.' : 'سلام، به مسیر یادگیری خوش اومدی.', 'یه قدم کوچک، بعد یه فرصت برای استفاده از چیزی که یاد گرفتی.')}
       <section class="dash-hero">
         <div class="dash-hero-copy">
-          <span class="app-kicker">${levelName(state.stage)} · ${stageLabel(state.stage)} از ۶</span>
           <h2>${state.session ? 'جلسه‌ات نیمه‌تموم مونده.' : locked ? 'ادامهٔ مسیر با اشتراک Pro' : next ? esc(next.title) : C.levelDone(state, C.levelOf(state.stage)) ? 'ارزیابی پایان ' + C.levels[C.levelOf(state.stage)] + ' منتظرته.' : 'مرحله‌های این سطح رو دوباره مرور کن.'}</h2>
           <p>${state.session ? 'چیزی پاک نشده؛ از همون قدم ادامه بده.' : locked ? 'مرحله‌های بعدی مسیر یادگیری با اشتراک Pro باز می‌شن.' : next ? esc(next.context) : 'می‌تونی محتوای مرحله‌های قبلی رو دوباره تمرین کنی.'}</p>
           <div class="app-actions">${state.session ? action('ادامهٔ جلسه', 'resume') : locked ? link('دیدن اشتراک Pro', 'subscription') : next ? action('شروع درس کوتاه', 'start', '', `data-lesson="${next.id}" data-stage="${next.stage}"`) : link('دیدن مسیر یادگیری', 'roadmap')}${link('دیدن کل مسیر', 'roadmap', 'outline')}</div>
@@ -207,7 +209,7 @@
       </section>
       <div class="dash-review">
         <div class="dash-review-head">
-          <div><span class="app-kicker">پلنر زبان</span><h2>${due.length ? 'امروز نوبت مرورته.' : state.entries.length ? 'مرورها برای نوبت بعد آماده‌ان.' : 'با اولین درس، پلنر زبان پر می‌شه.'}</h2></div>
+          <div><h2>${due.length ? 'امروز نوبت مرورته.' : state.entries.length ? 'مرورها برای نوبت بعد آماده‌ان.' : 'با اولین درس، پلنر زبان پر می‌شه.'}</h2></div>
           ${link('رفتن به پلنر', 'planner', 'outline')}
         </div>
         ${reviewLadder(state.entries.length ? C.stepOf(state, state.entries[0].id) : -1)}
@@ -217,16 +219,7 @@
           <div><dt>هدف فردا</dt><dd>${state.goal ? esc(state.goal) : 'هنوز ثبت نشده'}</dd></div>
         </dl>
       </div>
-      <section class="dash-strength">
-        <h2>آموخته‌ها و وضعیت مرور</h2>
-        ${strengthSplit()}
-      </section>
-      <section class="dash-back">
-        <div><h2>برگشت به مرحله‌های قبلی</h2><p>هر وقت خواستی، محتوای مرحله‌های قبل برای مرور و تقویت در دسترسه.</p></div>
-        <div class="back-links">${state.stage > 0 ? C.stages.slice(0, state.stage).map((st, i) => `<button type="button" class="back-chip" data-action="open-stage" data-stage="${i}">${stageLabel(i)} · ${esc(st.title)}</button>`).join('') : '<span class="back-empty">الان توی مرحلهٔ اول Silver هستی؛ مرحلهٔ قبلی نداری.</span>'}</div>
-      </section>
-      ${state.plan === 'Free' ? note(`در پلن Free ${faDigits(state.freeUses)} بار استفادهٔ رایگان از پلنر زبان و مرور برات مونده.`) : note('پلن Pro فعاله؛ همهٔ آموزش‌ها، پلنر زبان و مرور در دسترس‌اند.', 'success')}
-      ${due.length && state.preferences.reminder ? note('وقتشه چیزی که یاد گرفتی رو دوباره به کار ببری؛ مرورهای سررسیدشده در پلنر زبان منتظرن.') : ''}`;
+`;
   }
 
   /* ---------- roadmap ---------- */
@@ -577,7 +570,7 @@
     if (authLayout) document.body.classList.add('auth-screen'); else document.body.classList.remove('auth-screen');
     const content = pageContent.includes('app-page-title') ? pageContent : head(labels[route], 'قدم بعدی رو از همین‌جا انتخاب کن.') + pageContent;
     if (authLayout) { shell.innerHTML = `<div class="auth-shell">${pageContent}</div>`; if (route === 'verify') startResendTimer(); window.scrollTo(0, 0); bindForms(); return; }
-    shell.innerHTML = `<div class="app-layout"><aside class="app-sidebar"><div class="sidebar-caption"><span class="sidebar-monogram en" aria-hidden="true">sf.</span><span>فضای یادگیری تو<small class="en">LET'S GET TALKING</small></span></div>${navItems.map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}<div class="sidebar-bottom"><b>${levelName(state.stage)} · ${state.plan === 'Pro' ? 'Pro' : 'Free'}</b><p>زبان رو جوری که واقعا هست یادبگیر.</p><a class="app-subtle-link" href="#">بازگشت به لندینگ</a></div></aside><main class="app-workspace" id="app-main"><div class="app-topline"><span>SpeakFlow / ${labels[route]}</span><span class="pill">نسخهٔ نمایشی · بدون تراکنش واقعی</span></div>${content}<footer class="product-footer"><strong>SpeakFlow · هر قدم، یه فرصت برای گفتن</strong><div><a href="#/roadmap">مسیر یادگیری</a><a href="#/planner">پلنر</a><a href="#/profile">پروفایل من</a><a href="#/founder">بنیان‌گذار</a><a href="#/support">پشتیبانی</a></div></footer></main></div><nav class="app-footer-nav" aria-label="منوی فضای یادگیری">${navItems.filter(([r]) => ['dashboard', 'roadmap', 'planner', 'progress', 'settings'].includes(r)).map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</nav>`;
+    shell.innerHTML = `<div class="app-layout"><aside class="app-sidebar">${navItems.map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</aside><main class="app-workspace" id="app-main">${content}</main></div><nav class="app-footer-nav" aria-label="منوی فضای یادگیری">${navItems.filter(([r]) => ['dashboard', 'roadmap', 'planner', 'progress', 'settings'].includes(r)).map(([r, t]) => `<a href="#/${r}" ${r === route ? 'aria-current="page"' : ''}><span class="nav-icon">${icon(r)}</span>${t}</a>`).join('')}</nav>`;
     shell.querySelector('.app-page-title')?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
     bindForms();
