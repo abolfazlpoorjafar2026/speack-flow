@@ -555,12 +555,12 @@
           <div><dt>مدت</dt><dd>یک ماه</dd></div>
           <div><dt>جمع سبد</dt><dd>${money(total)} تومان</dd></div>
         </dl>
-        <div class="app-actions">${action('ادامه و ثبت سفارش', 'cart-checkout')}${link('ادامهٔ خرید', 'subscription', 'outline')}</div>
+        <div class="app-actions">${action('ادامه و ثبت سفارش', 'cart-checkout', '')}${link('ادامهٔ خرید', 'subscription', 'outline')}</div>
         <p class="checkout-fine">تمدید خودکار نداریم و بازگشت وجه تا ۷ روز از صفحهٔ بازگشت وجه در دسترسه.</p>
       </div>` : empty('سبد خریدت خالیه.', 'پلن Pro رو از صفحهٔ پلن‌ها انتخاب کن تا به سبد خرید اضافه بشه.', link('دیدن پلن‌ها', 'subscription'))}
       <section class="app-card cart-steps">
         <h2>مراحل خرید</h2>
-        <ol class="mini-steps"><li>انتخاب پلن Pro</li><li>افزودن به سبد خرید</li><li>ثبت‌نام و ثبت سفارش با نام و شماره</li><li>پرداخت با کیف پول بله</li><li>فعال شدن دسترسی</li></ol>
+        <ol class="mini-steps"><li>انتخاب پلن Pro</li><li>ثبت سفارش با نام و شماره</li><li>پرداخت با کیف پول بله</li><li>فعال شدن دسترسی</li></ol>
         <p class="checkout-fine">پرداخت با کیف پول بله انجام می‌شه، اطلاعات کارت بانکی روی سایت ذخیره نمی‌شه و تمدید خودکار نداریم.</p>
       </section>`;
   }
@@ -618,7 +618,7 @@
           <div class="sub-total"><span>${isPro ? money(C.prices.Pro) : 'رایگان'}</span>${isPro ? ' تومان' : ''}</div>
           <p class="sub-help">${isPro ? 'برای یک ماه. تمدید خودکار نداریم.' : 'بدون پرداخت؛ بخشی از آموزش‌ها و سه بار استفادهٔ رایگان از پلنر زبان و مرور.'}</p>
           <dl class="app-summary sub-access"><div><dt>پلن فعلی</dt><dd class="en">${current}</dd></div></dl>
-          <ol class="mini-steps"><li>انتخاب پلن</li>${isPro ? '<li>افزودن به سبد خرید</li><li>ثبت سفارش</li><li>پرداخت با کیف پول بله</li>' : ''}<li>فعال شدن دسترسی</li></ol>
+          <ol class="mini-steps"><li>انتخاب پلن</li>${isPro ? '<li>ثبت سفارش با نام و شماره</li><li>پرداخت با کیف پول بله</li>' : ''}<li>فعال شدن دسترسی</li></ol>
           <a class="app-subtle-link" href="#/parent">والد پرداخت‌کننده است؟ راهنمای والد</a>
         </section>
         <section class="app-card sub-now">
@@ -636,7 +636,7 @@
           <div class="plan-price">${name === 'Pro' ? money(C.prices.Pro) : 'رایگان'}<small>${name === 'Pro' ? 'تومان / ماه' : 'بدون پرداخت'}</small></div>
           <p class="plan-line">${name === 'Pro' ? 'همهٔ آموزش‌های شش مرحله، پلنر زبان، تمرین و مرور VR.' : 'بخشی از آموزش‌ها، به‌همراه سه بار استفادهٔ رایگان از پلنر زبان و مرور.'}</p>
           ${name === 'Pro'
-            ? `<button type="button" class="button" data-action="add-to-cart" data-plan="Pro">${state.cart.includes('Pro') ? 'در سبد خرید — دیدن سبد' : 'افزودن به سبد خرید'}</button>`
+            ? `<button type="button" class="button" data-action="add-to-cart" data-plan="Pro">${state.cart.includes('Pro') ? 'ادامهٔ ثبت سفارش' : 'خرید Pro'}</button>`
             : `<button type="button" class="button ${state.selectedPlan === 'Free' ? '' : 'outline'}" data-action="choose-plan" data-plan="Free">${state.selectedPlan === 'Free' ? 'ادامه با Free' : 'انتخاب Free'}</button>`}
         </article>`).join('')}
       </div>
@@ -650,7 +650,7 @@
     const pending = o && isPro && ['preview', 'pending'].includes(o.status);
     const buyerName = state.buyer.name || authProfile.name || '';
     const buyerPhone = state.buyer.phone || authProfile.phone || '';
-    return `<div class="app-narrow">${head('یه نگاه آخر، بعد پرداخت.', isPro ? 'اطلاعات خریدار رو وارد کن؛ بعد از ثبت سفارش، پرداخت رو در بله با کیف پول انجام می‌دی.' : 'پلن Free رایگانه؛ با یه تأیید فعال می‌شه.')}
+    return `<div class="app-narrow">${head('فقط یه قدم تا پرداخت.', isPro ? 'نام و شماره‌ات رو بنویس و دکمه رو بزن؛ بعد مستقیم می‌ری به پرداخت با کیف پول بله.' : 'پلن Free رایگانه؛ با یه تأیید فعال می‌شه.')}
       <div class="app-card">
         <ol class="mini-steps is-flow"><li class="is-done">انتخاب پلن</li><li class="${paid || pending ? 'is-done' : 'is-current'}">${isPro ? 'ثبت سفارش' : 'فعال‌سازی پلن رایگان'}</li>${isPro ? `<li class="${paid || (o && o.status === 'pending') ? 'is-done' : (o && o.status === 'preview') ? 'is-current' : ''}">پرداخت با کیف پول بله</li><li class="${paid ? 'is-done' : ''}">فعال شدن دسترسی</li>` : ''}</ol>
         <dl class="app-summary">
@@ -665,7 +665,7 @@
             <label class="app-field">نام و نام خانوادگی خریدار<input name="name" maxlength="80" required autocomplete="name" value="${esc(buyerName)}" placeholder="نام و نام خانوادگی"></label>
             <label class="app-field">شماره موبایل<input name="phone" dir="ltr" inputmode="numeric" maxlength="11" required autocomplete="tel" value="${esc(buyerPhone)}" placeholder="۰۹…"></label>
             <div id="order-error" class="auth-error" role="status" hidden></div>
-            <div class="app-actions">${action('ثبت سفارش و پرداخت', 'submit-order')}${link('بازگشت به سبد خرید', 'cart', 'outline')}</div>
+            <div class="app-actions">${action('ثبت سفارش و رفتن به پرداخت', 'submit-order')}${link('بازگشت به پلن‌ها', 'subscription', 'outline')}</div>
           </form>` : `<div class="app-actions">${action('فعال‌سازی پلن رایگان', 'activate-free')}${link('تغییر پلن', 'subscription', 'outline')}</div>`}
         <p class="checkout-fine">${isPro ? 'مبلغ برای یک ماه اشتراک Pro است. تمدید خودکار نداریم و پرداخت با کیف پول بله انجام می‌شه؛ دسترسی بعد از تأیید پرداخت فعال می‌شه. بازگشت وجه تا ۷ روز از صفحهٔ بازگشت وجه در دسترسه.' : 'پلن Free رایگان است و بدون پرداخت فعال می‌شه.'}</p>
       </div>
@@ -688,15 +688,15 @@
           ${flowsHtml}
           <dl class="app-summary">${summary}</dl>
           <ol class="bale-steps">
-            <li>دکمهٔ «پرداخت با کیف پول بله» رو بزن تا بات در بله باز بشه.</li>
-            <li>در گفتگوی بات، صورتحساب همین سفارش رو ببین و با کیف پول بله پرداخت کن.</li>
-            <li>به این صفحه برگرد؛ نتیجه خودکار بررسی میشه و دسترسی فعال میشه.</li>
+            <li>دکمهٔ زرد «پرداخت با کیف پول بله» رو بزن تا بله باز بشه.</li>
+            <li>توی بله، مبلغ همین سفارش رو با کیف پول بله پرداخت کن.</li>
+            <li>به همین صفحه برگرد؛ دسترسی Pro خودکار فعال می‌شه.</li>
           </ol>
           ${payUrl
-            ? `<div class="app-actions"><a class="button bale-pay" href="${esc(payUrl)}" target="_blank" rel="noopener">پرداخت با کیف پول بله</a>${action('بررسی پرداخت', 'check-bale-payment', 'outline')}</div>`
-            : `<div class="app-actions">${action('بررسی پرداخت', 'check-bale-payment', 'outline')}${action('ثبت دوبارهٔ سفارش', 'retry-payment', 'outline')}</div>`}
-          <p id="bale-status" class="checkout-fine" role="status" aria-live="polite">بعد از پرداخت در بله، همین صفحه وضعیت رو خودکار بررسی می‌کنه. می‌تونی «بررسی پرداخت» رو هم بزنی.</p>
-          <div class="app-actions">${link('لغو و برگشت به سفارش', 'checkout', 'outline')}</div>
+            ? `<div class="app-actions"><a class="button bale-pay" href="${esc(payUrl)}" target="_blank" rel="noopener">پرداخت با کیف پول بله</a></div>`
+            : ''}
+          <p id="bale-status" class="checkout-fine" role="status" aria-live="polite">بعد از پرداخت، همین صفحه وضعیت رو خودکار چک می‌کنه.</p>
+          <div class="app-actions bale-extra">${action('پرداخت کردم؛ بررسی وضعیت', 'check-bale-payment', 'outline')}${payUrl ? '' : action('ثبت دوبارهٔ سفارش', 'retry-payment', 'outline')}${link('ویرایش سفارش', 'checkout', 'outline')}</div>
         </div>
       </div>`;
     }
@@ -1011,7 +1011,7 @@
     'lesson-watch': () => { if (state.session) { state.session.step = 'watch'; save(); render(); } },
     'lesson-practice': () => { if (state.session) { state.session.step = 'practice'; plannerTab = 'practice'; plannerPinned = false; plannerMessage = ''; reviewMessage = ''; save(); go('planner'); } },
     'choose-plan': el => { state.selectedPlan = el.dataset.plan; save(); go('checkout'); },
-    'add-to-cart': el => { const plan = el.dataset.plan; if (C.planNames.includes(plan) && C.prices[plan] > 0) { if (!state.cart.includes(plan)) state.cart = [...state.cart, plan]; state.selectedPlan = plan; save(); go('cart'); } },
+    'add-to-cart': el => { const plan = el.dataset.plan; if (C.planNames.includes(plan) && C.prices[plan] > 0) { if (!state.cart.includes(plan)) state.cart = [...state.cart, plan]; state.selectedPlan = plan; save(); go('checkout'); } },
     'remove-cart': el => { state.cart = state.cart.filter(p => p !== el.dataset.plan); save(); render(); },
     'cart-checkout': () => { if (!state.cart.length) return; state.selectedPlan = 'Pro'; save(); go('checkout'); },
     'activate-free': () => { state.order = { plan: 'Free', status: 'success' }; state.plan = 'Free'; save(); go('payment'); },

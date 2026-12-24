@@ -205,7 +205,7 @@ body:not(.in-app) .header-action:hover{background:#f4c542;color:#0E3259;transfor
     0 22px 44px -26px rgba(0,0,0,.9),
     0 3px 0 rgba(0,0,0,.22)
 }
-.app-sidebar>a{color:var(--sf-text-2);font-size:13.5px}
+.app-sidebar>a{color:var(--sf-text-2)}
 .app-sidebar>a:hover{background:rgba(255,255,255,.07);color:var(--sf-text);box-shadow:none;border-color:var(--sf-line)}
 .app-sidebar>a[aria-current=page]{background:var(--sf-accent);color:#0E3259}
 .sidebar-bottom{background:rgba(255,255,255,.05);border-color:var(--sf-line)}
@@ -3032,6 +3032,53 @@ body:not(.in-app) .hero-sub-m{display:none}
 .bale-pay{text-decoration:none}
 @media(max-width:760px){
   .bale-steps li{font-size:13.5px;padding:9px 42px 9px 12px}
+}
+
+/* ============================================================
+   داشبورد: فونت کمی درشت‌تر، اندازه‌های متناسب، تراز راست‌چین،
+   دکمه‌های اقدام زرد و مسیر خرید ساده‌تر
+   ============================================================ */
+#product-app[data-screen="dashboard"] .page-head h1{font-size:clamp(30px,3vw,40px)}
+#product-app[data-screen="dashboard"] .page-head p{font-size:17px;line-height:1.95}
+#product-app[data-screen="dashboard"] .dash-hero h2{font-size:29px;line-height:1.45}
+#product-app[data-screen="dashboard"] .dash-hero p{font-size:16.5px;line-height:2.05;max-width:560px}
+#product-app[data-screen="dashboard"] .dash-stat .stat-value{font-size:28px}
+#product-app[data-screen="dashboard"] .dash-stat .stat-label{font-size:14px;line-height:1.7}
+#product-app[data-screen="dashboard"] .dash-stat{text-align:right}
+#product-app[data-screen="dashboard"] .path-stop{text-align:right}
+#product-app[data-screen="dashboard"] .path-name{font-size:21px;text-align:right}
+#product-app[data-screen="dashboard"] .path-months{font-size:13px;text-align:right}
+#product-app[data-screen="dashboard"] .path-count{font-size:13.5px;text-align:right}
+#product-app[data-screen="dashboard"] .path-here{font-size:11.5px;left:auto;inset-inline-start:14px}
+#product-app[data-screen="dashboard"] .dash-review-head h2{font-size:23px}
+#product-app[data-screen="dashboard"] .dash-review-note{font-size:15px;line-height:1.95}
+#product-app[data-screen="dashboard"] .app-summary dt{font-size:15px}
+#product-app[data-screen="dashboard"] .app-summary dd{font-size:19px}
+#product-app[data-screen="dashboard"] .review-ladder small{font-size:12px}
+#product-app[data-screen="dashboard"] .app-actions .button,
+#product-app[data-screen="dashboard"] .dash-review-head .button{
+  background:var(--sf-accent)!important;color:#0E3259!important;border:0!important;
+  box-shadow:0 4px 0 rgba(0,0,0,.28)!important
+}
+#product-app[data-screen="dashboard"] .app-actions .button:hover,
+#product-app[data-screen="dashboard"] .dash-review-head .button:hover{background:#ffd35c!important;color:#0E3259!important}
+.bale-extra{margin-top:12px}
+@media(max-width:760px){
+  #product-app[data-screen="dashboard"] .page-head h1{font-size:29px}
+  #product-app[data-screen="dashboard"] .page-head p{font-size:15.5px}
+  #product-app[data-screen="dashboard"] .dash-hero h2{font-size:24px}
+  #product-app[data-screen="dashboard"] .dash-hero p{font-size:15.5px}
+  #product-app[data-screen="dashboard"] .dash-stat .stat-value{font-size:23px}
+  #product-app[data-screen="dashboard"] .dash-stat .stat-label{font-size:13px}
+  #product-app[data-screen="dashboard"] .path-name{font-size:21px}
+  #product-app[data-screen="dashboard"] .path-months{font-size:13px}
+  #product-app[data-screen="dashboard"] .path-count{font-size:13.5px}
+  #product-app[data-screen="dashboard"] .path-here{font-size:11px}
+  #product-app[data-screen="dashboard"] .dash-review-head h2{font-size:20px}
+  #product-app[data-screen="dashboard"] .dash-review-note{font-size:14.5px}
+  #product-app[data-screen="dashboard"] .app-summary dt{font-size:14.5px}
+  #product-app[data-screen="dashboard"] .app-summary dd{font-size:18px}
+  #product-app[data-screen="dashboard"] .review-ladder small{font-size:11px}
 }
 /* ============================================================
    صفحهٔ «درباره ما»: بدون نوار کناری، متن‌ها تراز و متناسب، تیترها راست‌چین،
