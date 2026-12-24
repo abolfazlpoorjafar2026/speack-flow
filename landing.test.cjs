@@ -61,9 +61,9 @@ test('landing retains brand, slogan and real internal anchors; obsolete dialog r
   for (const file of ['app.js', 'flow.js', 'app.css']) assert.ok(html.includes(file));
 });
 
-test('all twenty-four product routes render; links, actions and IDs resolve', () => {
+test('all twenty-three product routes render; links, actions and IDs resolve', () => {
   const a = setup(); a.signIn();
-  assert.equal(Object.keys(a.pages).length, 24);
+  assert.equal(Object.keys(a.pages).length, 23);
   for (const route of Object.keys(a.pages)) {
     if (route === 'password') a.pending(true);
     a.route(route);
@@ -1464,6 +1464,12 @@ test('landing CTAs switch to «ورود به پنل» once the user is signed in
   assert.ok(a.starts.every(b => b.textContent === 'ورود به پنل'), 'signed-in users see the panel label on every CTA');
   a.starts[0].fire('click');
   assert.equal(a.location.hash, '/dashboard');
+});
+
+test('the founder page and its nav option are removed', () => {
+  assert.doesNotMatch(appSource, /founder/i, 'no founder page, icon, label or nav item remains in app.js');
+  assert.doesNotMatch(html, /#\/founder/, 'the landing footer no longer links to the founder page');
+  assert.ok(appSource.includes("const pages = { profile, login"), 'pages map starts without founder');
 });
 
 test('page version stays in sync so cached HTML refreshes itself', () => {

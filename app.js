@@ -25,7 +25,6 @@
   let passwordPending = false;
   const iconPaths = {
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
-    founder: '<path d="m12 3 10 5-10 5L2 8Zm-6 8v6c4 4 8 4 12 0v-6m4-3v9"/>',
     dashboard: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
     roadmap: '<circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h8a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h6"/>',
     planner: '<path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm3 5h6M9 12h6M9 16h4"/>',
@@ -46,7 +45,7 @@
   const visualGroups = {
     login: ['01', 'یه شروع ساده', 'WELCOME TO YOUR SPACE', 'login'], verify: ['02', 'ورود به مسیر', 'ONE STEP CLOSER', 'privacy'],
     dashboard: ['01', 'فضای یادگیری تو', 'YOUR DAILY FLOW', 'dashboard'], roadmap: ['02', 'نقشهٔ راه تو', 'THE BIG PICTURE', 'roadmap'], lesson: ['03', 'از فهمیدن تا تمرین', 'LEARN IT. USE IT.', 'lesson'], planner: ['04', 'پلنر زبان', 'YOUR LANGUAGE PLANNER', 'planner'], progress: ['07', 'قدم‌های خودت', 'YOUR JOURNEY SO FAR', 'progress'],
-    subscription: ['08', 'انتخاب همراه مسیر', 'CHOOSE YOUR PACE', 'subscription'], checkout: ['09', 'روشن و بدون ابهام', 'BEFORE YOU CONTINUE', 'subscription'], payment: ['10', 'وضعیت سفارش تو', 'YOUR ORDER STATUS', 'privacy'], parent: ['11', 'همراهِ یادگیری', 'SUPPORT THEIR JOURNEY', 'privacy'], assessment: ['12', 'وقت به‌کاربردنه', 'PUT IT INTO PRACTICE', 'lesson'], result: ['13', 'بازخورد برای ادامه', 'YOUR NEXT CHAPTER', 'progress'], settings: ['14', 'متناسب با روز تو', 'MAKE IT YOURS', 'settings'], support: ['15', 'تنها نمی‌مونی', 'HERE TO HELP', 'support'], privacy: ['16', 'انتخاب با خودته', 'YOUR SPACE. YOUR CHOICE.', 'privacy'], terms: ['18', 'شرایط استفاده', 'TERMS OF USE', 'privacy'], completion: ['17', 'مسیرت رو ببین', 'LOOK HOW FAR YOU CAME', 'complete'], password: ['03', 'یه قدم امن', 'ONE LAST STEP', 'privacy'], cart: ['09', 'سبد خرید تو', 'YOUR CART', 'subscription'], about: ['19', 'دربارهٔ ما و تماس', 'ABOUT & CONTACT', 'founder'], refund: ['20', 'لغو و بازگشت وجه', 'REFUND POLICY', 'privacy']
+    subscription: ['08', 'انتخاب همراه مسیر', 'CHOOSE YOUR PACE', 'subscription'], checkout: ['09', 'روشن و بدون ابهام', 'BEFORE YOU CONTINUE', 'subscription'], payment: ['10', 'وضعیت سفارش تو', 'YOUR ORDER STATUS', 'privacy'], parent: ['11', 'همراهِ یادگیری', 'SUPPORT THEIR JOURNEY', 'privacy'], assessment: ['12', 'وقت به‌کاربردنه', 'PUT IT INTO PRACTICE', 'lesson'], result: ['13', 'بازخورد برای ادامه', 'YOUR NEXT CHAPTER', 'progress'], settings: ['14', 'متناسب با روز تو', 'MAKE IT YOURS', 'settings'], support: ['15', 'تنها نمی‌مونی', 'HERE TO HELP', 'support'], privacy: ['16', 'انتخاب با خودته', 'YOUR SPACE. YOUR CHOICE.', 'privacy'], terms: ['18', 'شرایط استفاده', 'TERMS OF USE', 'privacy'], completion: ['17', 'مسیرت رو ببین', 'LOOK HOW FAR YOU CAME', 'complete'], password: ['03', 'یه قدم امن', 'ONE LAST STEP', 'privacy'], cart: ['09', 'سبد خرید تو', 'YOUR CART', 'subscription'], about: ['19', 'دربارهٔ ما و تماس', 'ABOUT & CONTACT', 'about'], refund: ['20', 'لغو و بازگشت وجه', 'REFUND POLICY', 'privacy']
   };
   const landing = $('#main');
   const shell = document.createElement('div');
@@ -69,8 +68,8 @@
   const stageLabel = i => `مرحلهٔ ${faDigits(i + 1)}`;
   const current = () => state.session ? C.topics[state.session.id] : null;
   const topicFor = id => C.topics[id] || null;
-  const navItems = [['dashboard', 'امروز من'], ['roadmap', 'مسیر یادگیری'], ['planner', 'پلنر'], ['progress', 'پیشرفت من'], ['subscription', 'اشتراک من'], ['cart', 'سبد خرید'], ['profile', 'پروفایل من'], ['founder', 'بنیان‌گذار'], ['settings', 'تنظیمات'], ['support', 'پشتیبانی']];
-  const labels = { profile: 'پروفایل هنرجو', founder: 'بنیان‌گذار', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', password: 'تنظیم رمز عبور', cart: 'سبد خرید', about: 'دربارهٔ ما و تماس با ما', refund: 'لغو و بازگشت وجه', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
+  const navItems = [['dashboard', 'امروز من'], ['roadmap', 'مسیر یادگیری'], ['planner', 'پلنر'], ['progress', 'پیشرفت من'], ['subscription', 'اشتراک من'], ['cart', 'سبد خرید'], ['profile', 'پروفایل من'], ['settings', 'تنظیمات'], ['support', 'پشتیبانی']];
+  const labels = { profile: 'پروفایل هنرجو', login: 'ورود و ثبت‌نام', verify: 'تأیید شماره', password: 'تنظیم رمز عبور', cart: 'سبد خرید', about: 'دربارهٔ ما و تماس با ما', refund: 'لغو و بازگشت وجه', dashboard: 'امروز من', roadmap: 'مسیر یادگیری', lesson: 'درس کوتاه', planner: 'پلنر زبان', progress: 'پیشرفت', subscription: 'اشتراک‌ها', checkout: 'خلاصه سفارش', payment: 'وضعیت پرداخت', parent: 'راهنمای والد', assessment: 'ارزیابی پایان سطح', result: 'نتیجه ارزیابی', settings: 'تنظیمات', support: 'پشتیبانی', privacy: 'حریم خصوصی', terms: 'شرایط استفاده', completion: 'پایان مسیر' };
   function field(label, name, options, value) { return `<label class="app-field">${label}<select name="${name}">${options.map(([v, t]) => `<option value="${v}" ${value === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`; }
   const interestField = () => field('کدوم موقعیت برات جذاب‌تره؟', 'interest', Object.entries(C.previewTopics).map(([k, v]) => [k, v.title]), state.preferences.interest);
   const goalField = () => field('بیشتر برای چی زبان می‌خونی؟', 'goal', [['daily', 'استفاده در زندگی روزمره'], ['travel', 'سفر و آشنایی با آدم‌ها'], ['work', 'کار و آیندهٔ شغلی']], state.preferences.goal);
@@ -526,7 +525,7 @@
     return `<div class="app-narrow">${head(passed ? 'عبارت مناسب رو به کار بردی.' : 'یه تمرین کوتاه دیگه کمک می‌کنه.', passed ? 'نتیجهٔ تکلیف نمونه ثبت شد؛ حالا قدم بعد رو انتخاب کن.' : 'محتوای قبلی در دسترسته؛ می‌تونی برگردی و دوباره امتحان کنی.')}<div class="app-card"><div class="phrase-card"><div class="en" lang="en">${esc(t.phrase)}</div></div><p>${esc(t.tip)}</p><div class="app-actions">${passed ? (level === 2 ? link('جمع‌بندی مسیر', 'completion') : state.plan === 'Pro' ? action('رفتن به ' + C.levels[level + 1], 'advance') : link('دیدن اشتراک Pro', 'subscription')) : action('تمرین ترمیمی', 'remedial')}${link('برگشت به مسیر یادگیری', 'roadmap', 'outline')}${!passed ? link('ارزیابی دوباره', 'assessment', 'outline') : ''}</div>${passed && level < 2 && state.plan !== 'Pro' ? note('ورود به سطح بعد علاوه بر ارزیابی، به اشتراک Pro نیاز داره.') : ''}</div></div>`;
   }
 
-  /* ---------- progress / profile / founder ---------- */
+  /* ---------- progress / profile ---------- */
   function progress() {
     return `${head('پیشرفت، با قدم‌هایی که برداشتی.', 'آمار این صفحه از فعالیت‌های خودت در همین مرورگر ساخته می‌شه.')}${progressChart()}
       <div class="app-grid three">${C.levels.map((name, l) => `<div class="app-card"><h2 class="en">${name}</h2><span class="app-metric">${faDigits(levelProgress(l))} / ${faDigits(levelTotal(l))}</span><p>درس تکمیل‌شده</p></div>`).join('')}</div>
@@ -539,9 +538,6 @@
     const statusText = s => s === 'success' ? 'پرداخت‌شده' : s === 'pending' ? 'در حال تأیید' : s === 'failed' ? 'ناموفق' : s === 'cancelled' ? 'لغوشده' : 'در انتظار پرداخت';
     const orders = Array.isArray(state.orders) ? state.orders.slice().reverse() : [];
     return `${head('این مسیر، مال خودته.', 'پروفایل هنرجو؛ قدم‌های واقعی همین نسخه، نه نتیجه‌های ساختگی.')}<div class="app-grid"><section class="app-card learner-card"><h2>زبان‌آموز SpeakFlow</h2><span class="app-badge">${levelName(state.stage)} · در مسیر یادگیری</span><div class="xp-total">${xp.toLocaleString('fa-IR')} <span class="en">XP</span></div><p>۳۰ امتیاز برای هر درس جدید، ۱۰ امتیاز برای اولین مرور هر آموخته. تکرار درس امتیاز اضافه نمی‌ده.</p><div class="app-actions">${link('قدم بعدی من', 'dashboard')}${link('تنظیم هدف', 'settings', 'outline')}</div></section><div class="app-stack">${progressChart()}${orders.length ? `<section class="app-card"><h2>سفارش‌های من</h2><ul class="app-list order-list">${orders.map(o => `<li><h3>سفارش <span class="en">${esc(o.id)}</span></h3><p><span class="en">${esc(o.plan)}</span> · ${money(o.amount)} تومان · ${statusText(o.status)}${o.status === 'success' ? '' : ` · ${link('پیگیری سفارش', 'payment', 'outline')}`}</p></li>`).join('')}</ul></section>` : ''}<section class="app-card"><h2>نشان‌هایی که به دست میاری</h2><div class="badge-shelf">${['اولین جمله', 'برگشتم برای مرور', 'پایان Silver'].map((name, i) => `<div class="earned-badge ${C.milestones(state)[i] ? 'earned' : ''}">${icon('subscription')}<strong>${name}</strong><span>${C.milestones(state)[i] ? 'به دست آوردی' : 'هنوز در مسیر'}</span></div>`).join('')}</div></section></div></div>`;
-  }
-  function founder() {
-    return `${head('آدم پشت این مسیر رو بشناس.', 'ابوالفضل پورجعفر؛ بنیان‌گذار SpeakFlow و طراح مسیر یادگیری.')}<div class="app-grid"><section class="app-card founder-profile"><div class="founder-avatar" aria-label="آواتار نوشتاری ابوالفضل">ا پ</div><h2>ابوالفضل پورجعفر</h2><span class="app-badge">بنیان‌گذار · راهنمای مسیر آموزش</span><p>از بچگی کمک‌کردن رو دوست داشتم. علاقه‌م به زبان رو با روش‌های جذاب یادگیری کنار هم گذاشتم تا چیزی که یاد می‌گیری، واقعاً به کارت بیاد.</p><div class="app-actions">${link('ببین مسیر چطور کار می‌کنه', 'roadmap')}</div></section><section class="app-card"><h2>فلسفهٔ آموزش ما</h2><ul class="app-list"><li><h3>یاد بگیر تا استفاده کنی</h3><p>هر عبارت توی یه موقعیت معنی پیدا می‌کنه.</p></li><li><h3>اشتباه، بخشی از راهه</h3><p>بازخورد باید کمک کنه جملهٔ بعدی رو بهتر بنویسی.</p></li><li><h3>بدون سردرگمی ادامه بده</h3><p>مسیر یادگیری: Silver، Gold و Diamond؛ شش مرحله در سه سطح.</p></li></ul></section></div>`;
   }
 
   /* ---------- cart / about / refund ---------- */
@@ -744,7 +740,7 @@
     return `<div class="app-narrow">${head('قوانین و مقررات', 'شرایط استفاده از سرویس SpeakFlow؛ با ثبت‌نام یا خرید اشتراک این شرایط را می‌پذیری.')}<div class="app-card"><ul class="app-list"><li><h3>قیمت‌ها</h3><p>پلن Free رایگانه و پلن Pro ماهانه ${money(C.prices.Pro)} تومان است. قیمت‌ها به تومان و در صفحهٔ پلن‌ها درج شده‌اند.</p></li><li><h3>ثبت‌نام و ثبت سفارش</h3><p>برای خرید، پلن Pro رو به سبد خرید اضافه می‌کنی، با نام و شماره موبایل ثبت‌نام می‌کنی و سفارشت رو با نام و شماره خریدار ثبت می‌کنی. سفارش بعد از تأیید پرداخت نهایی می‌شه.</p></li><li><h3>پرداخت و دسترسی</h3><p>پرداخت از درگاه آنلاین بانکی انجام می‌شه و فروش فقط ماهانه‌ست. تمدید خودکار وجود نداره. دسترسی پلن Pro بلافاصله بعد از تأیید پرداخت برای یک ماه فعال می‌شه.</p></li><li><h3>لغو و بازگشت وجه</h3><p>تا ۷ روز بعد از خرید، کل مبلغ بدون سؤال برمی‌گرده؛ بعد از اون فقط در صورت نقص فنی یا فعال نشدن دسترسی. جزئیات و مراحل در <a class="auth-link" href="#/refund">صفحهٔ بازگشت وجه</a> آمده.</p></li><li><h3>مسیر یادگیری</h3><p>شش ماه در شش مرحله و سه سطح Silver، Gold و Diamond. پیشرفت به تمرین و استمرار خودت بستگی داره؛ SpeakFlow تسلط تضمینی یا نتیجهٔ شغلی وعده نمی‌ده.</p></li><li><h3>حساب و داده</h3><p>ثبت‌های پلنر زبان و پیشرفت تو مال خودته. پرداخت‌کننده، مثلاً والد، با پرداخت مالک داده‌های خصوصی تو نمی‌شه.</p></li><li><h3>نقض قرارداد</h3><p>واگذاری حساب به دیگری، بازفروش یا انتشار محتوا، و پرداخت غیرمجاز نقض این شرایطه و به قطع دسترسی بدون بازگشت وجه می‌انجامه.</p></li><li><h3>تغییر شرایط</h3><p>اگر این شرایط عوض بشه، نسخهٔ تازه روی همین صفحه منتشر می‌شه.</p></li></ul><div class="app-actions">${link('حریم خصوصی', 'privacy', 'outline')}${link('بازگشت وجه', 'refund', 'outline')}${link('پشتیبانی', 'support', 'outline')}</div></div></div>`;
   }
 
-  const pages = { profile, founder, login, verify, password, cart, about, refund, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
+  const pages = { profile, login, verify, password, cart, about, refund, dashboard, roadmap, lesson, planner, progress, subscription, checkout, payment, parent, assessment, result, settings, support, privacy, terms, completion };
 
   function render() {
     stopResendTimer();
@@ -755,7 +751,7 @@
     if (route === 'password' && !passwordPending) { go(signedIn ? 'dashboard' : 'login'); return; }
     if (route !== 'password' && route !== 'verify') passwordPending = false;
     if (!pages[route]) { go('dashboard'); return; }
-    const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'founder', 'subscription', 'roadmap', 'about', 'refund'];
+    const publicPages = ['login', 'verify', 'privacy', 'terms', 'parent', 'support', 'subscription', 'roadmap', 'about', 'refund'];
     if (!signedIn && !publicPages.includes(route)) { destination = route; authMode = 'login'; go('login'); return; }
     landing.hidden = true; shell.hidden = false; document.body.classList.add('in-app');
     const prevScreen = screen;
